@@ -1,0 +1,26 @@
+{
+  "title": "Why Does the Moon Follow Me? | Pemba Asks Why",
+  "voice": "chatterbox", "lead": 0.12, "outro": 2.6, "gap": 0.3, "music": "bed",
+  "takes": { "02": 1, "03": 1, "04": 1, "05": 1, "07": 1, "09": 1 },
+  "sources": [
+    "NASA: average Earth-Moon distance 384,400 km. At 100 km/h non-stop = 3,844 hours = about 160 days = a little over five months.",
+    "Motion parallax: near objects shift quickly as you move, distant ones slowly; the Moon is so distant that its direction hardly changes over a walk."
+  ],
+  "lines": [
+    { "who": "P", "text": "Aaah! The Moon is chasing me!", "caps": "*AAAH! | The *Moon is | *chasing me!", "gap": 1.45 },
+    { "who": "P", "text": "Why is it doing that?", "caps": "*Why is it | doing *that?", "gap": 0.65 },
+    { "who": "N", "text": "This is Pemba, and every time he runs, the Moon runs too.", "caps": "This is *Pemba | every time | he *runs | the Moon | runs *too", "gap": 0.25 },
+    { "who": "N", "text": "When he stops, it stops.", "caps": "When he *stops | *it stops", "gap": 0.3 },
+    { "who": "N", "text": "And when he hides behind a tree, it finds him anyway!", "caps": "And when | he *hides | behind a *tree | it *finds him | *anyway!", "gap": 0.35 },
+    { "who": "P", "text": "Moon! Are you following me?", "caps": "*Moon! | Are you | *following me?", "gap": 0.5 },
+    { "who": "N", "text": "But the Moon isn't following him at all.", "caps": "But the Moon | *isn't following | him at *all", "gap": 0.3 },
+    { "who": "N", "text": "When Pemba runs, the trees are close, so they go whooshing past.", "caps": "When Pemba | *runs | the trees | are *close | they go | *whooshing past", "gap": 0.25 },
+    { "who": "N", "text": "The mountains are far away, so they hardly move.", "caps": "The *mountains | are *far away | so they | *hardly move", "gap": 0.35 },
+    { "who": "N", "text": "But the Moon is so far away, that if you drove there in a car without stopping,", "caps": "But the *Moon | is *so far | that if you | *drove there | in a *car | without *stopping" },
+    { "who": "N", "text": "it would take you more than five months!", "caps": "it would | take you | *more than | *five months!", "gap": 0.35 },
+    { "who": "N", "text": "So wherever Pemba goes, the Moon looks like it's coming along.", "caps": "So wherever | *Pemba goes | the Moon | looks like | it's *coming along", "gap": 0.3 },
+    { "who": "N", "text": "And it does that for everybody.", "caps": "And it | does that | for *everybody", "gap": 0.35 },
+    { "who": "P", "text": "Goodnight, Moon!", "caps": "*Goodnight, Moon!", "gap": 0.35 },
+    { "who": "N", "text": "So tonight, go outside, and see who follows you.", "caps": "So *tonight | go *outside | and see | who *follows you", "gap": 0.2 }
+  ]
+}

@@ -1,0 +1,96 @@
+{
+ "duration": 43.032,
+ "voice": "chatterbox",
+ "lines": [
+  {
+   "i": 0,
+   "text": "Aaah! The Moon is chasing me!",
+   "start": 0.12,
+   "end": 2.318
+  },
+  {
+   "i": 1,
+   "text": "Why is it doing that?",
+   "start": 3.768,
+   "end": 4.708
+  },
+  {
+   "i": 2,
+   "text": "This is Pemba, and every time he runs, the Moon runs too.",
+   "start": 5.358,
+   "end": 8.526
+  },
+  {
+   "i": 3,
+   "text": "When he stops, it stops.",
+   "start": 8.776,
+   "end": 10.54
+  },
+  {
+   "i": 4,
+   "text": "And when he hides behind a tree, it finds him anyway!",
+   "start": 10.84,
+   "end": 13.473
+  },
+  {
+   "i": 5,
+   "text": "Moon! Are you following me?",
+   "start": 13.823,
+   "end": 15.273
+  },
+  {
+   "i": 6,
+   "text": "But the Moon isn't following him at all.",
+   "start": 15.773,
+   "end": 17.55
+  },
+  {
+   "i": 7,
+   "text": "When Pemba runs, the trees are close, so they go whooshing past.",
+   "start": 17.85,
+   "end": 21.408
+  },
+  {
+   "i": 8,
+   "text": "The mountains are far away, so they hardly move.",
+   "start": 21.658,
+   "end": 24.04
+  },
+  {
+   "i": 9,
+   "text": "But the Moon is so far away, that if you drove there in a car without stopping,",
+   "start": 24.39,
+   "end": 28.11
+  },
+  {
+   "i": 10,
+   "text": "it would take you more than five months!",
+   "start": 28.4,
+   "end": 30.066
+  },
+  {
+   "i": 11,
+   "text": "So wherever Pemba goes, the Moon looks like it's coming along.",
+   "start": 30.416,
+   "end": 33.597
+  },
+  {
+   "i": 12,
+   "text": "And it does that for everybody.",
+   "start": 33.897,
+   "end": 35.845
+  },
+  {
+   "i": 13,
+   "text": "Goodnight, Moon!",
+   "start": 36.195,
+   "end": 36.903
+  },
+  {
+   "i": 14,
+   "text": "So tonight, go outside, and see who follows you.",
+   "start": 37.253,
+   "end": 40.232
+  }
+ ]
+}

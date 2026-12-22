@@ -1,0 +1,4 @@
+{
+  "N": { "name": "Narrator", "exaggeration": 0.62, "cfg_weight": 0.42, "temperature": 0.8, "pitch": 1.0, "tempo": 0.89, "level": 1.0, "reference": null },
+  "P": { "name": "Pemba", "exaggeration": 0.95, "cfg_weight": 0.35, "temperature": 0.8, "pitch": 1.32, "formant": "shifted", "tempo": 1.009, "level": 0.95, "reference": null }
+}
