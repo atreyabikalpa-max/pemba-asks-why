@@ -12,11 +12,12 @@ A short 3D cartoon series for ages 4–7. Pemba, a curious red panda from the Hi
 |---|---|
 | `src/core/critter.js` | Pemba's 3D model, fur, face and poses (also his snow-leopard friend) |
 | `src/core/night.js` | The valley, the Moon, the space road and the toy car |
-| `src/shots.js` | Episode 1's shots, timed to the spoken words |
-| `script.json` | Episode 1's lines, captions, pauses and chosen voice takes |
+| `episodes/*/shots.js` | Each episode's shots, timed to the spoken words |
+| `episodes/*/script.json` | Each episode's lines, captions, pauses and sources |
 | `voices/voices.json` | Chatterbox settings for the narrator and Pemba |
 | `voices/*-sample.wav` | A sample of each finished voice |
-| `data/takes/` | Every recorded take from episode 1 |
+| `DAILY.md` | How the daily episode is made and published |
+| `src/core/yak.js` | Mister Yak, wool and snow |
 | `tools/` | Voice, word timing, sound mix and frame capture |
 | `render.sh` | Renders the final MP4 |
 | `episodes/` | Finished videos and covers |
@@ -33,22 +34,13 @@ pip install -r requirements.txt
 
 The first run downloads the Chatterbox and Whisper models. No API keys are needed.
 
-## Rebuild episode 1
+## Rebuild an episode
 
-```bash
-python tools/assemble.py            # join the chosen takes
-python tools/words.py .             # time every word
-node tools/capture.mjs check        # must say CHECK OK
-node tools/capture.mjs cues         # list the sound effects
-python tools/mix.py .               # voice + music + effects
-bash render.sh "renders/Ep 1.mp4"
-```
-
-Without a graphics card, put `SOFTWARE_GL=1` in front of the `node` and `bash render.sh` commands. Episode 1 took about 45 minutes that way on two CPU cores. For a quick test, run `FRAMES=16 bash render.sh renders/test.mp4`.
+Run `bash new_episode.sh <name>`, copy that episode's `script.json` and `data/` into the new folder and its `shots.js` into `src/`, then follow steps 4 and 5 of [DAILY.md](DAILY.md).
 
 ## Make a new episode
 
-1. **Copy this folder** and delete everything in `data/`.
+1. **Run `bash new_episode.sh <name>`** for a clean working folder.
 2. **Write `script.json`.** One line is one shot.
    - `who`: `"N"` for the narrator, `"P"` for Pemba.
    - `text`: what is said. Write numbers as words. A sentence can run over several lines, but keep the same speaker.
@@ -62,7 +54,7 @@ Without a graphics card, put `SOFTWARE_GL=1` in front of the `node` and `bash re
    - `P.pose({...})` sets Pemba's arms, legs, head, eyes, mouth and tail. `P.run(...)` is his panic run.
    - `N.moon.place(cam, x, y, size)` puts the Moon at a spot in the picture.
    - `cue(time, 'boing')` adds a sound. The names are listed in `tools/mix.py`.
-   - Line numbers in this file belong to episode 1, so update them all. `src/core/captions.js` also lowers the captions for line 8 only; remove that for a new episode.
+   - Line numbers in this file belong to episode 1, so update them all.
 6. **Check it:** `node tools/capture.mjs check`, then `node tools/capture.mjs sheet review/all.jpg 0.7 13` for a page of frames. Look at every one.
 7. **Mix and render** with the last three commands above.
 

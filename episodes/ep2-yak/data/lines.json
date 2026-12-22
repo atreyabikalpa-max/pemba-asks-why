@@ -1,0 +1,78 @@
+{
+ "duration": 38.848,
+ "voice": "chatterbox",
+ "lines": [
+  {
+   "i": 0,
+   "text": "Help! Where does this yak end?",
+   "start": 0.12,
+   "end": 1.885
+  },
+  {
+   "i": 1,
+   "text": "Why is he so hairy?",
+   "start": 2.785,
+   "end": 3.927
+  },
+  {
+   "i": 2,
+   "text": "Pemba is lost in the longest hair on the mountain.",
+   "start": 4.427,
+   "end": 6.903
+  },
+  {
+   "i": 3,
+   "text": "It hangs down like a big woolly skirt, and it can almost touch the ground!",
+   "start": 7.203,
+   "end": 10.762
+  },
+  {
+   "i": 4,
+   "text": "That's because yaks live high up, where the wind is freezing cold.",
+   "start": 11.112,
+   "end": 14.358
+  },
+  {
+   "i": 5,
+   "text": "So a yak wears two coats at once.",
+   "start": 14.708,
+   "end": 16.909
+  },
+  {
+   "i": 6,
+   "text": "The long hair on the outside keeps out the wind and the snow.",
+   "start": 17.259,
+   "end": 20.255
+  },
+  {
+   "i": 7,
+   "text": "And hiding underneath is soft, fluffy wool that keeps him warm.",
+   "start": 20.555,
+   "end": 23.976
+  },
+  {
+   "i": 8,
+   "text": "Ooh! It's so cosy in here!",
+   "start": 24.326,
+   "end": 26.689
+  },
+  {
+   "i": 9,
+   "text": "And when summer comes, the fluffy wool drops off, so he doesn't get too hot.",
+   "start": 27.089,
+   "end": 31.196
+  },
+  {
+   "i": 10,
+   "text": "Thank you, Mister Yak!",
+   "start": 31.546,
+   "end": 32.59
+  },
+  {
+   "i": 11,
+   "text": "So if you ever feel cold, just do what the yak does, and put on another coat.",
+   "start": 32.94,
+   "end": 36.698
+  }
+ ]
+}

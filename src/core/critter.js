@@ -73,7 +73,7 @@ export class Critter {
       const h = G(this.head, s * 0.1, 0.215, 0.165), e = G(h, 0, 0, 0); h.rotation.y = s * 0.16; this.eyes.push(e);
       e.add(new THREE.Mesh(new THREE.SphereGeometry(0.06, 32, 24), white)); const I = cap(0.0622, 0.86, iris), P = cap(0.0634, 0.52, blk); e.add(I, P); (this.iris ||= []).push([I, P]);
       const a = new THREE.Mesh(new THREE.SphereGeometry(0.0115, 14, 12), hi); a.position.set(0.018, 0.024, 0.0575); h.add(a); const b = new THREE.Mesh(new THREE.SphereGeometry(0.0055, 12, 10), hi); b.position.set(-0.018, -0.018, 0.0595); h.add(b); (this.glints ||= []).push(a, b);
-      const lm = new THREE.MeshStandardMaterial({ color: c.spots ? c.base : c.stripe, roughness: 0.9 }), lid = new THREE.Mesh(new THREE.SphereGeometry(0.0665, 32, 16, 0, Math.PI * 2, 0, Math.PI / 2), lm); h.add(lid); this.lids.push(lid);
+      const lm = new THREE.MeshStandardMaterial({ color: c.base, roughness: 0.9 }), lid = new THREE.Mesh(new THREE.SphereGeometry(0.0665, 32, 16, 0, Math.PI * 2, 0, Math.PI / 2), lm); h.add(lid); this.lids.push(lid); const ar = new THREE.Mesh(new THREE.TorusGeometry(0.04, 0.0068, 8, 24, Math.PI), new THREE.MeshBasicMaterial({ color: '#2A1210' })); ar.position.set(0, -0.012, 0.0655); h.add(ar); (this.arcs ||= []).push(ar);
     }
     const nose = new THREE.Mesh(new THREE.SphereGeometry(0.03, 24, 16), blk); nose.scale.set(1.15, 0.8, 0.8); nose.position.set(0, 0.15, 0.262); this.head.add(nose);
     this.mouth = new THREE.Mesh(new THREE.SphereGeometry(0.05, 28, 20), new THREE.MeshStandardMaterial({ color: '#5A1420', roughness: 0.6 })); this.mouth.position.set(0, 0.092, 0.232); this.head.add(this.mouth);
@@ -94,7 +94,7 @@ export class Critter {
     r(this.spine, spine); r(this.head, head); r(this.armL, armL); r(this.armR, armR); r(this.legL, legL); r(this.legR, legR);
     this.root.position.y = y; this.root.scale.set(1 + squash * 0.5, 1 - squash, 1 + squash * 0.5);
     this.eyes.forEach((e) => e.rotation.set(-look[1] * D, look[0] * D, 0)); this.lids.forEach((l) => (l.rotation.x = (-48 + 128 * lid) * D));
-    this.glints.forEach((g) => (g.visible = lid < 0.45)); this.iris.forEach(([i, p]) => { const q = 0.55 + 0.45 * pupil; i.scale.set(q, q, 1.0); p.scale.set(pupil, pupil, 1.0 + (1 - pupil) * 0.02); });
+    this.glints.forEach((g) => (g.visible = lid < 0.45)); this.arcs.forEach((g) => (g.visible = lid > 0.85)); this.iris.forEach(([i, p]) => { const q = 0.55 + 0.45 * pupil; i.scale.set(q, q, 1.0); p.scale.set(pupil, pupil, 1.0 + (1 - pupil) * 0.02); });
     const m = Math.max(0, mouth); this.mouth.visible = this.tongue.visible = m > 0.04; this.smile.visible = !this.mouth.visible;
     this.mouth.scale.set(0.75 + 0.35 * m, 0.9 * m + 0.05, 0.75); this.mouth.position.y = 0.1 - 0.028 * m; this.tongue.scale.set(0.8, 0.34 * m, 0.55); this.tongue.position.set(0, 0.095 - 0.05 * m, 0.249); this.tongue.visible = m > 0.3;
     this.ears.forEach((e, i) => { e.rotation.z = (i ? -1 : 1) * (0.5 + ear * D); });
