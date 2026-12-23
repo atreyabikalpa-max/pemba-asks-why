@@ -5,8 +5,15 @@ Goal: one new, finished Pemba episode a day on YouTube channel **Pemba Asks Why*
 ## 0. Anything waiting?
 If an entry in `published` has status `pending upload`, its film is finished but Zapier refused the upload. List the channel's uploads first: if that title is already there, just record its id. If not, publish it now with the details in `pending` (section 6), then post it to TikTok and Instagram if its `tiktok` / `instagram` fields are missing, then set `youtube`, status `public`, remove `pending`, commit and push. Do this before anything else.
 
+## Growth rules (from channel data, 23 Dec 2026)
+A close match, a made-for-kids 3D channel started in October 2026, reached about 48,000 subscribers with 50 videos of mostly 31 to 38 seconds. Its hits (1 to 7 million views each) were **things that happen to a child's own body** and **animals doing something bizarre**. Its letters, shapes and space videos stayed near 10,000 to 20,000.
+- Alternate: one "my body" question, one "strange animal" question. A Himalayan animal about once a week, since that is Pemba's own territory. Sky and weather questions only occasionally.
+- Something strange must be happening **to Pemba or right in front of him** in the first frame, already moving, and understandable with the sound off.
+- Show the inside or the close-up that a camera cannot: under the skin, inside the ear, between the toes. That reveal is the payoff; hint at it by second 3 and deliver it by about second 15.
+- Learn from topics, never copy: no other channel's title, script, shots or characters.
+
 ## 1. Pick
-Read `episodes.json`. Take the first idea that is not in `published`. If fewer than 5 ideas are left, add 10 new ones (questions a 4 to 7 year old asks). Skip anything medical, scary, religious, political, or that a child could copy and get hurt.
+Read `episodes.json`. Take the first idea that is not in `published`. If fewer than 5 ideas are left, add 10 new ones (questions a 4 to 7 year old asks). Everyday harmless body questions are good (hiccups, wrinkly fingers). Skip illness, injury, medicine, scary, religious, political, or that a child could copy and get hurt.
 
 If an entry in `published` already has today's date (Asia/Kathmandu), stop after section 0: today's episode exists.
 
@@ -14,7 +21,7 @@ If an entry in `published` already has today's date (Asia/Kathmandu), stop after
 Find the answer in at least two reliable sources (NASA, FAO, university, museum, encyclopedia). Write them in `script.json` under `sources`. If two sources do not agree, pick another idea.
 
 ## 3. Script
-11 to 13 lines, 85 to 110 words, 35 to 45 seconds. Look at `episodes/ep2-yak/script.json` for the format.
+9 to 11 lines, 70 to 90 words, 30 to 38 seconds. Look at `episodes/ep2-yak/script.json` for the format.
 - Line 0 is Pemba screaming in the middle of a ridiculous problem. Line 1 is his question. The narrator explains one true thing. Pemba speaks 3 or 4 times. The last line gives kids something to do, then a visual joke leads back into the first frame.
 - Easy English, warm, full sentences. New setting, new joke and new camera moves every time: do not reuse the last episode's structure shot for shot.
 - Avoid word pairs that blur when spoken ("wool falls" was heard as "wolf falls").
@@ -37,7 +44,7 @@ Render speed: `aa=4` is over 4 times slower than the default `aa=0&fxaa=1` and l
 
 ## 5. Quality gate: every point must pass
 - A frame every second looked at: nobody cropped, nothing floating or cutting through, captions readable and spelled right, picture matches the words.
-- 1080x1920, 35 to 59 seconds, has sound, loudness about -14 LUFS.
+- 1080x1920, 28 to 45 seconds, has sound, loudness about -14 LUFS.
 - The final film transcribed with Whisper matches the script.
 - Facts confirmed by two sources.
 
@@ -51,7 +58,10 @@ If a point fails, fix it. If it cannot be fixed today, upload as `private` and s
 4. **TikTok and Instagram, through the Buffer connector** (organization `6b2b4e7b980c16b8f3aa8ab5`). Do this only after the YouTube upload is public. If YouTube refused it as `pending upload` but the film passed the quality gate, still post here.
    - TikTok channel `6b2b508301be4a856cc07414` and Instagram channel `6b2b4fe801be4a856cc06efc`. These two only.
    - `upload_asset` with the direct link from `publish_file.sh`, wait until it is `ready`, then `create_post` once per channel: `mode: shareNow`, `schedulingType: automatic`. TikTok: `metadata.tiktok.isAiGenerated: true`. Instagram: `metadata.instagram` = `type: reel`, `shouldShareToFeed: true`, `isAiGenerated: true`.
-   - These apps are for people aged 13 and over, so write the caption **to parents**: one line starting from the child's question, one line about Pemba, then 5 hashtags (TikTok: #parenting #kidsoftiktok #scienceforkids #redpanda + 1 topic tag; Instagram: #parenting #momlife #scienceforkids #redpanda + 1 topic tag).
+   - These apps are for people aged 13 and over, so write the caption **to parents**: one line starting from the child's question, one line about Pemba, one line "Follow for tomorrow's question: <next idea>", then 5 hashtags (TikTok: #parenting #kidsoftiktok #scienceforkids #redpanda + 1 topic tag; Instagram: #parenting #momlife #scienceforkids #redpanda + 1 topic tag).
    - Check with `get_post` until each is `sent` or `error`. Before any retry, use `list_posts` to be sure it did not go out. Never post the same film twice on one channel.
    - Films kept private on YouTube because of a failed check are not posted here at all.
 5. Save `script.json`, `shots.js`, `data/` (without mix.wav), new `src/core` files and a cover to `episodes/<slug>/`, add the video to `published` (with the `youtube`, `tiktok` and `instagram` post ids) and remove the idea in `episodes.json`, commit, push to `main`. Do not commit the MP4 to `main`.
+
+## 7. Sunday review
+On Sundays, before picking, read the results: YouTube views, average percentage watched and subscribers gained per video (YouTube Analytics `v2/reports`, `ids=channel==MINE`, through the same Zapier connection) and Buffer `list_posts` with metrics. Write one short dated paragraph in `RESULTS.md`: what held attention, what did not. Move ideas like the best performers to the top of `ideas`, and change the growth rules only when at least 7 videos support the change.
