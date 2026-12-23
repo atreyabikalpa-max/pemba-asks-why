@@ -1,0 +1,72 @@
+{
+ "duration": 39.228,
+ "voice": "chatterbox",
+ "lines": [
+  {
+   "i": 0,
+   "text": "If you were dropped on top of Everest right now, the cold wouldn't get you first.",
+   "start": 0.3,
+   "end": 3.685
+  },
+  {
+   "i": 1,
+   "text": "The air would.",
+   "start": 3.805,
+   "end": 4.591
+  },
+  {
+   "i": 2,
+   "text": "It's so thin up here, that every breath gives you just a third of the oxygen you're used to.",
+   "start": 4.891,
+   "end": 9.401
+  },
+  {
+   "i": 3,
+   "text": "So you breathe faster, and your heart starts racing to keep up.",
+   "start": 9.651,
+   "end": 12.545
+  },
+  {
+   "i": 4,
+   "text": "But it's not enough, and the first thing to fail is your brain.",
+   "start": 12.795,
+   "end": 15.459
+  },
+  {
+   "i": 5,
+   "text": "You get about two minutes of clear thinking.",
+   "start": 15.739,
+   "end": 17.826
+  },
+  {
+   "i": 6,
+   "text": "Then your vision shrinks into a tunnel. And the scary part? You might feel amazing.",
+   "start": 18.106,
+   "end": 22.17
+  },
+  {
+   "i": 7,
+   "text": "A few minutes later, you pass out.",
+   "start": 22.47,
+   "end": 24.323
+  },
+  {
+   "i": 8,
+   "text": "But around two hundred people have stood right here, with no oxygen tank, wide awake.",
+   "start": 24.873,
+   "end": 29.352
+  },
+  {
+   "i": 9,
+   "text": "How? They spent weeks on the mountain first, while their bodies built extra red blood cells to carry more oxygen.",
+   "start": 29.652,
+   "end": 35.585
+  },
+  {
+   "i": 10,
+   "text": "So the mountain never changed. They did.",
+   "start": 35.935,
+   "end": 38.128
+  }
+ ]
+}

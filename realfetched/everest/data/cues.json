@@ -1,0 +1,275 @@
+{
+ "duration": 39.228,
+ "cues": [
+  {
+   "t": 0,
+   "type": "wind",
+   "dur": 4.891
+  },
+  {
+   "t": 0.02,
+   "type": "slide",
+   "dur": 0.7
+  },
+  {
+   "t": 0.7,
+   "type": "slam",
+   "gain": 0.9
+  },
+  {
+   "t": 2.4,
+   "type": "whoosh"
+  },
+  {
+   "t": 2.6,
+   "type": "gasp",
+   "gain": 0.6
+  },
+  {
+   "t": 2.77,
+   "type": "pop"
+  },
+  {
+   "t": 3.745,
+   "type": "slam",
+   "gain": 0.7
+  },
+  {
+   "t": 3.795,
+   "type": "gasp"
+  },
+  {
+   "t": 4.045,
+   "type": "slide",
+   "dur": 0.7
+  },
+  {
+   "t": 4.811,
+   "type": "whoosh"
+  },
+  {
+   "t": 4.911,
+   "type": "pop"
+  },
+  {
+   "t": 5.361,
+   "type": "pop"
+  },
+  {
+   "t": 6.8,
+   "type": "whoosh"
+  },
+  {
+   "t": 7.1,
+   "type": "inhale",
+   "dur": 1.4
+  },
+  {
+   "t": 7.86,
+   "type": "pop"
+  },
+  {
+   "t": 8.01,
+   "type": "pop"
+  },
+  {
+   "t": 9.571,
+   "type": "whoosh"
+  },
+  {
+   "t": 9.671,
+   "type": "gasp",
+   "gain": 0.8
+  },
+  {
+   "t": 10.151,
+   "type": "gasp",
+   "gain": 0.8
+  },
+  {
+   "t": 10.631,
+   "type": "gasp",
+   "gain": 0.8
+  },
+  {
+   "t": 11.04,
+   "type": "whoosh"
+  },
+  {
+   "t": 11.04,
+   "type": "heartbeat",
+   "gain": 0.9
+  },
+  {
+   "t": 11.466,
+   "type": "heartbeat",
+   "gain": 0.9
+  },
+  {
+   "t": 11.891,
+   "type": "heartbeat",
+   "gain": 0.9
+  },
+  {
+   "t": 12.317,
+   "type": "heartbeat",
+   "gain": 0.9
+  },
+  {
+   "t": 12.715,
+   "type": "whoosh"
+  },
+  {
+   "t": 12.915,
+   "type": "slide",
+   "dur": 1
+  },
+  {
+   "t": 13.72,
+   "type": "whoosh"
+  },
+  {
+   "t": 13.87,
+   "type": "alarm",
+   "dur": 1.3
+  },
+  {
+   "t": 15.659,
+   "type": "whoosh"
+  },
+  {
+   "t": 15.959,
+   "type": "tock"
+  },
+  {
+   "t": 16.409,
+   "type": "tock"
+  },
+  {
+   "t": 16.859,
+   "type": "tock"
+  },
+  {
+   "t": 17.309,
+   "type": "tock"
+  },
+  {
+   "t": 17.759,
+   "type": "tock"
+  },
+  {
+   "t": 18.026,
+   "type": "whoosh"
+  },
+  {
+   "t": 18.126,
+   "type": "slide",
+   "dur": 1.6
+  },
+  {
+   "t": 18.226,
+   "type": "heartbeat",
+   "gain": 0.6
+  },
+  {
+   "t": 18.846,
+   "type": "heartbeat",
+   "gain": 0.6
+  },
+  {
+   "t": 19.466,
+   "type": "heartbeat",
+   "gain": 0.6
+  },
+  {
+   "t": 19.86,
+   "type": "whoosh"
+  },
+  {
+   "t": 21.48,
+   "type": "sparkle",
+   "dur": 0.7,
+   "gain": 0.7
+  },
+  {
+   "t": 22.39,
+   "type": "whoosh"
+  },
+  {
+   "t": 22.39,
+   "type": "wind",
+   "dur": 2.4830000000000005,
+   "gain": 0.7
+  },
+  {
+   "t": 23.65,
+   "type": "thud"
+  },
+  {
+   "t": 24.793,
+   "type": "whoosh"
+  },
+  {
+   "t": 24.793,
+   "type": "wind",
+   "dur": 4.779,
+   "gain": 0.7
+  },
+  {
+   "t": 26.52,
+   "type": "whoosh"
+  },
+  {
+   "t": 28.56,
+   "type": "sparkle",
+   "dur": 0.9
+  },
+  {
+   "t": 29.572,
+   "type": "whoosh"
+  },
+  {
+   "t": 29.772,
+   "type": "thud",
+   "gain": 0.3
+  },
+  {
+   "t": 30.522,
+   "type": "thud",
+   "gain": 0.3
+  },
+  {
+   "t": 31.272,
+   "type": "thud",
+   "gain": 0.3
+  },
+  {
+   "t": 32.022,
+   "type": "thud",
+   "gain": 0.3
+  },
+  {
+   "t": 32.43,
+   "type": "whoosh"
+  },
+  {
+   "t": 33.5,
+   "type": "pop"
+  },
+  {
+   "t": 35.855,
+   "type": "whoosh"
+  },
+  {
+   "t": 35.855,
+   "type": "wind",
+   "dur": 3.3729999999999976,
+   "gain": 0.7
+  },
+  {
+   "t": 37.44,
+   "type": "slam",
+   "gain": 0.6
+  }
+ ]
+}

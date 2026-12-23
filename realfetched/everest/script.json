@@ -1,0 +1,82 @@
+{
+ "title": "Dropped on Everest: The Cold Isn't What Gets You First",
+ "lead": 0.3,
+ "outro": 0.9,
+ "gap": 0.28,
+ "music": "tension",
+ "sources": [
+  "CNN 2018 / Wikipedia Death zone: about one third of sea-level oxygen at the summit",
+  "FAA Pilot's Handbook ch.16: euphoria among first symptoms, vision narrows; time of useful consciousness 1 to 3 minutes at 28,000 to 30,000 ft",
+  "US Navy Operation Everest report: unacclimatized men faint within a few minutes at such altitudes",
+  "Himalayan Database via A. Arnette and NZ Herald: about 200 climbers, around 3 percent, without bottled oxygen",
+  "A. Arnette / Bristol Univ.: acclimatization raises red blood cell production"
+ ],
+ "lines": [
+  {
+   "who": "N",
+   "text": "If you were dropped on top of Everest right now, the cold wouldn't get you first.",
+   "caps": "If you were | *dropped | on top of | *Everest | right now | the *cold | *wouldn't | get you *first",
+   "gap": 0.12
+  },
+  {
+   "who": "N",
+   "text": "The air would.",
+   "caps": "The *air | *would",
+   "gap": 0.3
+  },
+  {
+   "who": "N",
+   "text": "It's so thin up here, that every breath gives you just a third of the oxygen you're used to.",
+   "caps": "It's so *thin | up here | that every | *breath | gives you | just a *third | of the *oxygen | you're *used to",
+   "gap": 0.25
+  },
+  {
+   "who": "N",
+   "text": "So you breathe faster, and your heart starts racing to keep up.",
+   "caps": "So you | breathe *faster | and your *heart | starts *racing | to *keep up",
+   "gap": 0.25
+  },
+  {
+   "who": "N",
+   "text": "But it's not enough, and the first thing to fail is your brain.",
+   "caps": "But it's | *not enough | and the | *first thing | to *fail | is your *brain",
+   "gap": 0.28
+  },
+  {
+   "who": "N",
+   "text": "You get about two minutes of clear thinking.",
+   "caps": "You get about | *two minutes | of *clear | *thinking",
+   "gap": 0.28
+  },
+  {
+   "who": "N",
+   "text": "Then your vision shrinks into a tunnel. And the scary part? You might feel amazing.",
+   "caps": "Then your *vision | shrinks into | a *tunnel | And the | *scary part? | You might | feel *amazing",
+   "gap": 0.3
+  },
+  {
+   "who": "N",
+   "text": "A few minutes later, you pass out.",
+   "caps": "A *few minutes | later | you *pass out",
+   "gap": 0.55
+  },
+  {
+   "who": "N",
+   "text": "But around two hundred people have stood right here, with no oxygen tank, wide awake.",
+   "caps": "But around | *two hundred | people | have *stood | right *here | with no | *oxygen tank | *wide awake",
+   "gap": 0.3
+  },
+  {
+   "who": "N",
+   "text": "How? They spent weeks on the mountain first, while their bodies built extra red blood cells to carry more oxygen.",
+   "caps": "*How? | They spent | *weeks | on the *mountain | first | while their | *bodies built | extra *red | *blood cells | to carry | more *oxygen",
+   "gap": 0.35
+  },
+  {
+   "who": "N",
+   "text": "So the mountain never changed. They did.",
+   "caps": "So the *mountain | never *changed | *They did",
+   "gap": 0.2
+  }
+ ]
+}

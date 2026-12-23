@@ -1,0 +1,3 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000"><rect width="1000" height="1000" fill="#121316"/><g transform="translate(-26 5) translate(500 500) scale(.9) translate(-500 -500)"><path fill="#FFFFFF" fill-rule="evenodd" d="M205 215 H505 A178 178 0 0 1 505 571 H345 V785 H205 Z M345 341 V445 H498 A52 52 0 0 0 498 341 Z"/>
+    <path fill="none" stroke="#121316" stroke-width="190" stroke-miterlimit="6" d="M423 541 L566 712 L842 342"/>
+    <path fill="none" stroke="#FFD02E" stroke-width="136" stroke-miterlimit="6" d="M440 562 L566 712 L842 342"/></g></svg>
