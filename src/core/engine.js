@@ -12,18 +12,20 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 export const W = 1080, H = 1920;
 /** render quality from the URL: ?res=0.6 renders 3D at 60% size (upscaled), ?aa=0 turns MSAA off, ?shadow=1024 */
 const Q = new URLSearchParams(typeof location !== 'undefined' ? location.search : '');
+/** ?wide=1 films the same scenes at 16:9 for the long Sunday video; crop = share of the vertical view kept */
+export const WIDE = !!Q.get('wide'), CROP = +(Q.get('crop') || 0.9);
 export const RES = +(Q.get('res') || 1), AA = +(Q.get('aa') ?? 4), SHADOW = +(Q.get('shadow') || 2048);
 const GRADE = {
   uniforms: { tDiffuse: { value: null }, uVig: { value: 0.35 }, uGrain: { value: 0.025 }, uTime: { value: 0 }, uWarm: { value: 0.04 } },
   vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
   fragmentShader: `uniform sampler2D tDiffuse; uniform float uVig, uGrain, uTime, uWarm; varying vec2 vUv;
     float h(vec2 p){ return fract(sin(dot(p, vec2(12.9898, 78.233)) + uTime * 7.13) * 43758.5453); }
-    void main(){ vec4 c = texture2D(tDiffuse, vUv); vec2 d = vUv - 0.5; d.x *= 0.5625;
+    void main(){ vec4 c = texture2D(tDiffuse, vUv); vec2 d = vUv - 0.5; d.x *= ${WIDE ? '0.8' : '0.5625'};
       c.rgb *= 1.0 - uVig * smoothstep(0.25, 0.75, length(d) * 1.4);
       c.rgb += (h(vUv * 1000.0) - 0.5) * uGrain; c.r += uWarm * 0.5; c.b -= uWarm * 0.5; gl_FragColor = c; }`,
 };
 
-const FXAA = { uniforms: { tDiffuse: { value: null }, px: { value: new THREE.Vector2(1 / (1080 * RES), 1 / (1920 * RES)) } }, vertexShader: GRADE.vertexShader, fragmentShader: `uniform sampler2D tDiffuse; uniform vec2 px; varying vec2 vUv; float l(vec3 c){ return dot(c, vec3(0.299, 0.587, 0.114)); }
+const FXAA = { uniforms: { tDiffuse: { value: null }, px: { value: new THREE.Vector2(1 / ((WIDE ? 1920 : 1080) * RES), 1 / ((WIDE ? 1080 : 1920) * RES)) } }, vertexShader: GRADE.vertexShader, fragmentShader: `uniform sampler2D tDiffuse; uniform vec2 px; varying vec2 vUv; float l(vec3 c){ return dot(c, vec3(0.299, 0.587, 0.114)); }
   void main(){ vec3 m = texture2D(tDiffuse, vUv).rgb; vec3 a = texture2D(tDiffuse, vUv + px * vec2(-1., -1.)).rgb, b = texture2D(tDiffuse, vUv + px * vec2(1., -1.)).rgb, c = texture2D(tDiffuse, vUv + px * vec2(-1., 1.)).rgb, d = texture2D(tDiffuse, vUv + px).rgb;
     float A = l(a), B = l(b), C = l(c), D = l(d), M = l(m), lo = min(M, min(min(A, B), min(C, D))), hi = max(M, max(max(A, B), max(C, D))); if (hi - lo < max(0.03, hi * 0.08)) { gl_FragColor = vec4(m, 1.0); return; }
     vec2 dir = vec2(-((A + B) - (C + D)), (A + C) - (B + D)); float r = max((A + B + C + D) * 0.03, 0.008); dir = clamp(dir / (min(abs(dir.x), abs(dir.y)) + r), -6.0, 6.0) * px;
@@ -53,7 +55,10 @@ export function makeEngine(canvas, { w = W, h = H, samples = 4, shadowSize = 204
       bloom.strength = look.bloom ?? 0.3; bloom.threshold = look.bloomThreshold ?? 0.85; bloom.radius = 0.6;
       renderer.toneMappingExposure = look.exposure ?? 1.0;
       grade.uniforms.uVig.value = look.vignette ?? 0.35; grade.uniforms.uGrain.value = look.grain ?? 0.02; grade.uniforms.uWarm.value = look.warm ?? 0.03; grade.uniforms.uTime.value = look.t ?? 0;
-      composer.render();
+      if (WIDE && camera.isPerspectiveCamera) { // same shot, seen through a wider window; put the camera back afterwards
+        const a = camera.aspect, z = camera.zoom; camera.aspect = 16 / 9; camera.zoom = z / CROP; camera.updateProjectionMatrix();
+        composer.render(); camera.aspect = a; camera.zoom = z; camera.updateProjectionMatrix();
+      } else composer.render();
     },
   };
 }

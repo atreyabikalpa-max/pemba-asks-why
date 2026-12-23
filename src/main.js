@@ -4,7 +4,7 @@
 import { W, H, setCtx, ctx, clamp } from './core/lib.js';
 import { T, loadTiming } from './core/timing.js';
 import { buildCaptions, drawCaption, captionList } from './core/captions.js';
-import { makeEngine, RES, AA } from './core/engine.js';
+import { makeEngine, RES, AA, WIDE } from './core/engine.js';
 import { buildShots } from './shots.js';
 
 const cv = document.getElementById('cv'), GL = document.getElementById('gl');
@@ -16,12 +16,15 @@ function draw(t) {
   ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.letterSpacing = '0px';
   const S = OP._shots; let i = S.length - 1; while (i > 0 && S[i].at > t) i--;
   const sh = S[i], end = i < S.length - 1 ? S[i + 1].at : T.dur, d = end - sh.at, lt = t - sh.at;
-  const blit = () => ctx.drawImage(GL, 0, 0, W, H);
-  ctx.save(); sh.draw(lt, d, t, blit); ctx.restore();
+  const blit = () => { if (!WIDE) return ctx.drawImage(GL, 0, 0, W, H); ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(GL, 0, 0, 1920, 1080); ctx.restore(); };
+  ctx.save(); if (WIDE) ctx.setTransform(0.62, 0, 0, 0.62, 960 - 540 * 0.62, -60); // labels keep their 1080x1920 coordinates
+  sh.draw(lt, d, t, blit); ctx.restore();
   ctx.globalAlpha = 1; ctx.letterSpacing = '0px';
   const fade = 1; /* no fades: the last frame loops into the first */
   if (fade < 1) { ctx.fillStyle = '#000'; ctx.globalAlpha = 1 - fade; ctx.fillRect(0, 0, W, H); ctx.globalAlpha = 1; }
-  drawCaption(t);
+  if (WIDE) ctx.setTransform(0.8, 0, 0, 0.8, 960 - 540 * 0.8, 945 - 1480 * 0.8);
+  if (!/[?&]nocap=1/.test(location.search)) drawCaption(t);
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
 }
 
 (async () => {
@@ -30,7 +33,8 @@ function draw(t) {
     const script = await (await fetch('script.json', { cache: 'no-store' })).json();
     await loadTiming();
     buildCaptions(script);
-    GL.width = Math.round(1080 * RES); GL.height = Math.round(1920 * RES);
+    if (WIDE) { cv.width = 1920; cv.height = 1080; }
+    GL.width = Math.round((WIDE ? 1920 : 1080) * RES); GL.height = Math.round((WIDE ? 1080 : 1920) * RES);
     const E = makeEngine(GL, { w: GL.width, h: GL.height, samples: AA });
     const { shots, cues } = buildShots(E);
     shots.sort((a, b) => a.at - b.at);
