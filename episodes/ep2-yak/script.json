@@ -4,7 +4,10 @@
   "sources": [
     "FAO, The Yak (2nd ed.), ch. 4: yak cope with cold by conserving heat, with a thick fleece of coarse outer hair and an undercoat of fine down.",
     "FAO, The Yak (2nd ed.), ch. 6: the down grows before winter as extra protection against cold and is shed in early summer.",
-    "Wikipedia, Yak: long shaggy hair with a dense woolly undercoat; the hair can form a long skirt that may reach the ground."
+    "Wikipedia, Yak: long shaggy hair with a dense woolly undercoat; the hair can form a long skirt that may reach the ground.",
+    "New World Encyclopedia, Yak: a long, shaggy outer coat on the sides that reaches nearly to the ground.",
+    "Encyclopedia.com (Gale Encyclopedia of Science), Yak: the long, thick coat protects the yak from frigid temperatures; it hangs almost to the ground like a fringe.",
+    "Hellabrunn Zoo, Domestic yak: long, shaggy hair protects yaks against the cold."
   ],
   "lines": [
     { "who": "P", "text": "Help! Where does this yak end?", "caps": "*HELP! | Where does | this *yak | *end?", "gap": 0.9 },
@@ -13,7 +16,7 @@
     { "who": "N", "text": "It hangs down like a big woolly skirt, and it can almost touch the ground!", "caps": "It hangs down | like a big | *woolly skirt | and it can | almost *touch | the *ground!", "gap": 0.35 },
     { "who": "N", "text": "That's because yaks live high up, where the wind is freezing cold.", "caps": "That's because | yaks live | *high up | where the *wind | is *freezing cold", "gap": 0.35 },
     { "who": "N", "text": "So a yak wears two coats at once.", "caps": "So a yak | wears *two coats | at *once", "gap": 0.35 },
-    { "who": "N", "text": "The long hair on the outside keeps out the wind and the snow.", "caps": "The *long hair | on the *outside | keeps out | the *wind | and the *snow", "gap": 0.3 },
+    { "who": "N", "text": "The long, shaggy hair on the outside helps to keep out the cold.", "caps": "The *long, | shaggy hair | on the *outside | helps to | *keep out | the *cold", "gap": 0.3 },
     { "who": "N", "text": "And hiding underneath is soft, fluffy wool that keeps him warm.", "caps": "And hiding | *underneath | is soft | *fluffy wool | that keeps | him *warm", "gap": 0.35 },
     { "who": "P", "text": "Ooh! It's so cosy in here!", "caps": "*Ooh! | It's so | *cosy in here!", "gap": 0.4 },
     { "who": "N", "text": "And when summer comes, the fluffy wool drops off, so he doesn't get too hot.", "caps": "And when | *summer comes | the fluffy wool | *drops off | so he | doesn't get | too *hot", "gap": 0.35 },

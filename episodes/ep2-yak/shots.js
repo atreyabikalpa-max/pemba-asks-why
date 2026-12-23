@@ -74,24 +74,24 @@ export function buildShots(E) {
   add({ id: 'S06', at: cut(5), note: 'yak face to camera, proud; Pemba on his back holds up two', draw(lt, d, t, blit) {
     reset(t); place(Y, 0, -0.3, -PI / 2 + 0.22); const n = sin(PI * seg(t, Wd('two', 5), Wd('two', 5) + 0.35)); Y.pose({ head: [6 - 9 * n, 0, 5 * sin(lt * 3)], lid: blinkAt(lt + 1.4, 0.15, 2.0), look: [0, 6], ear: 16 * n }); U.uWind.value = 0.05;
     place(P, 0.72, 1.25, -0.4); P.pose({ armR: [-20, 0, 60 + 80 * eob(seg(t, Wd('two', 5) - 0.1, Wd('two', 5) + 0.15))], armL: [0, 0, -20], head: [-6, -20, 8], mouth: 0.4, lid: blinkAt(lt + 0.7, 0, 2), look: [-14, 12], tail: { up: 40, wag: 14 * sin(t * 6) }, y: 0.05 * n });
-    cam.fov = 34; cam.position.copy(lv(V3(0.3, 1.15, 6.5), V3(0.22, 1.18, 5.9), eio(lt / d))); at(0.2, 1.16, 0.5); go(t, 0, 0.8, face(0.1, 1.2, 1.1), blit);
+    cam.fov = 34; cam.position.copy(lv(V3(0.36, 1.15, 6.6), V3(0.36, 1.18, 6.2), eio(lt / d))); at(0.34, 1.16, 0.5); go(t, 0, 0.8, face(0.1, 1.2, 1.1), blit);
     pill('2 COATS', 540, 250, eob(seg(t, Wd('two', 5), Wd('two', 5) + 0.22)), YL, BG, 96); } });
   cue(Wd('two', 5), 'pop'); cue(Wd('coats', 5), 'pop', { gain: 0.8 });
 
   // 7 · coat 1: close on the long hair, snow slides past it; Pemba shelters on the calm side
-  add({ id: 'S07', at: cut(6), note: 'coat 1: snow blows against the long hair and slides off', draw(lt, d, t, blit) {
+  add({ id: 'S07', at: cut(6), note: 'coat 1: cold snowy weather outside the long hair', draw(lt, d, t, blit) {
     reset(t); SN.visible = true; SN.at(-0.2, 0, 1.0, t, 1, 2.6, 1.3); U.uWind.value = 0.34 + 0.10 * sin(t * 4); Y.pose({ ...chew(t), lid: 0.4 }); const k = eio(lt / d);
     place(P, -0.42, 0.95, 0.45); P.pose({ armR: [-88, 0, 34], armL: [-20, 0, -14], head: [-8, 34, 0], lid: blinkAt(lt + 0.9, 0, 2), mouth: 0.3, look: [14, 8], tail: { up: 36, wag: 10 * sin(t * 6) }, scarf: 24 });
-    cam.fov = 33; cam.position.copy(lv(V3(-0.45, 0.95, 5.2), V3(0.1, 0.95, 4.8), k)); at(lerp(-0.15, 0.0, k), 0.95, 0.4); go(t, 0, 0.4, face(0, 0.9, 0.7), blit);
+    cam.fov = 33; cam.position.copy(lv(V3(-0.45, 0.95, 5.2), V3(-0.18, 0.95, 4.9), k)); at(lerp(-0.15, -0.18, k), 0.95, 0.4); go(t, 0, 0.4, face(0, 0.9, 0.7), blit);
     pill('COAT 1: LONG HAIR', 540, 250, eob(seg(t, Wd('long', 6), Wd('long', 6) + 0.22)), YL, BG, 72); } });
-  cue(Wd('long', 6), 'pop'); cue(Wd('wind', 6) - 0.1, 'whoosh', { gain: 0.9 }); cue(Wd('snow', 6), 'sparkle', { dur: 0.5, gain: 0.6 });
+  cue(Wd('long', 6), 'pop'); cue(Wd('helps', 6) - 0.1, 'whoosh', { gain: 0.9 }); cue(Wd('cold', 6), 'sparkle', { dur: 0.5, gain: 0.6 });
 
   // 8 · coat 2: Pemba opens the hair like curtains; soft wool inside
   { const op = Wd('underneath', 7) - 0.1;
     add({ id: 'S08', at: cut(7), note: 'Pemba parts the hair like curtains: fluffy cream wool inside', draw(lt, d, t, blit) {
       reset(t); const o = eob(seg(t, op, op + 0.45)), pet = seg(t, Wd('fluffy', 7), Wd('fluffy', 7) + 0.3); U.uPart.value = 1.55 * o; U.uPX.value = 0; Y.pose({ lid: 0.4 }); place(P, -0.34, 0.95, lerp(PI, 0.7, eio(seg(t, Wd('soft', 7) - 0.1, Wd('soft', 7) + 0.25))));
       const f = t > Wd('soft', 7); P.pose({ head: f ? [-4, 0, 6] : [-6, 0, 0], armL: f ? [0, 0, -18] : [-85, 0, lerp(20, -45, o)], armR: f ? [-80, 0, 50 + 10 * sin(t * 9) * pet] : [-85, 0, lerp(-20, 45, o)], mouth: f ? 0.45 : 0, lid: f ? blinkAt(lt, 0, 2.2) : 0, look: [10, 6], tail: { up: 34, wag: 18 * sin(t * 6) }, y: 0.05 * sin(PI * seg(t, op, op + 0.3)) });
-      cam.fov = 31; cam.position.copy(lv(V3(0.05, 0.9, 5.3), V3(-0.02, 0.9, 4.6), eio(lt / d))); at(0.02, 0.88, 0.4); go(t, 0, 0.5, face(0, 0.8, 0.6), blit);
+      cam.fov = 31; cam.position.copy(lv(V3(-0.1, 0.9, 5.3), V3(-0.18, 0.9, 4.75), eio(lt / d))); at(-0.18, 0.88, 0.4); go(t, 0, 0.5, face(0, 0.8, 0.6), blit);
       pill('COAT 2: SOFT WOOL', 540, 250, eob(seg(t, Wd('fluffy', 7), Wd('fluffy', 7) + 0.22)), YL, BG, 72); } });
     cue(op, 'zip', { gain: 1.1 }); cue(op + 0.25, 'sparkle', { dur: 0.8 }); cue(Wd('fluffy', 7), 'pop'); }
 
@@ -116,7 +116,7 @@ export function buildShots(E) {
   add({ id: 'S11', at: cut(10), note: 'Pemba hugs the yak\'s big nose', draw(lt, d, t, blit) {
     reset(t); place(Y, 0, -0.55, -PI / 2 + 0.12); const n = eio(seg(lt, 0.15, 0.6)); Y.pose({ head: [22 * n, 0, 4 * sin(lt * 3)], lid: lerp(0.25, 0.98, eio(seg(lt, 0.7, 1.0))), look: [0, -14], ear: 10 * sin(lt * 6) }); U.uWind.value = 0.05;
     place(P, 0.5, 1.22, -0.55); P.pose({ armL: [-80, 0, -26], armR: [-40, 0, 120 + 16 * sin(t * 12)], head: [-14, -22, 6], mouth: talk(t, 10, 0.8), lid: t > Le(10) ? 0.95 : blinkAt(lt + 0.4, 0, 2), look: [-14, 16], tail: { up: 44, wag: 24 * sin(t * 9) }, y: 0.05 * Math.abs(sin(t * 6)) });
-    cam.fov = 31; cam.position.copy(lv(V3(0.55, 0.92, 4.9), V3(0.4, 0.92, 4.4), eio(lt / d))); at(0.2, 0.95, 0.8); go(t, 0, 0.9, face(0.2, 0.9, 1.2), blit); } });
+    cam.fov = 31; cam.position.copy(lv(V3(0.55, 0.92, 5.2), V3(0.45, 0.92, 4.8), eio(lt / d))); at(0.34, 0.95, 0.8); go(t, 0, 0.9, face(0.2, 0.9, 1.2), blit); } });
   cue(cut(10) + 0.2, 'pop'); cue(Le(10), 'sparkle', { dur: 0.6, gain: 0.7 });
 
   // 12 · another coat: Pemba in a wool coat, snow falling; the yak sneezes him back into the hair: loops

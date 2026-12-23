@@ -1,5 +1,5 @@
 {
- "duration": 38.848,
+ "duration": 39.113,
  "voice": "chatterbox",
  "lines": [
   {
@@ -40,39 +40,39 @@
   },
   {
    "i": 6,
-   "text": "The long hair on the outside keeps out the wind and the snow.",
+   "text": "The long, shaggy hair on the outside helps to keep out the cold.",
    "start": 17.259,
-   "end": 20.255
+   "end": 20.52
   },
   {
    "i": 7,
    "text": "And hiding underneath is soft, fluffy wool that keeps him warm.",
-   "start": 20.555,
-   "end": 23.976
+   "start": 20.82,
+   "end": 24.241
   },
   {
    "i": 8,
    "text": "Ooh! It's so cosy in here!",
-   "start": 24.326,
-   "end": 26.689
+   "start": 24.591,
+   "end": 26.954
   },
   {
    "i": 9,
    "text": "And when summer comes, the fluffy wool drops off, so he doesn't get too hot.",
-   "start": 27.089,
-   "end": 31.196
+   "start": 27.354,
+   "end": 31.461
   },
   {
    "i": 10,
    "text": "Thank you, Mister Yak!",
-   "start": 31.546,
-   "end": 32.59
+   "start": 31.811,
+   "end": 32.855
   },
   {
    "i": 11,
    "text": "So if you ever feel cold, just do what the yak does, and put on another coat.",
-   "start": 32.94,
-   "end": 36.698
+   "start": 33.205,
+   "end": 36.963
   }
  ]
 }
