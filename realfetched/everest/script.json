@@ -1,7 +1,7 @@
 {
- "title": "Dropped on Everest: The Cold Isn't What Gets You First",
- "lead": 0.15,
- "outro": 0.8,
+ "title": "Swim Shorts on Everest: You'd Have 2 Minutes",
+ "lead": 0.08,
+ "outro": 0.35,
  "gap": 0.28,
  "music": "tension",
  "sources": [
@@ -10,95 +10,97 @@
   "US Navy Operation Everest report: unacclimatized men faint within a few minutes at such altitudes",
   "Himalayan Database via A. Arnette and NZ Herald: about 200 climbers, around 3 percent, without bottled oxygen",
   "A. Arnette / Bristol Univ.: acclimatization raises red blood cell production",
-  "Wikipedia / UCAR: about two thirds of the atmosphere's mass lies below the height of Everest's summit"
+  "Wikipedia / UCAR: about two thirds of the atmosphere's mass lies below the height of Everest's summit",
+  "National Geographic (2016) and J. Wilderness Med. 1993: doctors warned Messner and Habeler (8 May 1978) of irreversible brain damage"
  ],
  "lines": [
   {
    "who": "N",
    "p": 0,
-   "text": "Imagine you're on your couch, and one second later, you're standing on top of Mount Everest.",
-   "caps": "Imagine you're | on your *couch | and *one second | later | you're standing | on top of | Mount *Everest"
+   "text": "You're at the beach. You blink. And now you're standing on top of Mount Everest!",
+   "caps": "You're at | the *beach | You *blink | And now | you're standing | on top of | Mount *Everest!"
   },
   {
    "who": "N",
    "p": 0,
-   "text": "No mask. No training. Just you, in shorts.",
-   "caps": "No *mask | No *training | Just you | in *shorts"
+   "text": "No mask. No jacket. Just swim shorts. So what gets you first, the cold?",
+   "caps": "No *mask | No *jacket | Just *swim | *shorts | So what | gets you *first | the *cold?"
+  },
+  {
+   "who": "N",
+   "p": 0,
+   "text": "Nope. It's the air!",
+   "caps": "*Nope | It's the *air!"
   },
   {
    "who": "N",
    "p": 1,
-   "text": "You'd think the cold would get you first. But it's not the cold. It's the air.",
-   "caps": "You'd think | the *cold | would get you | *first | But it's | *not the cold | It's the *air"
+   "text": "At the beach, the whole sky is pressing down on you, so every breath is packed with oxygen.",
+   "caps": "At the *beach | the whole *sky | is pressing | *down | on you | so every | *breath | is *packed | with *oxygen"
+  },
+  {
+   "who": "N",
+   "p": 1,
+   "text": "Up here, most of that sky is below you! Same breath, but only a third of the oxygen.",
+   "caps": "*Up here | most of | that sky | is *below you! | Same *breath | but only | a *third | of the *oxygen"
   },
   {
    "who": "N",
    "p": 2,
-   "text": "Down at the beach, the weight of all the air above you squeezes it tight, so every breath is packed with oxygen.",
-   "caps": "Down at | the *beach | the *weight | of all the air | *above you | *squeezes | it tight | so every *breath | is *packed | with *oxygen"
+   "text": "So you gasp. Your heart goes crazy. And your brain? It's already losing!",
+   "caps": "So you *gasp | Your *heart | goes *crazy | And your | *brain? | It's already | *losing!"
   },
   {
    "who": "N",
    "p": 2,
-   "text": "But up here, most of that air is below you. What's left is spread so thin, that the same big breath gives you only a third of the oxygen.",
-   "caps": "But *up here | most of | that air | is *below you | What's left | is spread | so *thin | that the same | *big breath | gives you | only a *third | of the *oxygen"
+   "text": "You've got about two minutes before you stop thinking straight.",
+   "caps": "You've got | about | *two minutes | before you | stop *thinking | *straight"
   },
   {
    "who": "N",
    "p": 3,
-   "text": "So you start gasping. Your heart is pounding, trying to push what little oxygen you have around your body.",
-   "caps": "So you start | *gasping | Your *heart | is *pounding | trying to push | what *little | *oxygen | you have | around | your *body"
+   "text": "Your vision closes in. And here's the creepy part. You might feel amazing!",
+   "caps": "Your *vision | *closes in | And here's | the *creepy | part | You might | feel *amazing!"
   },
   {
    "who": "N",
    "p": 3,
-   "text": "But it can't keep up. And the first thing to go, is your brain.",
-   "caps": "But it | *can't | keep up | And the | *first thing | to go | is your *brain"
+   "text": "A few minutes later? Out cold.",
+   "caps": "A *few minutes | later? | *Out cold"
   },
   {
    "who": "N",
    "p": 4,
-   "text": "You get about two minutes before you stop thinking straight. The edges of your vision go dark.",
-   "caps": "You get about | *two minutes | before you | stop *thinking | *straight | The *edges | of your *vision | go *dark"
+   "text": "But in 1978, two climbers went up with no oxygen tanks at all. Doctors warned they'd come back with brain damage.",
+   "caps": "But in *1978 | *two climbers | went up | with *no | *oxygen tanks | at all | *Doctors | warned | they'd come back | with *brain | *damage",
+   "say": "But in nineteen seventy-eight, two climbers went up with no oxygen tanks at all. Doctors warned they'd come back with brain damage."
   },
   {
    "who": "N",
    "p": 4,
-   "text": "And here's the creepy part. You might not even be scared. You might feel amazing, because your judgment is already gone.",
-   "caps": "And here's | the *creepy | part | You might not | even be *scared | You might | feel *amazing | because your | *judgment | is already | *gone"
+   "text": "They came back fine! And around two hundred people have done it since.",
+   "caps": "They came | back *fine! | And around | *two hundred | people | have *done it | since"
   },
   {
    "who": "N",
    "p": 5,
-   "text": "A few minutes later, you're out cold.",
-   "caps": "A *few minutes | later | you're *out cold"
+   "text": "The trick? Weeks on the mountain. Up, down, and up again, until their blood was loaded with extra red cells.",
+   "caps": "The *trick? | *Weeks | on the *mountain | *Up | *down | and *up again | until their | *blood | was *loaded | with extra | *red cells"
   },
   {
    "who": "N",
-   "p": 6,
-   "text": "So how have around two hundred people stood right here, with no oxygen tank, wide awake?",
-   "caps": "So *how | have around | *two hundred | people | stood | right *here | with no | *oxygen tank | *wide awake?"
-  },
-  {
-   "who": "N",
-   "p": 7,
-   "text": "They didn't rush it. They spent weeks climbing up, coming back down, and going up again, until their bodies learned to breathe deeper, and made extra red blood cells, to catch every bit of oxygen they could.",
-   "caps": "They didn't | *rush it | They spent | *weeks | climbing *up | coming back | *down | and going | up *again | until their | *bodies learned | to breathe | *deeper | and made | *extra red | *blood cells | to catch | *every bit | of oxygen | they could"
-  },
-  {
-   "who": "N",
-   "p": 7,
-   "text": "The mountain never got any easier. They just got ready for it.",
-   "caps": "The *mountain | never got | any *easier | They just | got *ready | for it"
+   "p": 5,
+   "text": "The air never changed. Their blood did.",
+   "caps": "The *air | never changed | Their *blood | *did"
   }
  ],
  "gaps": [
-  0.45,
-  0.4,
-  0.35,
-  0.5,
-  0.6,
-  0.35,
-  0.5
- ]
+  0.16,
+  0.16,
+  0.14,
+  0.24,
+  0.18
+ ],
+ "rate": 3.55,
+ "maxpause": 0.34
 }
