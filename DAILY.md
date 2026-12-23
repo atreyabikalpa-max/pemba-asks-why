@@ -45,8 +45,15 @@ export SOFTWARE_GL=1
 QS='&res=0.5&aa=4&nob=1&shadow=1024' node tools/capture.mjs sheet review/a.jpg 1.05 13    # LOOK at it, fix, repeat
 QS='&res=0.35&aa=0' node tools/capture.mjs check       # must say CHECK OK
 QS='&res=0.35&aa=0' node tools/capture.mjs cues && python tools/mix.py .
-bash render.sh "renders/episode.mp4"                   # 40 to 70 minutes on 2 cores. Run it in the background and wait in 9 minute steps; run the same command again to resume
+bash render.sh "renders/episode.mp4"                   # about 10 to 20 minutes on 2 cores at the default res 0.75 (looks the same as res 1). Run it in the background; run the same command again to resume
 ```
+**Be quick (the owner asked for this).** Do slow things side by side, never one after the other:
+- Install and `voice.py` run in the background from the first minute, while you write `shots.js`. Record 2 takes a line; redo only the lines that fail.
+- Reuse sets and characters from `src/core/` with new props, light and camera work. Sculpt at most one or two new things a day.
+- Test pictures at `res=0.4&aa=0`, one full sheet per round. Fix everything you see in one go: aim for 3 rounds, not 10. The quality gate in section 5 stays the same.
+- While the film renders, write the title, captions, Story card and the parents' line. Upload to Buffer while YouTube is processing.
+- Aim to be live on every platform within 90 minutes of starting. The widescreen copy comes after that. Note the real minutes of each step in `RESULTS.md` once a week.
+
 Useful parts: `Critter` (Pemba, and a friend with other colours), `valley(E, { day: true })` or night, `space(E)`, `makeMoon`, `Yak`, `puffs` (wool, clouds), `snow`, and `sdf.js` to sculpt anything new. Put reusable new characters or places in `src/core/` and copy them back to this repo.
 
 Render speed: `aa=4` is over 4 times slower than the default `aa=0&fxaa=1` and looks no better. Time 0.3 s of your heaviest shot first (`node tools/capture.mjs video /tmp/t.mp4 5 5.3`); over 5 seconds a frame means too much geometry. After any change to shots or timing, render with `FRESH=1`.
