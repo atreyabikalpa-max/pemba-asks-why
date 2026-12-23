@@ -1,9 +1,9 @@
 # Daily episode runbook
 
-Goal: one new, finished Pemba episode a day on YouTube channel **Pemba Asks Why** (`UC8IkhSXbd9s937yzBinfLSQ`). Never touch the channel The_unseen9.
+Goal: one new, finished Pemba episode a day on YouTube channel **Pemba Asks Why** (`UC8IkhSXbd9s937yzBinfLSQ`), then on Pemba's TikTok and Instagram. Never touch the channel The_unseen9.
 
 ## 0. Anything waiting?
-If an entry in `published` has status `pending upload`, its film is finished but Zapier refused the upload. List the channel's uploads first: if that title is already there, just record its id. If not, publish it now with the details in `pending` (section 6), then set `youtube`, status `public`, remove `pending`, commit and push. Do this before anything else.
+If an entry in `published` has status `pending upload`, its film is finished but Zapier refused the upload. List the channel's uploads first: if that title is already there, just record its id. If not, publish it now with the details in `pending` (section 6), then post it to TikTok and Instagram if its `tiktok` / `instagram` fields are missing, then set `youtube`, status `public`, remove `pending`, commit and push. Do this before anything else.
 
 ## 1. Pick
 Read `episodes.json`. Take the first idea that is not in `published`. If fewer than 5 ideas are left, add 10 new ones (questions a 4 to 7 year old asks). Skip anything medical, scary, religious, political, or that a child could copy and get hurt.
@@ -48,4 +48,10 @@ If a point fails, fix it. If it cannot be fixed today, upload as `private` and s
 2. Zapier, YouTube `upload_video`, connection `0299e51e-aaa3-8a91-813b-51b4441d0ae1`. **First confirm with `find_channel` (no parameters) on that connection that the channel is Pemba Asks Why.**
    Title: `<Question> <one emoji> Pemba Asks Why`. Description: 2 or 3 sentences, then hashtags starting with #shorts. Category 27, `made_for_kids: true`, `privacy_status: public`, language en.
 3. If Zapier answers 429, wait 75 seconds, list the uploads playlist `UU8IkhSXbd9s937yzBinfLSQ`, and retry only if the video is not there (up to 3 tries). Still refused: save the entry with status `pending upload` and a `pending` block, as in section 0, and say so. The upload allowance resets at midnight US Pacific time. Upload once only. If the result is unclear, list the channel's uploads before trying again.
-4. Save `script.json`, `shots.js`, `data/` (without mix.wav), new `src/core` files and a cover to `episodes/<slug>/`, add the video to `published` and remove the idea in `episodes.json`, commit, push to `main`. Do not commit the MP4 to `main`.
+4. **TikTok and Instagram, through the Buffer connector** (organization `6b2b4e7b980c16b8f3aa8ab5`). Do this only after the YouTube upload is public. If YouTube refused it as `pending upload` but the film passed the quality gate, still post here.
+   - TikTok channel `6b2b508301be4a856cc07414` and Instagram channel `6b2b4fe801be4a856cc06efc`. These two only.
+   - `upload_asset` with the direct link from `publish_file.sh`, wait until it is `ready`, then `create_post` once per channel: `mode: shareNow`, `schedulingType: automatic`. TikTok: `metadata.tiktok.isAiGenerated: true`. Instagram: `metadata.instagram` = `type: reel`, `shouldShareToFeed: true`, `isAiGenerated: true`.
+   - These apps are for people aged 13 and over, so write the caption **to parents**: one line starting from the child's question, one line about Pemba, then 5 hashtags (TikTok: #parenting #kidsoftiktok #scienceforkids #redpanda + 1 topic tag; Instagram: #parenting #momlife #scienceforkids #redpanda + 1 topic tag).
+   - Check with `get_post` until each is `sent` or `error`. Before any retry, use `list_posts` to be sure it did not go out. Never post the same film twice on one channel.
+   - Films kept private on YouTube because of a failed check are not posted here at all.
+5. Save `script.json`, `shots.js`, `data/` (without mix.wav), new `src/core` files and a cover to `episodes/<slug>/`, add the video to `published` (with the `youtube`, `tiktok` and `instagram` post ids) and remove the idea in `episodes.json`, commit, push to `main`. Do not commit the MP4 to `main`.
