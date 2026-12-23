@@ -1,0 +1,58 @@
+{
+ "question": "Why does your tummy rumble?",
+ "title": "There's a MONSTER in Your Tummy?! 😱",
+ "twist": "The loudest tummy is the empty one.",
+ "look": "Night. Pemba's tummy shakes the whole room. He shrinks and goes in with a torch: a big empty pink cave that squeezes like an accordion. Loop: he eats, all quiet, then the yak next door goes GRRRBLE and he screams.",
+ "care": "Never link food to being good or bad, or to body size.",
+ "sources": [
+  "Scientific American: muscles squeeze food, gas and fluid; louder when empty because nothing muffles it",
+  "Harvard Health: normal movement of stomach and intestines",
+  "Live Science: happens hungry or full"
+ ],
+ "lines": [
+  {
+   "who": "P",
+   "text": "Help! There's a monster in my tummy!"
+  },
+  {
+   "who": "N",
+   "text": "Then let's go in and find him."
+  },
+  {
+   "who": "P",
+   "text": "Hello? Mister Monster?"
+  },
+  {
+   "who": "N",
+   "text": "Nobody home. Your tummy is empty! And that's why it's so loud."
+  },
+  {
+   "who": "N",
+   "text": "It's a stretchy bag of muscle, and it loves to squeeze."
+  },
+  {
+   "who": "N",
+   "text": "Squeeze! It pushes air and juice along, and that goes..."
+  },
+  {
+   "who": "P",
+   "text": "Grrrrumble!"
+  },
+  {
+   "who": "N",
+   "text": "It rumbles after lunch, too. But the food keeps it quiet, like a pillow."
+  },
+  {
+   "who": "P",
+   "text": "So the monster was me?"
+  },
+  {
+   "who": "N",
+   "text": "It was you all along. And I think he's hungry!"
+  },
+  {
+   "who": "P",
+   "text": "Feed the monster!"
+  }
+ ]
+}

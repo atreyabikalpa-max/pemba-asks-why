@@ -1,0 +1,58 @@
+{
+ "question": "What are boogers made of?",
+ "title": "What Are BOOGERS Actually Made Of?! 👃🤢",
+ "twist": "The gross goo is a hero that catches dust before it reaches your lungs.",
+ "look": "Inside a giant pink cartoon nose: soft cave, bendy hairs, green goo. Pemba is stuck up to his waist. Payoff: dust balls fly in on the wind and splat into the goo. Loop: ACHOO blows him out, he lands in another nose.",
+ "care": "Clean cartoon goo. Pemba never eats it. Give no amount: sources disagree (half a cup to over a litre).",
+ "sources": [
+  "Nemours KidsHealth, What's a Booger?: mucus traps dust and germs, cilia move it, dries into boogers",
+  "Science News Explores, Let's learn about snot: traps dust and germs before the lungs; most of it slides down your throat unnoticed",
+  "NIH News in Health, Marvels of Mucus: 'like flypaper'; nobody is sure how much we make"
+ ],
+ "lines": [
+  {
+   "who": "P",
+   "text": "Help! I'm stuck in green goo!"
+  },
+  {
+   "who": "N",
+   "text": "Um, Pemba? You're inside a nose."
+  },
+  {
+   "who": "P",
+   "text": "A nose? Then what is THIS?"
+  },
+  {
+   "who": "N",
+   "text": "That's snot! And your nose makes lots and lots of it, every single day."
+  },
+  {
+   "who": "P",
+   "text": "Where does it all go?"
+  },
+  {
+   "who": "N",
+   "text": "Down your throat. You swallow most of it!"
+  },
+  {
+   "who": "P",
+   "text": "Eeeww!"
+  },
+  {
+   "who": "N",
+   "text": "But snot is a hero. Look out! Here comes dust, and germs!"
+  },
+  {
+   "who": "N",
+   "text": "Splat! The sticky goo grabs them, before they reach your lungs."
+  },
+  {
+   "who": "N",
+   "text": "Then it dries up, and ta-da! A booger."
+  },
+  {
+   "who": "P",
+   "text": "Uh oh. Is the nose going to sneeze?"
+  }
+ ]
+}

@@ -1,0 +1,58 @@
+{
+ "question": "Why do beavers have orange teeth?",
+ "title": "This Beaver Has IRON in His TEETH?! 🦫",
+ "twist": "Teeth with real metal in them that never stop growing.",
+ "look": "Pemba sits high in a tree that is tipping over; a cheerful beaver chews below. Close-up: camera zooms into the shiny orange front layer. What-if: the teeth grow past his toes. Loop: Pemba climbs a new tree, CRUNCH.",
+ "care": "NEVER say the iron makes them orange: a 2024 study found it does not. Pemba nibbles an apple at the end, not wood.",
+ "sources": [
+  "Smithsonian National Zoo: iron in the enamel strengthens it; teeth grow all their life; self-sharpening",
+  "MIT Technology Review 2024: iron-rich enamel, never stop growing",
+  "Chemistry World / Max Planck 2024 (Srot et al.): the iron is NOT what makes them orange"
+ ],
+ "lines": [
+  {
+   "who": "P",
+   "text": "Aaah! Somebody is eating my tree!"
+  },
+  {
+   "who": "P",
+   "text": "And why are his teeth orange?"
+  },
+  {
+   "who": "N",
+   "text": "That's a beaver. And his teeth have real iron in them!"
+  },
+  {
+   "who": "P",
+   "text": "Iron? Like a hammer?"
+  },
+  {
+   "who": "N",
+   "text": "Just a tiny bit, on the outside. It makes them super strong."
+  },
+  {
+   "who": "N",
+   "text": "But here's the weird part. They never stop growing!"
+  },
+  {
+   "who": "P",
+   "text": "Never? They could reach his toes!"
+  },
+  {
+   "who": "N",
+   "text": "They could! But every bite of wood wears them down."
+  },
+  {
+   "who": "N",
+   "text": "And chewing keeps them sharp, too."
+  },
+  {
+   "who": "P",
+   "text": "So he has to chew forever?"
+  },
+  {
+   "who": "N",
+   "text": "Forever! So, Pemba, maybe pick another tree."
+  }
+ ]
+}

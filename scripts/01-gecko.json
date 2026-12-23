@@ -1,0 +1,58 @@
+{
+ "question": "Why do geckos drop their tails?",
+ "title": "This Gecko's Tail FELL OFF... and It's Still Wiggling! 🦎",
+ "twist": "She dropped it on purpose, and the tail keeps dancing without her.",
+ "look": "A sunny stone wall. Pemba holds a wriggling tail in his paw; a tailless gecko looks at him. Loop: he hugs his own tail, backs into the next gecko, SNAP, first frame again. The tail breaks cleanly like a toy brick, no blood.",
+ "care": "Show a house gecko or leopard gecko, not a crested gecko (theirs does not grow back).",
+ "sources": [
+  "PMC3180301 leopard gecko: fracture planes, arterial sphincters, regrowth",
+  "WSU Ask Dr. Universe: weak spots; new tail is cartilage; crested geckos do not regrow",
+  "Australian Geographic: distracts the predator, regrows"
+ ],
+ "lines": [
+  {
+   "who": "P",
+   "text": "Aaah! I broke the gecko!"
+  },
+  {
+   "who": "P",
+   "text": "And the tail is still dancing!"
+  },
+  {
+   "who": "N",
+   "text": "Relax, Pemba. She dropped it on purpose!"
+  },
+  {
+   "who": "P",
+   "text": "On purpose? But why?"
+  },
+  {
+   "who": "N",
+   "text": "Watch. Here comes a hungry bird, and... snap! Off pops the tail."
+  },
+  {
+   "who": "N",
+   "text": "It wiggles like crazy, so the bird chases the wrong end."
+  },
+  {
+   "who": "P",
+   "text": "And the gecko just tiptoes away!"
+  },
+  {
+   "who": "N",
+   "text": "Inside her tail are secret weak spots, made for snapping."
+  },
+  {
+   "who": "N",
+   "text": "And the best part? She grows a brand new one!"
+  },
+  {
+   "who": "P",
+   "text": "Ooh! Can I grow a new tail too?"
+  },
+  {
+   "who": "N",
+   "text": "Nope! So hold on tight to yours."
+  }
+ ]
+}
