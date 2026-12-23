@@ -1,84 +1,84 @@
 {
- "duration": 79.652,
+ "duration": 50.043,
  "voice": "chatterbox-turbo",
  "lines": [
   {
    "i": 0,
-   "text": "Imagine you're on your couch, and one second later, you're standing on top of Mount Everest.",
-   "start": 0.15,
-   "end": 4.53
+   "text": "You're at the beach. You blink. And now you're standing on top of Mount Everest!",
+   "start": 0.08,
+   "end": 3.353
   },
   {
    "i": 1,
-   "text": "No mask. No training. Just you, in shorts.",
-   "start": 5.25,
-   "end": 8.79
+   "text": "No mask. No jacket. Just swim shorts. So what gets you first, the cold?",
+   "start": 3.659,
+   "end": 7.866
   },
   {
    "i": 2,
-   "text": "You'd think the cold would get you first. But it's not the cold. It's the air.",
-   "start": 9.507,
-   "end": 14.227
+   "text": "Nope. It's the air!",
+   "start": 8.172,
+   "end": 9.269
   },
   {
    "i": 3,
-   "text": "Down at the beach, the weight of all the air above you squeezes it tight, so every breath is packed with oxygen.",
-   "start": 14.76,
-   "end": 20.96
+   "text": "At the beach, the whole sky is pressing down on you, so every breath is packed with oxygen.",
+   "start": 9.536,
+   "end": 14.249
   },
   {
    "i": 4,
-   "text": "But up here, most of that air is below you. What's left is spread so thin, that the same big breath gives you only a third of the oxygen.",
-   "start": 21.56,
-   "end": 29.86
+   "text": "Up here, most of that sky is below you! Same breath, but only a third of the oxygen.",
+   "start": 14.583,
+   "end": 19.472
   },
   {
    "i": 5,
-   "text": "So you start gasping. Your heart is pounding, trying to push what little oxygen you have around your body.",
-   "start": 30.401,
-   "end": 36.121
+   "text": "So you gasp. Your heart goes crazy. And your brain? It's already losing!",
+   "start": 19.837,
+   "end": 23.669
   },
   {
    "i": 6,
-   "text": "But it can't keep up. And the first thing to go, is your brain.",
-   "start": 36.641,
-   "end": 40.461
+   "text": "You've got about two minutes before you stop thinking straight.",
+   "start": 23.984,
+   "end": 26.187
   },
   {
    "i": 7,
-   "text": "You get about two minutes before you stop thinking straight. The edges of your vision go dark.",
-   "start": 41.173,
-   "end": 45.753
+   "text": "Your vision closes in. And here's the creepy part. You might feel amazing!",
+   "start": 26.455,
+   "end": 29.783
   },
   {
    "i": 8,
-   "text": "And here's the creepy part. You might not even be scared. You might feel amazing, because your judgment is already gone.",
-   "start": 46.453,
-   "end": 54.153
+   "text": "A few minutes later? Out cold.",
+   "start": 30.076,
+   "end": 31.68
   },
   {
    "i": 9,
-   "text": "A few minutes later, you're out cold.",
-   "start": 54.899,
-   "end": 56.959
+   "text": "But in 1978, two climbers went up with no oxygen tanks at all. Doctors warned they'd come back with brain damage.",
+   "start": 32.092,
+   "end": 37.958
   },
   {
    "i": 10,
-   "text": "So how have around two hundred people stood right here, with no oxygen tank, wide awake?",
-   "start": 57.532,
-   "end": 62.572
+   "text": "They came back fine! And around two hundred people have done it since.",
+   "start": 38.27,
+   "end": 41.404
   },
   {
    "i": 11,
-   "text": "They didn't rush it. They spent weeks climbing up, coming back down, and going up again, until their bodies learned to breathe deeper, and made extra red blood cells, to catch every bit of oxygen they could.",
-   "start": 63.291,
-   "end": 74.511
+   "text": "The trick? Weeks on the mountain. Up, down, and up again, until their blood was loaded with extra red cells.",
+   "start": 41.85,
+   "end": 47.418
   },
   {
    "i": 12,
-   "text": "The mountain never got any easier. They just got ready for it.",
-   "start": 75.111,
-   "end": 78.791
+   "text": "The air never changed. Their blood did.",
+   "start": 47.712,
+   "end": 49.625
   }
  ]
 }
