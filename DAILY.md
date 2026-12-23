@@ -2,10 +2,13 @@
 
 Goal: one new, finished Pemba episode a day on YouTube channel **Pemba Asks Why** (`UC8IkhSXbd9s937yzBinfLSQ`). Never touch the channel The_unseen9.
 
+## 0. Anything waiting?
+If an entry in `published` has status `pending upload`, its film is finished but Zapier refused the upload. List the channel's uploads first: if that title is already there, just record its id. If not, publish it now with the details in `pending` (section 6), then set `youtube`, status `public`, remove `pending`, commit and push. Do this before anything else.
+
 ## 1. Pick
 Read `episodes.json`. Take the first idea that is not in `published`. If fewer than 5 ideas are left, add 10 new ones (questions a 4 to 7 year old asks). Skip anything medical, scary, religious, political, or that a child could copy and get hurt.
 
-If an entry in `published` already has today's date (Asia/Kathmandu), stop: today's episode exists.
+If an entry in `published` already has today's date (Asia/Kathmandu), stop after section 0: today's episode exists.
 
 ## 2. Check the facts
 Find the answer in at least two reliable sources (NASA, FAO, university, museum, encyclopedia). Write them in `script.json` under `sources`. If two sources do not agree, pick another idea.
@@ -26,9 +29,11 @@ export SOFTWARE_GL=1
 QS='&res=0.5&aa=4&nob=1&shadow=1024' node tools/capture.mjs sheet review/a.jpg 1.05 13    # LOOK at it, fix, repeat
 QS='&res=0.35&aa=0' node tools/capture.mjs check       # must say CHECK OK
 QS='&res=0.35&aa=0' node tools/capture.mjs cues && python tools/mix.py .
-bash render.sh "renders/episode.mp4"                   # 30 to 50 minutes on 2 cores; wait for it
+bash render.sh "renders/episode.mp4"                   # 40 to 70 minutes on 2 cores. Run it in the background and wait in 9 minute steps; run the same command again to resume
 ```
 Useful parts: `Critter` (Pemba, and a friend with other colours), `valley(E, { day: true })` or night, `space(E)`, `makeMoon`, `Yak`, `puffs` (wool, clouds), `snow`, and `sdf.js` to sculpt anything new. Put reusable new characters or places in `src/core/` and copy them back to this repo.
+
+Render speed: `aa=4` is over 4 times slower than the default `aa=0&fxaa=1` and looks no better. Time 0.3 s of your heaviest shot first (`node tools/capture.mjs video /tmp/t.mp4 5 5.3`); over 5 seconds a frame means too much geometry. After any change to shots or timing, render with `FRESH=1`.
 
 ## 5. Quality gate: every point must pass
 - A frame every second looked at: nobody cropped, nothing floating or cutting through, captions readable and spelled right, picture matches the words.
@@ -39,8 +44,8 @@ Useful parts: `Critter` (Pemba, and a friend with other colours), `valley(E, { d
 If a point fails, fix it. If it cannot be fixed today, upload as `private` and say exactly why.
 
 ## 6. Publish
-1. `bash publish_file.sh "<mp4>"` prints a direct link.
+1. If the film is over 50 MB, re-encode it: `ffmpeg -i in.mp4 -c:v libx264 -preset slow -crf 21 -maxrate 14M -bufsize 28M -pix_fmt yuv420p -c:a copy -movflags +faststart share.mp4`. Then `bash publish_file.sh "<mp4>"` prints a direct link.
 2. Zapier, YouTube `upload_video`, connection `0299e51e-aaa3-8a91-813b-51b4441d0ae1`. **First confirm with `find_channel` (no parameters) on that connection that the channel is Pemba Asks Why.**
    Title: `<Question> <one emoji> Pemba Asks Why`. Description: 2 or 3 sentences, then hashtags starting with #shorts. Category 27, `made_for_kids: true`, `privacy_status: public`, language en.
-3. Upload once only. If the result is unclear, list the channel's uploads before trying again.
+3. If Zapier answers 429, wait 75 seconds, list the uploads playlist `UU8IkhSXbd9s937yzBinfLSQ`, and retry only if the video is not there (up to 3 tries). Still refused: save the entry with status `pending upload` and a `pending` block, as in section 0, and say so. The upload allowance resets at midnight US Pacific time. Upload once only. If the result is unclear, list the channel's uploads before trying again.
 4. Save `script.json`, `shots.js`, `data/` (without mix.wav), new `src/core` files and a cover to `episodes/<slug>/`, add the video to `published` and remove the idea in `episodes.json`, commit, push to `main`. Do not commit the MP4 to `main`.

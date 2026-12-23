@@ -17,7 +17,7 @@ function hairMat(sway = 1) {
     s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying float vK;').replace('#include <color_fragment>', '#include <color_fragment>\ndiffuseColor.rgb *= mix(0.62, 1.28, vK);'); };
   return m;
 }
-const strand = (w, seg = 5) => { const g = new THREE.CylinderGeometry(w, w * 0.12, 1, 5, seg, true).translate(0, -0.5, 0), p = g.attributes.position; for (let i = 0; i < p.count; i++) { const k = -p.getY(i); p.setZ(i, p.getZ(i) * 0.6 + 0.09 * Math.sin(k * 2.6)); p.setX(i, p.getX(i) * (1 + 0.5 * Math.sin(k * 3.1)) + 0.025 * Math.sin(k * 7)); } g.computeVertexNormals(); return g; };
+const strand = (w, seg = 4) => { const g = new THREE.CylinderGeometry(w, w * 0.12, 1, 3, seg, true).translate(0, -0.5, 0), p = g.attributes.position; for (let i = 0; i < p.count; i++) { const k = -p.getY(i); p.setZ(i, p.getZ(i) * 0.6 + 0.09 * Math.sin(k * 2.6)); p.setX(i, p.getX(i) * (1 + 0.5 * Math.sin(k * 3.1)) + 0.025 * Math.sin(k * 7)); } g.computeVertexNormals(); return g; };
 function strands(list, w, cols, sway) { // list: [root, dir, len]
   const m = new THREE.InstancedMesh(strand(w), hairMat(sway), list.length), M = new THREE.Matrix4(), Q = new THREE.Quaternion(), c = cols.map((x) => new THREE.Color(x));
   list.forEach(([p, d, l], i) => { const y = d.clone().negate().normalize(), out = V(p.x * 0.05, 0, p.z || 0.01).normalize(), x = y.clone().cross(out).normalize(), z = x.clone().cross(y).normalize(); Q.setFromRotationMatrix(new THREE.Matrix4().makeBasis(x, y, z)); m.setMatrixAt(i, M.compose(p, Q, V(0.8 + rnd(i) * 0.7, l, 1))); m.setColorAt(i, c[Math.floor(rnd(i + 99) * c.length)]); });
