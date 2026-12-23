@@ -1,72 +1,84 @@
 {
- "duration": 39.228,
- "voice": "chatterbox",
+ "duration": 79.652,
+ "voice": "chatterbox-turbo",
  "lines": [
   {
    "i": 0,
-   "text": "If you were dropped on top of Everest right now, the cold wouldn't get you first.",
-   "start": 0.3,
-   "end": 3.685
+   "text": "Imagine you're on your couch, and one second later, you're standing on top of Mount Everest.",
+   "start": 0.15,
+   "end": 4.53
   },
   {
    "i": 1,
-   "text": "The air would.",
-   "start": 3.805,
-   "end": 4.591
+   "text": "No mask. No training. Just you, in shorts.",
+   "start": 5.25,
+   "end": 8.79
   },
   {
    "i": 2,
-   "text": "It's so thin up here, that every breath gives you just a third of the oxygen you're used to.",
-   "start": 4.891,
-   "end": 9.401
+   "text": "You'd think the cold would get you first. But it's not the cold. It's the air.",
+   "start": 9.507,
+   "end": 14.227
   },
   {
    "i": 3,
-   "text": "So you breathe faster, and your heart starts racing to keep up.",
-   "start": 9.651,
-   "end": 12.545
+   "text": "Down at the beach, the weight of all the air above you squeezes it tight, so every breath is packed with oxygen.",
+   "start": 14.76,
+   "end": 20.96
   },
   {
    "i": 4,
-   "text": "But it's not enough, and the first thing to fail is your brain.",
-   "start": 12.795,
-   "end": 15.459
+   "text": "But up here, most of that air is below you. What's left is spread so thin, that the same big breath gives you only a third of the oxygen.",
+   "start": 21.56,
+   "end": 29.86
   },
   {
    "i": 5,
-   "text": "You get about two minutes of clear thinking.",
-   "start": 15.739,
-   "end": 17.826
+   "text": "So you start gasping. Your heart is pounding, trying to push what little oxygen you have around your body.",
+   "start": 30.401,
+   "end": 36.121
   },
   {
    "i": 6,
-   "text": "Then your vision shrinks into a tunnel. And the scary part? You might feel amazing.",
-   "start": 18.106,
-   "end": 22.17
+   "text": "But it can't keep up. And the first thing to go, is your brain.",
+   "start": 36.641,
+   "end": 40.461
   },
   {
    "i": 7,
-   "text": "A few minutes later, you pass out.",
-   "start": 22.47,
-   "end": 24.323
+   "text": "You get about two minutes before you stop thinking straight. The edges of your vision go dark.",
+   "start": 41.173,
+   "end": 45.753
   },
   {
    "i": 8,
-   "text": "But around two hundred people have stood right here, with no oxygen tank, wide awake.",
-   "start": 24.873,
-   "end": 29.352
+   "text": "And here's the creepy part. You might not even be scared. You might feel amazing, because your judgment is already gone.",
+   "start": 46.453,
+   "end": 54.153
   },
   {
    "i": 9,
-   "text": "How? They spent weeks on the mountain first, while their bodies built extra red blood cells to carry more oxygen.",
-   "start": 29.652,
-   "end": 35.585
+   "text": "A few minutes later, you're out cold.",
+   "start": 54.899,
+   "end": 56.959
   },
   {
    "i": 10,
-   "text": "So the mountain never changed. They did.",
-   "start": 35.935,
-   "end": 38.128
+   "text": "So how have around two hundred people stood right here, with no oxygen tank, wide awake?",
+   "start": 57.532,
+   "end": 62.572
+  },
+  {
+   "i": 11,
+   "text": "They didn't rush it. They spent weeks climbing up, coming back down, and going up again, until their bodies learned to breathe deeper, and made extra red blood cells, to catch every bit of oxygen they could.",
+   "start": 63.291,
+   "end": 74.511
+  },
+  {
+   "i": 12,
+   "text": "The mountain never got any easier. They just got ready for it.",
+   "start": 75.111,
+   "end": 78.791
   }
  ]
 }

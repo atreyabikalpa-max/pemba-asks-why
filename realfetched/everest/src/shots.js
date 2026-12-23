@@ -1,218 +1,134 @@
-// WHAT IF YOU WERE DROPPED ON EVEREST RIGHT NOW? : Strange Vitals pilot
+// DROPPED ON EVEREST, rebuilt with real people: every shot is a pure function of time.
 import * as THREE from 'three';
 import { ctx, W, H, clamp, lerp, seg, eo, eio, eob, rnd } from './core/lib.js';
 import { L, Le, Wd, T } from './core/timing.js';
 import { camera } from './core/engine.js';
-import { Human } from './core/human.js';
+import { Person, climberKit, loadClips, glass } from './core/person.js';
 import * as SETS from './core/sets.js';
 import { everest, ground } from './core/everest.js';
-import { ellipsoid, smin, smax, noise3, mesh } from './core/sdf.js';
+import { livingRoom, beach, airMountain, sofa } from './core/places.js';
+import { ellipsoid, smin, noise3, mesh } from './core/sdf.js';
 import { label, pill, blackout } from './core/look2d.js';
-const V3 = (x, y, z) => new THREE.Vector3(x, y, z), lerpV = (a, b, k) => a.clone().lerp(b, k);
-function screen(p, cam) { const v = p.clone().project(cam); return [(v.x + 1) / 2 * W, (1 - v.y) / 2 * H]; }
+const V3 = (x, y, z) => new THREE.Vector3(x, y, z), mixV = (a, b, k) => a.clone().lerp(b, k), D = Math.PI / 180;
+const screen = (p, cam) => { const v = p.clone().project(cam); return [(v.x + 1) / 2 * W, (1 - v.y) / 2 * H]; };
 
-export function buildShots(E) {
-  const S = [], CUES = [], add = (o) => (S.push(o), o), cue = (t, type, o = {}) => CUES.push({ t: +t.toFixed(3), type, ...o });
-  const cut = (i) => (i === 0 ? 0 : L(i) - 0.08), cam = camera(32); cam.far = 900; cam.updateProjectionMatrix();
-  const OUT = { aperture: 0.0012, maxblur: 0.006, bloom: 0.16, bloomThreshold: 0.95, vignette: 0.2, exposure: 1.0, warm: 0 }, X_ = { aperture: 0.0015, bloom: 0.55, bloomThreshold: 0.4, vignette: 0.45 }, VL = { aperture: 0.005, maxblur: 0.012, bloom: 0.6, bloomThreshold: 0.5, focus: 3.2 };
-  const M = everest(E), hero = new Human({ shirt: '#F0B429', stripe: '#FFFFFF', pants: '#2F4468', shoes: '#C73A32' }); M.scene.add(hero.group);
-  // a small happy mouth for the "strangely happy" moment
-  const smile = new THREE.Mesh(new THREE.TorusGeometry(0.024, 0.0042, 8, 24, Math.PI * 0.8), new THREE.MeshStandardMaterial({ color: '#7E2F2B', roughness: 0.6 })); smile.rotation.z = Math.PI * 1.1; smile.position.set(0, 0.058, 0.1165); smile.visible = false; hero.head.add(smile);
-  // climbers: puffy suits, beanies
-  const suit = (shirt, pants, hair, skin, seam) => { const h = new Human({ shirt, pants, hair, skin, shoes: '#E8B21C', coat: true, glove: '#1E2026' }); h.parts[0].scale.set(1.16, 1.02, 1.3); for (const k of ['L', 'R']) { h.arm[k].sh.scale.set(1.25, 1, 1.25); h.leg[k].hip.scale.set(1.14, 1, 1.14); h.arm[k].el.scale.set(1.12, 1.02, 1.12);
-      const lp = new THREE.Mesh(new THREE.TorusGeometry(0.083, 0.0095, 8, 32), new THREE.MeshStandardMaterial({ color: '#D9DDE3', roughness: 0.7 })); lp.rotation.x = Math.PI / 2 + 0.12; lp.position.set(0, -0.06, 0); h.leg[k].hip.add(lp); }
-    // harness, carabiners, shoulder straps, ice axe
-    const web = new THREE.MeshStandardMaterial({ color: '#D9DDE3', roughness: 0.7 }), steel = new THREE.MeshStandardMaterial({ color: '#C9CED6', metalness: 0.9, roughness: 0.3 }), blk = new THREE.MeshStandardMaterial({ color: '#2B3448', roughness: 0.85 });
-    const belt = new THREE.Mesh(new THREE.TorusGeometry(0.168, 0.014, 10, 48), web); belt.rotation.x = Math.PI / 2; belt.scale.set(1.12, 0.92, 1.6); belt.position.y = -0.045; h.spine.add(belt);
-    for (const [x, c] of [[-0.09, '#E7472F'], [0.0, '#C9CED6'], [0.1, '#3FA7E0']]) { const m = new THREE.Mesh(new THREE.TorusGeometry(0.02, 0.0045, 8, 24), new THREE.MeshStandardMaterial({ color: c, metalness: 0.8, roughness: 0.3 })); m.scale.y = 1.5; m.position.set(x, -0.085, 0.155 - Math.abs(x) * 0.35); h.spine.add(m); }
-    for (const q of [-1, 1]) { const st = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([V3(q * 0.115, 0.5, -0.1), V3(q * 0.118, 0.515, 0.0), V3(q * 0.112, 0.43, 0.135), V3(q * 0.12, 0.3, 0.158), V3(q * 0.17, 0.17, 0.1), V3(q * 0.17, 0.14, -0.04)]), 40, 0.013, 8), blk); st.castShadow = true; h.spine.add(st); }
-    const axe = new THREE.Group(), sh = new THREE.Mesh(new THREE.CylinderGeometry(0.0085, 0.0085, 0.52, 12), new THREE.MeshStandardMaterial({ color: '#F07A1E', roughness: 0.45 })), hd = new THREE.Mesh(new THREE.BoxGeometry(0.012, 0.018, 0.2), steel); hd.position.set(0, 0.26, 0.01); sh.castShadow = hd.castShadow = true; axe.add(sh, hd); axe.position.set(0, -0.315, 0.035); axe.rotation.x = 1.45; h.arm.R.el.add(axe);
-    h.parts.filter((q) => q.parent === h.head)[1].visible = false;
-    const puff = new THREE.MeshPhysicalMaterial({ color: shirt, roughness: 0.55, sheen: 0.5, side: THREE.DoubleSide });
-    const hood = new THREE.Mesh(mesh((p) => smax(smax(ellipsoid(p, [0, 0.135, -0.02], [0.158, 0.19, 0.165]), -ellipsoid(p, [0, 0.135, -0.02], [0.135, 0.165, 0.142]), 0.01), -ellipsoid(p, [0, 0.105, 0.19], [0.1, 0.125, 0.16]), 0.02), [[-0.18, -0.08, -0.2], [0.18, 0.34, 0.18]], 0.006), puff); hood.castShadow = true; h.head.add(hood);
-    const rim = new THREE.Mesh(new THREE.TorusGeometry(0.112, 0.02, 12, 40), new THREE.MeshStandardMaterial({ color: '#E9DFC8', roughness: 1 })); rim.scale.set(0.98, 1.2, 1); rim.position.set(0, 0.112, 0.088); h.head.add(rim);
-    const gog = new THREE.Mesh(new THREE.CapsuleGeometry(0.034, 0.075, 8, 24), new THREE.MeshPhysicalMaterial({ color: '#1B2A52', roughness: 0.08, metalness: 0.6, clearcoat: 1, emissive: '#FF7A1E', emissiveIntensity: 0.12 })); gog.rotation.z = Math.PI / 2; gog.scale.z = 0.7; gog.position.set(0, 0.126, 0.105); h.head.add(gog);
-    const pack = new THREE.Mesh(new THREE.CapsuleGeometry(0.12, 0.26, 8, 20), new THREE.MeshStandardMaterial({ color: '#2B3448', roughness: 0.8 })); pack.scale.z = 0.7; pack.position.set(0, 0.27, -0.21); pack.castShadow = true; h.spine.add(pack);
-    for (const y of [0.05, 0.19, 0.33]) { const b = new THREE.Mesh(new THREE.TorusGeometry(0.168 + (y > 0.1 ? 0.014 : 0), 0.007, 8, 40), h.mat2 ||= new THREE.MeshStandardMaterial({ color: seam, roughness: 0.8 })); b.rotation.x = Math.PI / 2; b.scale.set(1.1, 0.88, 1); b.position.y = y; h.spine.add(b); }
-    h.group.visible = false; M.scene.add(h.group); return h; };
-  const C = [suit('#D93A28', '#22262F', '#1F2F55', '#B97A56', '#B52C1D'), suit('#1F66D6', '#22262F', '#7A1E2C', '#D9A07C', '#164FAA'), suit('#EFA51C', '#22262F', '#2A2A30', '#A66A48', '#C98410')];
-  const X = SETS.xrayStage(E), xh = new Human({}), xm = SETS.xrayMaterial(); xh.setBodyMaterial(xm); const I = SETS.insides(); xh.spine.add(I.group); X.scene.add(xh.group);
-  const VS = SETS.vessel(E), CY = new THREE.Color('#4FD1E8'), RED = new THREE.Color('#FF3B3B'), BL = new THREE.Color('#6A7FD8');
-  // glass head with a glowing brain
-  const X2 = SETS.xrayStage(E), bh = new Human({}), xm2 = SETS.xrayMaterial(); bh.setAllMaterial(xm2); bh.parts.forEach((p) => (p.castShadow = false)); bh.eyes.forEach((e) => (e.visible = false)); bh.lids.forEach((l) => (l.visible = false)); bh.head.children.forEach((c) => { if (c.geometry?.type === 'SphereGeometry') c.visible = false; }); X2.scene.add(bh.group);
-  const hairMesh = bh.parts.filter((p) => p.parent === bh.head)[1]; if (hairMesh) hairMesh.visible = false;
+export async function buildShots(E) {
+  const S = [], CUES = [], cue = (t, type, o = {}) => CUES.push({ t: +t.toFixed(3), type, ...o }), cam = camera(32); cam.far = 1500; cam.updateProjectionMatrix();
+  /** shot(id, at, note, draw, sound) */
+  const add = (id, at, note, draw, snd = 'whoosh') => { S.push({ id, at, note, draw }); if (snd) cue(at, snd, { gain: 0.6 }); };
+  const cut = (i) => (i === 0 ? 0 : L(i) - 0.1);
+  await loadClips(['m_sit_chair_idle_relaxed_01', 'm_sit_stand_up_chair_01', 'm_idle_nervous_01', 'm_idle_nervous_02', 'm_idle_cough_01', 'm_idle_drunk_01', 'm_idle_drunk_02', 'm_crouch_in', 'm_idle_neutral_01', 'm_idle_neutral_03', 'm_idle_breathe_01', 'm_gestic_laugh_loud', 'm_walk_slow_01', 'm_cheer_01', 'm_cheer_03', 'f_cheer_01', 'f_idle_neutral_01', 'm_idle_look_around_02']);
+  const hero = await Person.load('Male_Adult_01', 'm002'), C = await Promise.all([Person.load('Medical_Male_02', 'm154', { color: 'red.jpg', morphs: ['MouthSmileLeft', 'MouthSmileRight', 'JawOpen'] }), Person.load('Medical_Female_03', 'f154', { color: 'amber.jpg', morphs: ['MouthSmileLeft', 'MouthSmileRight', 'JawOpen'] }), Person.load('Medical_Male_02', 'm154', { color: 'blue.jpg', morphs: ['MouthSmileLeft', 'MouthSmileRight', 'JawOpen'] })]);
+  climberKit(C[0], {}); climberKit(C[1], { hat: '#24407A', band: '#F2F2EC', pack: '#5A2430' }); climberKit(C[2], { hat: '#2B2E36', band: '#E8A21C', pack: '#3B4A33' });
+  const M = everest(E), ROOM = livingRoom(E), BE = beach(E), AM = airMountain(E); C.forEach((c) => M.scene.add(c.group));
+  const couch = sofa(); couch.position.set(0, 0, -0.55); M.scene.add(couch);
+  // glass bodies for the inside views
+  const X = SETS.xrayStage(E), xp = await Person.load('Male_Adult_01', 'm002', { morphs: [], bare: true }), gm = glass(), none = new THREE.MeshBasicMaterial({ visible: false }); xp.meshes.forEach((m) => { m.material = m.material.map((q) => (q === xp.mats.op ? none : gm)); m.castShadow = false; }); X.scene.add(xp.group);
+  const I = SETS.insides(); X.scene.add(I.group); xp.play([]); xp.group.updateMatrixWorld(true);
+  { const c = xp.bones.Spine1.getWorldPosition(V3(0, 0, 0)); I.group.position.set(0, c.y - 0.185, c.z + 0.055); I.group.scale.set(0.9, 1, 0.85); I.group.updateMatrixWorld(true); xp.bones.Spine1.attach(I.group); }
+  const VS = SETS.vessel(E), CY = new THREE.Color('#4FD1E8'), BL = new THREE.Color('#6A7FD8'), VL = { aperture: 0, bloom: 0.5, bloomThreshold: 0.55, vignette: 0.4 };
   const brainM = new THREE.MeshPhysicalMaterial({ color: '#F08FA6', roughness: 0.4, clearcoat: 0.7, emissive: '#F0607F', emissiveIntensity: 0.5 });
-  const brain = new THREE.Mesh(mesh((p) => { let d = smin(ellipsoid(p, [-0.03, 0, 0], [0.043, 0.055, 0.078]), ellipsoid(p, [0.03, 0, 0], [0.043, 0.055, 0.078]), 0.006); d = smin(d, ellipsoid(p, [0, -0.042, -0.045], [0.042, 0.024, 0.03]), 0.012); const wx = 0.35 * noise3(p[0] * 30, p[1] * 30, p[2] * 30), n = noise3(p[0] * 52 + 3 + wx * 3, p[1] * 52 + wx * 3, p[2] * 40 - wx * 3), gr = Math.pow(Math.max(0, 1 - Math.abs(n) * 2.4), 1.6); return d + 0.0068 * gr + 0.006 * Math.max(0, 1 - Math.abs(p[0]) / 0.006) - 0.002; }, [[-0.09, -0.085, -0.095], [0.09, 0.07, 0.095]], 0.0017), brainM); brain.position.set(0, 0.182, -0.012); bh.head.add(brain);
-
+  const brain = new THREE.Mesh(mesh((p) => { let d = smin(ellipsoid(p, [-0.03, 0, 0], [0.043, 0.055, 0.078]), ellipsoid(p, [0.03, 0, 0], [0.043, 0.055, 0.078]), 0.006); d = smin(d, ellipsoid(p, [0, -0.042, -0.045], [0.042, 0.024, 0.03]), 0.012); const wx = 0.35 * noise3(p[0] * 30, p[1] * 30, p[2] * 30), n = noise3(p[0] * 52 + 3 + wx * 3, p[1] * 52 + wx * 3, p[2] * 40 - wx * 3), gr = Math.pow(Math.max(0, 1 - Math.abs(n) * 2.4), 1.6); return d + 0.0068 * gr + 0.006 * Math.max(0, 1 - Math.abs(p[0]) / 0.006) - 0.002; }, [[-0.09, -0.085, -0.095], [0.09, 0.07, 0.095]], 0.0017), brainM);
+  { const e = xp.bones.LEye.getWorldPosition(V3(0, 0, 0)).add(xp.bones.REye.getWorldPosition(V3(0, 0, 0))).multiplyScalar(0.5); brain.position.set(e.x, e.y + 0.052, e.z - 0.088); brain.scale.setScalar(0.94); brain.updateMatrixWorld(true); xp.bones.Head.attach(brain); }
   const pufT = (() => { const c = document.createElement('canvas'); c.width = c.height = 64; const x = c.getContext('2d'), g = x.createRadialGradient(32, 32, 0, 32, 32, 32); g.addColorStop(0, 'rgba(255,255,255,0.55)'); g.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = g; x.fillRect(0, 0, 64, 64); return new THREE.CanvasTexture(c); })();
   const PUFF = Array.from({ length: 14 }, () => { const m = new THREE.Sprite(new THREE.SpriteMaterial({ map: pufT, transparent: true, depthWrite: false })); m.visible = false; M.scene.add(m); return m; });
-  /** frozen breath leaving a mouth every `per` s */
-  const vapour = (h, lt, per = 0.9, k = 1) => { const o = h.head.localToWorld(V3(0, 0.04, 0.13)), f = h.head.localToWorld(V3(0, 0.02, 1)).sub(o).normalize(); PUFF.forEach((m, i) => { const a = lt / per - Math.floor(lt / per) - i * 0.03, u = a < 0 ? a + 1 : a; if (lt < 0.15 || (a < 0 && lt < per)) { m.visible = false; return; } m.visible = true; m.position.copy(o).addScaledVector(f, 0.42 * eo(u)).add(V3(0.5 * u * u + 0.04 * Math.sin(i * 7), 0.05 * u + 0.04 * Math.cos(i * 5) * u, 0)); m.scale.setScalar(0.05 + 0.3 * u); m.material.opacity = k * 0.13 * (1 - u) * Math.min(1, u * 8); m.material.rotation = i; }); };
-  const bones = (on) => I.group.children.forEach((c) => { if (c !== I.heart && !I.lungs.includes(c)) c.visible = on; });
-  const chest = (h, k) => h.parts[0].scale.set(1 + 0.03 * k, 1 + 0.012 * k, 1 + 0.08 * k), lungs = (k) => I.lungs.forEach((l) => l.scale.set(1 + 0.14 * k, 1 + 0.11 * k, 1 + 0.14 * k));
-  const shiver = (t, a = 1) => a * 0.9 * Math.sin(t * 46) * (0.6 + 0.4 * Math.sin(t * 7));
-  const reset = () => { hero.pose({}); chest(hero, 0); hero.group.visible = true; hero.group.position.set(0, 0, 0); hero.group.rotation.set(0, 0, 0); hero.hips.position.y = 0.93; smile.visible = false; PUFF.forEach((p) => (p.visible = false)); C.forEach((c) => (c.group.visible = false)); xh.pose({}); chest(xh, 0); lungs(0); I.heart.scale.setScalar(1); I.heart.material.emissiveIntensity = 0.18; bones(true); xm.uniforms.uCol.value.copy(CY); cam.up.set(0, 1, 0); cam.fov = 32; };
-  const out = (t, focus, ex = {}, wind = 1) => { cam.updateProjectionMatrix(); M.update(t, wind); E.render(M.scene, cam, { ...OUT, focus, ...ex }); };
-  const breath = (t, f) => 0.5 - 0.5 * Math.cos(t * f);
 
-  // 1a · HOOK: falling out of the sky, landing on the summit
-  const face = Wd('cold', 0) - 0.12;
-  add({ id: 'S01', at: 0, note: 'hero drops out of the sky onto the summit', draw(lt, d, t, blit) {
-    reset(); const land = 0.7, k = clamp(lt / land), y = lt < land ? 1.5 * (1 - k * k) : 0, q = lt < land ? 0 : Math.exp(-(lt - land) * 5) * Math.cos((lt - land) * 9), up = seg(lt, land + 0.3, land + 1.0), fl = lt < land ? 1 : 0;
-    const crouch = lt < land ? 0 : Math.max(0, (1 - eio(up)) * 0.9 + q * 0.12), sh = shiver(t, lt > land ? 1 : 0);
-    hero.group.position.set(0, y + ground(0, 0), 0); hero.hips.position.y = 0.93 - 0.3 * crouch; const fl2 = 14 * Math.sin(lt * 17) * fl;
-    hero.pose({ hipL: [70 * crouch + 34 * fl + fl2, 0, 8], hipR: [70 * crouch - 16 * fl - fl2, 0, 8], knL: 95 * crouch + 40 * fl, knR: 95 * crouch + 50 * fl, spine: [26 * crouch - 8 * fl, sh, 0], head: [-14 * crouch + 6 * fl, 34 * Math.sin((lt - land) * 2.4) * (1 - fl), 0], shL: [30 * crouch + 50 * fl + 36 * eo(up) + fl2, 55 * eo(up), 105 * fl + 8], shR: [30 * crouch + 50 * fl + 36 * eo(up) - fl2, -55 * eo(up), 105 * fl + 8], elL: 20 + 84 * eo(up), elR: 20 + 84 * eo(up), lid: -0.4, mouth: 1 - 0.6 * up });
-    const a = lerp(-0.95, 0.12, eio(clamp(lt / d))), R = lerp(4.7, 4.9, eio(clamp(lt / d))); cam.fov = 38; cam.position.set(Math.sin(a) * R, lerp(0.75, 1.75, eio(clamp(lt / d))), Math.cos(a) * R); cam.lookAt(0, lerp(2.15, 1.0, eio(clamp(lt / land))), 0); const kick = lt > land ? 0.05 * Math.exp(-(lt - land) * 9) * Math.sin(lt * 90) : 0; cam.position.y += kick; out(t, R); blit();
-    if (lt > land && lt < land + 0.6) { const [px, py] = screen(V3(0, 0.05, 0.1), cam), z = (lt - land) / 0.6; for (let i = 0; i < 60; i++) { const an = -Math.PI * rnd(i), r = (60 + 300 * rnd(i + 50)) * eo(z), rr = (6 + 34 * rnd(i + 90)) * (0.6 + z); const x = px + Math.cos(an) * r * 1.4, yy = py + Math.sin(an) * r * 0.5 + 60 * z * z, g = ctx.createRadialGradient(x, yy, 0, x, yy, rr); g.addColorStop(0, `rgba(255,255,255,${0.8 * (1 - z)})`); g.addColorStop(1, 'rgba(255,255,255,0)'); ctx.fillStyle = g; ctx.fillRect(x - rr, yy - rr, rr * 2, rr * 2); } }
-  } });
-  cue(0, 'wind', { dur: L(2) }); cue(0.02, 'slide', { dur: 0.7 }); cue(0.7, 'slam', { gain: 0.9 });
-  // 1b · close: shivering. A snowflake appears and is struck out: it isn't the cold
-  const no = Wd('wouldn', 0) - face, airAt = L(1) - 0.06;
-  add({ id: 'S02', at: face, note: 'face close-up shivering; snowflake struck out', draw(lt, d, t, blit) {
-    reset(); const b = breath(lt, 7); chest(hero, b); hero.pose({ head: [-4 + 3 * b, -8 + 12 * Math.sin(lt * 1.7), shiver(t, 1.1)], spine: [4 - 3 * b, 0, shiver(t, 0.8)], shL: [38, 52, 8], shR: [38, -52, 8], elL: 104, elR: 104, lid: -0.35, look: [10 * Math.sin(lt * 3), -2], mouth: 0.25 + 0.35 * b }); vapour(hero, lt, 0.9);
-    cam.position.copy(lerpV(V3(0.62, 1.6, 1.5), V3(0.34, 1.64, 1.08), eio(lt / d))); cam.lookAt(0, 1.6, 0); out(t, cam.position.distanceTo(V3(0, 1.66, 0.1)), { aperture: 0.0025 }); blit();
-    const p = eob(seg(lt, 0.05, 0.3)), x = seg(lt, no, no + 0.18); if (p > 0) { ctx.save(); ctx.translate(540, 270); ctx.scale(p * 0.92, p * 0.92); ctx.fillStyle = 'rgba(12,14,20,0.82)'; ctx.beginPath(); ctx.arc(0, 0, 138, 0, 7); ctx.fill(); ctx.strokeStyle = x > 0 ? 'rgba(190,232,255,0.55)' : '#BEE8FF'; ctx.lineWidth = 13; ctx.lineCap = 'round'; for (let i = 0; i < 6; i++) { ctx.save(); ctx.rotate(i * Math.PI / 3); ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(0, -94); ctx.moveTo(-25, -76); ctx.lineTo(0, -52); ctx.lineTo(25, -76); ctx.stroke(); ctx.restore(); } if (x > 0) { ctx.strokeStyle = '#FF3B3B'; ctx.lineWidth = 24; ctx.beginPath(); ctx.moveTo(-102, -102); ctx.lineTo(lerp(-102, 102, eo(x)), lerp(-102, 102, eo(x))); ctx.stroke(); } ctx.restore(); }
-  } });
-  cue(face, 'whoosh'); cue(face + 0.2, 'gasp', { gain: 0.6 }); cue(face + no + 0.05, 'pop');
-  // 2 · the air would: he grabs his throat, camera pulls away until he is tiny on the roof of the world
-  add({ id: 'S03', at: airAt, note: 'he gasps; fast pull-back to a tiny figure on the summit', draw(lt, d, t, blit) {
-    reset(); const b = breath(lt, 8), k = eio(seg(lt, 0.25, d + 0.25)); chest(hero, b); hero.pose({ head: [-16 + 5 * b, 0, shiver(t, 0.5)], spine: [8 - 5 * b, 0, 0], shL: [48, 30, 4], shR: [48, -30, 4], elL: 128, elR: 128, lid: -0.4, mouth: 0.6 + 0.4 * b });
-    const R = lerp(1.7, 17, k * k), a = lerp(0.25, 0.75, k); cam.fov = lerp(34, 44, k); cam.position.set(Math.sin(a) * R, lerp(1.62, 5.4, k), Math.cos(a) * R); cam.lookAt(0, lerp(1.56, 0.7, k), 0); out(t, R); blit();
-  } });
-  cue(airAt, 'slam', { gain: 0.7 }); cue(airAt + 0.05, 'gasp'); cue(airAt + 0.3, 'slide', { dur: 0.7 });
+  const eyesOf = (p) => { const a = V3(0, 0, 0), b = V3(0, 0, 0); p.bones.LEye.getWorldPosition(a); p.bones.REye.getWorldPosition(b); return a.add(b).multiplyScalar(0.5); };
+  const vapour = (p, lt, per = 1.1, k = 1) => { p.group.updateMatrixWorld(true); const o = V3(0, 0, 0), h = V3(0, 0, 0); p.bones.MBottomLip.getWorldPosition(o); p.bones.Head.getWorldPosition(h); const f = eyesOf(p).sub(h); f.y = -0.02; f.normalize(); o.addScaledVector(f, 0.03); PUFF.forEach((m, i) => { const u = ((lt / per - i * 0.022) % 1 + 1) % 1; if (lt / per - i * 0.022 < 0) { m.visible = false; return; } m.visible = true; m.position.copy(o).addScaledVector(f, 0.5 * eo(u)).add(V3(0.6 * u * u + 0.05 * Math.sin(i * 7) * u, 0.06 * u + 0.05 * Math.cos(i * 5) * u, 0.03 * Math.sin(i * 3) * u)); m.scale.setScalar(0.03 + 0.26 * u); m.material.opacity = k * 0.15 * (1 - u) * Math.min(1, u * 9); m.material.rotation = i; }); };
+  // ── acting ──
+  const blink = (t, o = 0) => { const u = ((t + o) % 2.9) / 0.16; return u < 1 ? Math.sin(u * Math.PI) : 0; }, two = (k, v) => ({ [k + 'Left']: v, [k + 'Right']: v });
+  const F = { shock: (b = 0, t = 0) => ({ JawOpen: 0.32 + 0.3 * b, ...two('EyeWide', 1.25), BrowInnerUp: 1.3, ...two('BrowOuterUp', 0.7), ...two('EyeBlink', 0.9 * blink(t, 1.5)) }), cold: (b = 0, t = 0) => ({ JawOpen: 0.10 + 0.12 * b + 0.05 * Math.sin(t * 52), AU_20_LipStretcher: 0.75, BrowInnerUp: 0.9, ...two('BrowDown', 0.35), ...two('EyeSquint', 0.45), ...two('EyeBlink', blink(t, 1)) }), gasp: (b = 0, t = 0) => ({ JawOpen: 0.25 + 0.55 * b, BrowInnerUp: 1.2, ...two('BrowDown', 0.3), ...two('EyeSquint', 0.3), ...two('EyeBlink', blink(t, 2)) }), calm: (b = 0, t = 0) => ({ ...two('EyeBlink', blink(t, 0.4)), ...two('MouthSmile', 0.55), ...two('CheekSquint', 0.25), BrowInnerUp: 0.25 }), happy: (k = 1, t = 0) => ({ AU_12_LipCornerPuller: 0.75 * k, AU_06_CheekRaiser: 0.8 * k, ...two('MouthSmile', 0.5 * k), ...two('CheekSquint', 0.5 * k), JawOpen: 0.2 * k, BrowInnerUp: 0.35 * k, ...two('EyeBlink', Math.max(blink(t), 0.30 * k)), ...two('BrowOuterUp', 0.6 * k) }) };
+  const breath = (t, f) => 0.5 - 0.5 * Math.cos(t * f), shake = (t, a) => a * Math.sin(t * 47) * (0.65 + 0.35 * Math.sin(t * 6.1));
+  /** act(person, clips, { face, cold: shiver amount, br: breath 0..1, look: [x, y] head turn }) */
+  const act = (p, clips, o = {}) => { p.group.visible = true; p.play(clips); if (o.cold) { p.turn('Spine1', shake(o.t, 0.8 * o.cold)); p.turn('Head', shake(o.t + 0.3, 1.0 * o.cold)); for (const s of ['L', 'R']) p.turn(s + '_UpperArm', shake(o.t + (s === 'L' ? 0.1 : 0), 1.3 * o.cold)); } if (o.br) { p.turn('Spine2', 0, 0, -3.2 * o.br); for (const s of ['L', 'R']) p.turn(s + '_Clavicle', 0, s === 'L' ? -5 * o.br : 5 * o.br, 0); } if (o.head) p.turn('Head', ...o.head); if (o.spine) p.turn('Spine1', ...o.spine); p.face(o.face || {}); p.group.updateMatrixWorld(true); };
+  /** hug: arms folded against the cold, on top of any clip */
+  const at = (p, x, z, ry = 0, y = null) => { p.group.position.set(x, y ?? ground(x, z), z); p.group.rotation.set(0, ry, 0); };
+  const OUT = { aperture: 0, bloom: 0.14, bloomThreshold: 0.95, vignette: 0.22, exposure: 1.0, warm: 0 }, X_ = { aperture: 0, bloom: 0.5, bloomThreshold: 0.42, vignette: 0.4 };
+  const reset = () => { [hero, ...C].forEach((p) => { p.group.visible = false; at(p, 0, 0); }); xp.group.visible = true; xp.group.position.set(0, 0, 0); xp.group.rotation.set(0, 0, 0); couch.visible = false; PUFF.forEach((p) => (p.visible = false)); AIR.visible = false; I.group.visible = true; brain.visible = false; I.lungs.forEach((l) => l.scale.set(1, 1, 1)); I.heart.scale.setScalar(1); I.heart.material.emissiveIntensity = 0.18; I.group.children.forEach((c) => (c.visible = true)); gm.uniforms.uCol.value.copy(CY); gm.uniforms.uS.value = 1; cam.up.set(0, 1, 0); };
+  const shoot = (scene, pos, look, fov, blit, look2 = OUT) => { cam.fov = fov; cam.position.copy(pos); cam.lookAt(look); cam.updateProjectionMatrix(); E.render(scene, cam, look2); blit(); };
+  const heroIn = (scene) => { if (hero.group.parent !== scene) scene.add(hero.group); }, PB = 'rgba(12,14,20,0.84)';
+  /** cut-in helper: small hand-held drift so no frame is ever dead */
+  const hand = (t, a = 1) => V3(0.012 * a * Math.sin(t * 1.3) + 0.006 * a * Math.sin(t * 3.7), 0.010 * a * Math.sin(t * 1.7 + 1), 0);
 
-  // 3a · what "thin air" means: the same breath at the beach and up here
-  const gives = Wd('gives', 2) - 0.12, AIR = new THREE.Group(); AIR.visible = false; M.scene.add(AIR);
+  // ══ 1 · on the couch, one second later on Everest ══
+  const snap = Wd('later', 0) + 0.18;
+  add('A1', 0, 'living room: he lounges on the couch', (lt, d, t, blit) => { reset(); heroIn(ROOM.scene); at(hero, 0, -0.42, 0, 0); act(hero, [['m_sit_chair_idle_relaxed_01', 6.2 + lt]], { face: F.calm(0, t), t }); ROOM.update(t); shoot(ROOM.scene, mixV(V3(0.55, 1.25, 3.5), V3(0.34, 1.12, 2.75), eio(lt / d)).add(hand(t)), V3(0, 0.78, -0.3), 34, blit, { ...OUT, bloom: 0.3, exposure: 1.12, vignette: 0.35 }); }, null);
+  add('A2', snap, 'SNAP: the same couch on the summit, he looks up in shock, camera flies back', (lt, d, t, blit) => { reset(); heroIn(M.scene); couch.visible = true; at(hero, 0, -0.42, 0, 0); const k = eio(seg(lt, 0.55, d)); act(hero, [['m_sit_chair_idle_relaxed_01', 6.2 + snap, 1 - seg(lt, 0.1, 0.5)], ['m_sit_stand_up_chair_01', 0.1 + 0.42 * eo(seg(lt, 0.2, 1.2)), seg(lt, 0.1, 0.5)]], { face: F.shock(breath(lt, 6), t), cold: 0.8, t }); M.update(t, 1.6); const R = lerp(2.75, 13, k * k), a = lerp(0.12, 0.62, k), kick = 0.06 * Math.exp(-lt * 7) * Math.sin(lt * 80); shoot(M.scene, V3(Math.sin(a) * R, lerp(1.12, 4.4, k) + kick, Math.cos(a) * R - 0.4), V3(0, lerp(0.78, 0.55, k), -0.3), lerp(34, 44, k), blit); const fl = 1 - seg(lt, 0, 0.16); if (fl > 0) { ctx.fillStyle = `rgba(255,255,255,${0.9 * fl})`; ctx.fillRect(0, 0, W, H); } }, null);
+  cue(snap, 'slam', { gain: 1 }); cue(snap, 'wind', { dur: L(3) - snap }); cue(snap + 0.55, 'slide', { dur: 1 });
+  // no mask / no training / just you, in shorts
+  { const m = cut(1), tr = Wd('training', 1) - 0.32, sh = Wd('just', 1) - 0.06;
+    add('A3', m, 'close: gasping face, frozen breath', (lt, d, t, blit) => { reset(); heroIn(M.scene); const b = breath(t, 6.5); act(hero, [['m_idle_nervous_01', 4.3 + lt * 0.8]], { face: F.shock(b, t), cold: 1, br: b, t }); vapour(hero, lt + 0.6, 1); M.update(t, 1.5); shoot(M.scene, mixV(V3(0.42, 1.66, 1.35), V3(0.3, 1.64, 1.12), lt / d).add(hand(t)), V3(0, 1.6, 0.05), 27, blit); });
+    add('A4', tr, 'medium: he turns, lost', (lt, d, t, blit) => { reset(); heroIn(M.scene); act(hero, [['m_idle_nervous_02', 29.2 + lt]], { face: F.shock(breath(t, 6), t), cold: 0.9, t }); M.update(t, 1.5); shoot(M.scene, mixV(V3(-1.9, 1.35, 2.5), V3(-1.5, 1.35, 2.4), lt / d).add(hand(t)), V3(0, 1.15, 0), 34, blit); });
+    add('A5', sh, 'low: bare knees shaking in the snow, tilt up to him', (lt, d, t, blit) => { reset(); heroIn(M.scene); act(hero, [['m_idle_nervous_01', 5 + lt * 0.7]], { face: F.cold(breath(t, 6), t), cold: 1.3, t }); hero.turn('L_Thigh', shake(t, 1.2)); hero.turn('R_Thigh', shake(t + 0.2, 1.2)); vapour(hero, lt, 1); M.update(t, 1.6); const k = eio(seg(lt, Wd('shorts', 1) - sh + 0.25, d)); shoot(M.scene, mixV(V3(0.75, 0.3, 1.75), V3(0.95, 0.75, 3.0), k).add(hand(t)), V3(0, lerp(0.42, 1.0, k), 0), 34, blit); }); }
+  // ══ 2 · not the cold. the air ══
+  { const st = cut(2), no = Wd('but', 2) - 0.05, air = Wd('air', 2) - 0.42;
+    add('B1', st, 'he shivers hard; snowflake', (lt, d, t, blit) => { reset(); heroIn(M.scene); const b = breath(t, 6); act(hero, [['m_idle_cough_01', 0.75 + 0.18 * Math.sin(lt * 1.4)]], { face: F.cold(b, t), cold: 1.5, br: 0.5 * b, t }); vapour(hero, lt, 1); M.update(t, 1.7); shoot(M.scene, mixV(V3(-0.75, 1.5, 2.1), V3(-0.5, 1.5, 1.75), eio(lt / d)).add(hand(t)), V3(0, 1.38, 0), 34, blit);
+      const p = eob(seg(lt, Wd('cold', 2) - st - 0.1, Wd('cold', 2) - st + 0.15)), x = seg(lt, Wd('not', 2) - st, Wd('not', 2) - st + 0.2); if (p > 0) { ctx.save(); ctx.translate(540, 270); ctx.scale(p, p); ctx.fillStyle = PB; ctx.beginPath(); ctx.arc(0, 0, 138, 0, 7); ctx.fill(); ctx.strokeStyle = x > 0 ? 'rgba(190,232,255,0.5)' : '#BEE8FF'; ctx.lineWidth = 13; ctx.lineCap = 'round'; for (let i = 0; i < 6; i++) { ctx.save(); ctx.rotate(i * Math.PI / 3); ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(0, -94); ctx.moveTo(-25, -76); ctx.lineTo(0, -52); ctx.lineTo(25, -76); ctx.stroke(); ctx.restore(); } if (x > 0) { ctx.strokeStyle = '#FF3B3B'; ctx.lineWidth = 24; ctx.beginPath(); ctx.moveTo(-102, -102); ctx.lineTo(lerp(-102, 102, eo(x)), lerp(-102, 102, eo(x))); ctx.stroke(); } ctx.restore(); } }); cue(Wd('not', 2), 'pop');
+    add('B2', air, 'fast pull-back until he is a dot on the roof of the world', (lt, d, t, blit) => { reset(); heroIn(M.scene); const b = breath(t, 7), k = eio(seg(lt, 0.3, d + 0.1)); act(hero, [['m_idle_nervous_02', 29.6 + 0.4 * lt]], { face: F.gasp(b, t), br: b, t, cold: 0.6 }); M.update(t, 1.5); const R = lerp(1.7, 21, k * k), a = lerp(0.2, 0.8, k); shoot(M.scene, V3(Math.sin(a) * R, lerp(1.62, 6.6, k), Math.cos(a) * R), V3(0, lerp(1.56, 0.6, k), 0), lerp(32, 46, k), blit); }, null); cue(air, 'slam', { gain: 0.7 }); cue(air + 0.3, 'slide', { dur: 0.9 }); }
+
+  // ══ 3 · why: the beach, then up the mountain through the thinning air ══
+  const AIR = new THREE.Group(); AIR.visible = false; M.scene.add(AIR);
   const o2M = new THREE.MeshPhysicalMaterial({ color: '#0A86C8', roughness: 0.25, clearcoat: 1, emissive: '#0A6FB0', emissiveIntensity: 0.3 }), glassM = new THREE.MeshPhysicalMaterial({ color: '#EAF7FF', roughness: 0.04, transparent: true, opacity: 0.05, clearcoat: 1, side: THREE.DoubleSide, depthWrite: false });
   const rimM = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, vertexShader: 'varying vec3 n, v; void main(){ vec4 m = modelViewMatrix * vec4(position, 1.0); n = normalize(normalMatrix * normal); v = normalize(-m.xyz); gl_Position = projectionMatrix * m; }', fragmentShader: 'varying vec3 n, v; void main(){ float f = pow(1.0 - abs(dot(normalize(n), normalize(v))), 2.6); gl_FragColor = vec4(vec3(1.0), 0.95 * f); }' });
   const o2G = [new THREE.SphereGeometry(0.042, 20, 14).translate(-0.03, 0, 0), new THREE.SphereGeometry(0.042, 20, 14).translate(0.03, 0, 0)];
   const globes = [[30, 7.32], [10, 5.92]].map(([n, y], k) => { const g = new THREE.Group(); g.position.set(0, y, 0); g.add(new THREE.Mesh(new THREE.SphereGeometry(0.6, 64, 48), glassM), new THREE.Mesh(new THREE.SphereGeometry(0.6, 64, 48), rimM)); const ms = Array.from({ length: n }, () => { const q = new THREE.Group(); o2G.forEach((G) => q.add(new THREE.Mesh(G, o2M))); g.add(q); return q; }); AIR.add(g); return { g, ms, k }; });
-  { const st = cut(2);
-    add({ id: 'S04a', at: st, note: 'one breath at the beach (30 oxygen) vs on Everest (10)', draw(lt, d, t, blit) {
-      reset(); hero.group.visible = false; AIR.visible = true; globes.forEach(({ g, ms, k }) => { g.scale.setScalar(Math.max(0.001, eob(seg(lt, 0.02 + k * 0.45, 0.32 + k * 0.45)))); ms.forEach((q, i) => { const z = 1 - 2 * (i + 0.5) / ms.length, a = i * 2.39996 + 0.5 * lt * (i % 2 ? 1 : -1), r = 0.46 * Math.cbrt(0.12 + 0.88 * rnd(i * 3 + k)); const w = Math.sqrt(1 - z * z); q.position.set(Math.cos(a) * w * r + 0.03 * Math.sin(lt * 3 + i), z * r + 0.03 * Math.cos(lt * 2.6 + i * 2), Math.sin(a) * w * r); q.rotation.set(lt * 1.2 + i, lt + i * 2, i); }); });
-      const a = lerp(0.5, 0.66, lt / d); cam.fov = 38; cam.position.set(Math.sin(a) * 6.1, 6.2, Math.cos(a) * 6.1); cam.lookAt(0, 5.95, 0); out(t, 6.1, { bloom: 0.05 }); blit(); AIR.visible = false;
-      globes.forEach(({ g, k }) => { const [x, y] = screen(V3(0, g.position.y - 0.66, 0), cam); pill(k ? 'ONE BREATH ON EVEREST' : 'ONE BREATH AT THE BEACH', x, y, eob(seg(lt, 0.12 + k * 0.45, 0.4 + k * 0.45)), k ? '#FFD43B' : '#FFFFFF', 'rgba(12,14,20,0.86)', 50); });
-    } });
-    cue(st, 'whoosh'); cue(st + 0.1, 'pop'); cue(st + 0.55, 'pop'); }
 
-  // 3 · a third of the oxygen: x-ray lungs, three O2 dots, two go out
-  { const st = gives, third = Wd('third', 2) - st;
-    add({ id: 'S04', at: st, note: 'x-ray lungs; O2 three dots, two vanish', draw(lt, d, t, blit) {
-      reset(); const b = breath(lt, 3.6); lungs(b * 1.3); chest(xh, b); xh.pose({ head: [-4 + 5 * b, -8, 0], lid: -0.3 });
-      cam.position.copy(lerpV(V3(0.75, 1.6, 2.5), V3(0.42, 1.56, 2.0), eio(lt / d))); cam.lookAt(0, 1.52, 0); cam.updateProjectionMatrix(); E.render(X.scene, cam, { ...X_, focus: cam.position.distanceTo(V3(0, 1.35, 0)) }); blit();
-      for (let i = 0; i < 3; i++) { const p = eob(seg(lt, 0.0 + i * 0.05, 0.2 + i * 0.05)), off = i ? seg(lt, third - 0.05 + i * 0.12, third + 0.2 + i * 0.12) : 0; if (p <= 0) continue; ctx.save(); ctx.translate(300 + i * 240, 300); ctx.scale(p * (1 - off * 0.12), p * (1 - off * 0.12)); ctx.beginPath(); ctx.arc(0, 0, 92, 0, 7); ctx.fillStyle = off > 0.5 ? 'rgba(20,28,44,0.85)' : '#4FD1E8'; ctx.fill(); ctx.lineWidth = 8; ctx.strokeStyle = off > 0.5 ? 'rgba(160,180,210,0.45)' : '#EAFBFF'; ctx.stroke(); ctx.font = '900 72px Inter'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = off > 0.5 ? 'rgba(160,180,210,0.5)' : '#07202E'; ctx.fillText('O₂', 0, 4); ctx.restore(); }
-    } });
-    cue(st, 'whoosh'); cue(st + 0.3, 'inhale', { dur: 1.4 }); cue(st + third + 0.1, 'pop'); cue(st + third + 0.25, 'pop'); }
+  { const st = cut(3), we = Wd('weight', 3) - 0.35, sq = Wd('so', 3) - 0.05;
+    add('C1', st, 'the same man on a sunny beach, happy', (lt, d, t, blit) => { reset(); heroIn(BE.scene); at(hero, 0, 0, 0.1, 0); act(hero, [['m_idle_breathe_01', 1 + lt]], { face: F.happy(0.85, t), br: breath(lt, 3), t }); BE.update(t); shoot(BE.scene, mixV(V3(1.1, 1.4, 3.4), V3(0.7, 1.5, 2.4), eio(lt / d)).add(hand(t)), V3(0.18, 1.28, 0), 36, blit, { ...OUT, exposure: 0.95 }); }); cue(st, 'slide', { dur: 0.5, gain: 0.5 });
+    add('C2', we, 'the whole mountain seen from the sea; air pressed down, dots packed at the bottom', (lt, d, t, blit) => { reset(); const k = eio(seg(lt, 0, d)); AM.update(t, eo(seg(lt, 0, 0.5))); shoot(AM.scene, mixV(V3(3, 15, 47), V3(2, 7.5, 35), k), V3(0, lerp(11.5, 4.5, k), 0), 38, blit, { ...OUT, vignette: 0.15 });
+      const a = seg(lt, 0.25, 0.55); if (a > 0) for (let i = 0; i < 3; i++) { const u = ((lt * 0.9 + i / 3) % 1), y = lerp(230, 700, u); ctx.save(); ctx.globalAlpha = a * Math.sin(u * Math.PI) * 0.9; ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 26; ctx.lineCap = ctx.lineJoin = 'round'; ctx.beginPath(); ctx.moveTo(420, y); ctx.lineTo(540, y + 70); ctx.lineTo(660, y); ctx.stroke(); ctx.restore(); } pill('AIR IS HEAVY', 540, 170, eob(seg(lt, 0.2, 0.45)), '#FFFFFF', PB, 64); });
+    add('C3', sq, 'sea level: one breath, packed', (lt, d, t, blit) => { reset(); AIR.visible = true; globes[1].g.visible = false; globes[0].g.visible = true; stir(lt); const p = V3(0, globes[0].g.position.y, 0); globes[0].g.scale.setScalar(Math.max(0.001, eob(seg(lt, 0, 0.3)))); BE.scene.add(AIR); BE.update(t); shoot(BE.scene, V3(Math.sin(0.1 + lt * 0.05) * 3.1, p.y + 0.1, Math.cos(0.1 + lt * 0.05) * 3.1), p.clone().add(V3(0, -0.12, 0)), 36, blit, { ...OUT, bloom: 0.05, exposure: 0.95 }); M.scene.add(AIR); AIR.visible = false; pill('ONE BREATH AT THE BEACH', 540, 1290, eob(seg(lt, 0.1, 0.35)), '#FFFFFF', PB, 58); }); cue(sq + 0.05, 'pop'); }
+  { const st = cut(4), wh = Wd("what's", 4) - 0.05, gi = Wd('gives', 4) - 0.1;
+    add('C4', st, 'one move from the waves to the summit, the dots thinning out', (lt, d, t, blit) => { reset(); const k = eio(seg(lt, 0.1, d - 0.15)); AM.update(t); const y = lerp(1.6, 20.6, k); shoot(AM.scene, V3(lerp(5, 1.5, k), y + 1.2, lerp(27, 18, k)), V3(0, lerp(3, 19.2, k), 0), 40, blit, { ...OUT, vignette: 0.15 }); const h = Math.round(lerp(0, 8849, k) / 10) * 10; pill(`${(k > 0.995 ? 8849 : h).toLocaleString('en-US')} m`, 540, 200, eob(seg(lt, 0.05, 0.3)), '#FFD43B', PB, 84); }); cue(st + 0.1, 'slide', { dur: 1.8 });
+    add('C5', wh, 'the summit: the same breath, nearly empty', (lt, d, t, blit) => { reset(); AIR.visible = true; globes[0].g.visible = globes[1].g.visible = true; stir(lt); const e = seg(lt, 0, 0.3); globes[0].g.scale.setScalar(1); globes[1].g.scale.setScalar(Math.max(0.001, eob(e))); M.update(t, 1.2); const a = lerp(0.5, 0.68, lt / d); shoot(M.scene, V3(Math.sin(a) * 6.1, 6.2, Math.cos(a) * 6.1), V3(0, 5.95, 0), 38, blit, { ...OUT, bloom: 0.05 }); globes.forEach(({ g, k }) => { const [x, y] = screen(V3(0, g.position.y - 0.66, 0), cam); pill(k ? 'SAME BREATH ON EVEREST' : 'ONE BREATH AT THE BEACH', x, y, k ? eob(seg(lt, 0.1, 0.35)) : 1, k ? '#FFD43B' : '#FFFFFF', PB, 50); }); }); cue(wh + 0.05, 'pop');
+    const third = Wd('third', 4) - gi;
+    add('C6', gi, 'glass body breathing in; three O2, two go out', (lt, d, t, blit) => { reset(); const b = breath(lt, 3.4); lungs(b * 1.2); act(xp, [['m_idle_neutral_01', 1 + lt]], { br: b, t }); shoot(X.scene, mixV(V3(0.7, 1.52, 2.35), V3(0.4, 1.5, 1.9), eio(lt / d)), V3(0, 1.4, 0), 32, blit, X_);
+      for (let i = 0; i < 3; i++) { const p = eob(seg(lt, i * 0.05, 0.2 + i * 0.05)), off = i ? seg(lt, third - 0.02 + i * 0.12, third + 0.2 + i * 0.12) : 0; if (p <= 0) continue; ctx.save(); ctx.translate(300 + i * 240, 250); ctx.scale(p * (1 - off * 0.12), p * (1 - off * 0.12)); ctx.beginPath(); ctx.arc(0, 0, 92, 0, 7); ctx.fillStyle = off > 0.5 ? 'rgba(20,28,44,0.85)' : '#4FD1E8'; ctx.fill(); ctx.lineWidth = 8; ctx.strokeStyle = off > 0.5 ? 'rgba(160,180,210,0.45)' : '#EAFBFF'; ctx.stroke(); ctx.font = '900 72px Inter'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = off > 0.5 ? 'rgba(160,180,210,0.5)' : '#07202E'; ctx.fillText('O\u2082', 0, 4); ctx.restore(); } }); cue(gi, 'inhale', { dur: 1.3 }); cue(gi + third + 0.1, 'pop'); cue(gi + third + 0.25, 'pop'); }
 
-  // 4 · lungs pump faster / heart races
-  const heart = Wd('heart', 3) - 0.1;
-  { const st = cut(3);
-    add({ id: 'S05', at: st, note: 'side x-ray: lungs pumping hard', draw(lt, d, t, blit) {
-      reset(); const b = breath(lt, 13); lungs(b * 1.6); chest(xh, b * 1.4); xh.pose({ spine: [10 - 5 * b, 0, 0], head: [-10 + 6 * b, -10, 0], shL: [30, 0, 10], shR: [30, 0, 10], elL: 40, elR: 40, lid: -0.35 });
-      cam.position.copy(lerpV(V3(-1.35, 1.4, 1.35), V3(-1.0, 1.38, 1.05), eio(lt / d))); cam.lookAt(0, 1.34, 0); cam.updateProjectionMatrix(); E.render(X.scene, cam, { ...X_, focus: cam.position.distanceTo(V3(0, 1.34, 0)) }); blit();
-      const [lx, ly] = screen(V3(-0.08, 1.36, 0.05), cam); label('LUNGS', 820, 760, lx, ly, eob(seg(lt, 0.2, 0.45)));
-    } });
-    cue(st, 'whoosh'); for (let k = 0; st + 0.1 + k * 0.48 < heart; k++) cue(st + 0.1 + k * 0.48, 'gasp', { gain: 0.8 });
-    const bps = 2.35, beat = (lt) => { const c = (lt * bps) % 1; return Math.exp(-c * 6); };
-    add({ id: 'S06', at: heart, note: 'heart close-up racing, 140 bpm', draw(lt, d, t, blit) {
-      reset(); bones(false); const p = beat(lt); lungs(breath(lt, 13)); xm.uniforms.uCol.value.multiplyScalar(0.45); I.heart.scale.setScalar(1 + p * 0.2); I.heart.material.emissiveIntensity = 0.2 + p * 0.9; const h0 = V3(0.025, 1.37, 0.07);
-      cam.position.copy(lerpV(V3(0.3, 1.46, 0.75), V3(0.14, 1.41, 0.5), eio(lt / d))); cam.lookAt(h0); cam.updateProjectionMatrix(); E.render(X.scene, cam, { ...X_, bloom: 0.6, aperture: 0.004, focus: cam.position.distanceTo(h0) }); blit();
-      ctx.save(); ctx.strokeStyle = '#FF5A6A'; ctx.lineWidth = 12; ctx.lineJoin = 'round'; ctx.shadowColor = '#FF3048'; ctx.shadowBlur = 26; ctx.beginPath(); for (let x = 0; x <= 1080; x += 6) { const u = ((x / 1080) * 3.2 - 0), ph = u % 1; let y = 0; if (ph > 0.42 && ph < 0.47) y = (ph - 0.42) / 0.05 * 0.25; else if (ph < 0.53 && ph >= 0.47) y = -((ph - 0.47) / 0.03 < 1 ? (ph - 0.47) / 0.03 : 2 - (ph - 0.47) / 0.03) * 1.2; else if (ph >= 0.53 && ph < 0.58) y = (0.58 - ph) / 0.05 * 0.35; if (x > (lt * 1500) % 1500) break; ctx.lineTo(x, 380 + y * 130); } ctx.stroke(); ctx.restore();
-    } });
-    cue(heart, 'whoosh'); for (let k = 0; heart + k / bps < cut(4); k++) cue(heart + k / bps, 'heartbeat', { gain: 0.9 }); }
+  // ══ 4 · the body fights and loses ══
+  { const st = cut(5), he = Wd('heart', 5) - 0.12, pu = Wd('trying', 5) - 0.05;
+    add('D1', st, 'hands on knees, gasping', (lt, d, t, blit) => { reset(); heroIn(M.scene); const b = breath(t, 9); act(hero, [['m_crouch_in', 1.72 + 0.10 * b]], { face: F.gasp(b, t), br: 1.6 * b, cold: 0.7, t, head: [0, 0, 22] }); inPlace(hero, 0, 0); hero.group.updateMatrixWorld(true); vapour(hero, lt + 0.4, 0.7, 0.8); M.update(t, 1.6); shoot(M.scene, mixV(V3(0.8, 1.0, 2.9), V3(0.6, 1.05, 2.3), eio(lt / d)).add(hand(t, 1.6)), V3(0, 1.02, 0.1), 34, blit); }); for (let k = 0; st + 0.1 + k * 0.7 < he; k++) cue(st + 0.1 + k * 0.7, 'gasp');
+    const bps = 2.35, beat = (x) => Math.exp(-((x * bps) % 1) * 6);
+    add('D2', he, 'heart racing between the lungs', (lt, d, t, blit) => { reset(); brain.visible = false; I.group.children.forEach((c) => { if (c !== I.heart && !I.lungs.includes(c)) c.visible = false; }); const p = beat(lt); lungs(breath(lt, 9)); act(xp, [['m_idle_neutral_01', 1]], {}); gm.uniforms.uS.value = 0.45; I.heart.scale.setScalar(1 + p * 0.17); I.heart.material.emissiveIntensity = 0.2 + p * 0.8; const h = I.heart.getWorldPosition(V3(0, 0, 0)); shoot(X.scene, h.clone().add(mixV(V3(0.22, 0.06, 0.62), V3(0.08, 0.03, 0.42), eio(lt / d))), h.clone().add(V3(0, -0.012, 0)), 32, blit, { ...X_, bloom: 0.45 });
+      ctx.save(); ctx.strokeStyle = '#FF5A6A'; ctx.lineWidth = 12; ctx.lineJoin = 'round'; ctx.shadowColor = '#FF3048'; ctx.shadowBlur = 26; ctx.beginPath(); for (let x = 0; x <= 1080; x += 6) { const ph = (x / 1080 * 3.2) % 1; let y = 0; if (ph > 0.42 && ph < 0.47) y = (ph - 0.42) / 0.05 * 0.25; else if (ph < 0.53 && ph >= 0.47) y = -((ph - 0.47) / 0.03 < 1 ? (ph - 0.47) / 0.03 : 2 - (ph - 0.47) / 0.03) * 1.2; else if (ph >= 0.53 && ph < 0.58) y = (0.58 - ph) / 0.05 * 0.35; if (x > lt * 1900) break; ctx.lineTo(x, 330 + y * 130); } ctx.stroke(); ctx.restore(); }); for (let k = 0; he + k / bps < L(6); k++) cue(he + k / bps, 'heartbeat', { gain: 0.9 });
+    add('D3', pu, 'through the bloodstream: few bright cells', (lt, d, t, blit) => { VS.update(t, -lt * 1.7, 0, 0.12, 60); cam.up.set(0, 1, 0); shoot(VS.scene, V3(Math.sin(lt) * 0.1, 0, -lt * 1.7), V3(0.12, -0.06, -lt * 1.7 - 5), 36, blit, VL); }); }
+  { const st = cut(6), br = Wd('first', 6) - 0.35;
+    add('D4', st, 'cells go dark, the oxygen bar drains', (lt, d, t, blit) => { const k = eio(seg(lt, 0.1, d - 0.1)); VS.update(t, -lt * 1.5, 0, 0.12 + 0.88 * k, 60); VS.light.color.set('#FFB0A0').lerp(BL, k * 0.6); shoot(VS.scene, V3(0.1 * Math.sin(lt + 1), 0, -lt * 1.5), V3(0.12, -0.06, -lt * 1.5 - 5), 36, blit, { ...VL, exposure: 1 - 0.3 * k }); VS.light.color.set('#FFB0A0'); const x = 240, w = 600, y = 300; ctx.save(); ctx.globalAlpha = seg(lt, 0, 0.2); ctx.fillStyle = PB; ctx.beginPath(); ctx.roundRect(x - 34, y - 104, w + 68, 200, 44); ctx.fill(); ctx.font = '900 46px Inter'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#fff'; ctx.fillText('OXYGEN IN YOUR BLOOD', 540, y - 46); ctx.fillStyle = 'rgba(255,255,255,0.16)'; ctx.beginPath(); ctx.roundRect(x, y + 4, w, 54, 27); ctx.fill(); ctx.fillStyle = k > 0.45 ? '#FF4D5E' : '#4FD1E8'; ctx.beginPath(); ctx.roundRect(x, y + 4, w * (0.8 - 0.5 * k), 54, 27); ctx.fill(); ctx.restore(); }); cue(st + 0.1, 'slide', { dur: 1 });
+    add('D5', br, 'glass head turning, brain flickering red', (lt, d, t, blit) => { reset(); I.group.visible = false; brain.visible = true; const p = 0.5 + 0.5 * Math.sin(lt * 15), k = seg(lt, 0.2, d); act(xp, [['m_idle_neutral_01', 1]], {}); xp.group.rotation.y = lerp(-0.75, -0.25, lt / d); xp.group.updateMatrixWorld(true); brainM.emissive.set('#F0607F').lerp(new THREE.Color('#FF1020'), p * k); brainM.emissiveIntensity = 0.3 + 1.0 * p * (0.25 + 0.75 * k); const h = brain.getWorldPosition(V3(0, 0, 0)); shoot(X.scene, h.clone().add(mixV(V3(0.35, 0.06, 1.35), V3(0.2, 0.03, 0.85), eio(lt / d))), h.clone().add(V3(0, -0.055, 0.02)), 32, blit, X_); }); cue(br + 0.2, 'alarm', { dur: 1.4 }); }
 
-  // 5 · blood runs out of oxygen: cells go dark
-  { const st = cut(4);
-    add({ id: 'S07', at: st, note: 'vessel: bright cells turn dark, OXYGEN % falls', draw(lt, d, t, blit) {
-      reset(); const k = eio(seg(lt, 0.15, d - 0.1)); VS.update(t, -lt * 1.5, 0, k); VS.light.color.set('#FFB0A0').lerp(BL, k * 0.6); cam.position.set(Math.sin(lt) * 0.08, 0, -lt * 1.5); cam.lookAt(0.12, -0.06, -lt * 1.5 - 5); cam.updateProjectionMatrix(); E.render(VS.scene, cam, { ...VL, exposure: 1 - 0.3 * k }); blit(); VS.light.color.set('#FFB0A0');
-      const x = 240, w = 600, y = 330; ctx.save(); ctx.globalAlpha = seg(lt, 0.1, 0.35); ctx.fillStyle = 'rgba(12,14,20,0.82)'; ctx.beginPath(); ctx.roundRect(x - 34, y - 104, w + 68, 200, 44); ctx.fill(); ctx.font = '900 46px Inter'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#fff'; ctx.fillText('OXYGEN IN YOUR BLOOD', 540, y - 46); ctx.fillStyle = 'rgba(255,255,255,0.16)'; ctx.beginPath(); ctx.roundRect(x, y + 4, w, 54, 27); ctx.fill(); ctx.fillStyle = k > 0.45 ? '#FF4D5E' : '#4FD1E8'; ctx.beginPath(); ctx.roundRect(x, y + 4, w * (0.96 - 0.6 * k), 54, 27); ctx.fill(); ctx.restore();
-    } });
-    cue(st, 'whoosh'); cue(st + 0.2, 'slide', { dur: 1 }); }
+  // ══ 5 · two minutes, tunnel, and the creepy part ══
+  { const st = cut(7), ed = Wd('edges', 7) - 0.3;
+    add('E1', st, 'orbit: he looks around confused, clock running', (lt, d, t, blit) => { reset(); heroIn(M.scene); const b = breath(t, 6.5); act(hero, [['m_idle_nervous_01', 4.1 + lt * 0.75]], { face: F.gasp(b * 0.6, t), br: b, cold: 0.8, t }); vapour(hero, lt, 1); M.update(t, 1.5); const a = lerp(1.05, 0.25, eio(lt / d)); shoot(M.scene, V3(Math.sin(a) * 3.9, 1.5, Math.cos(a) * 3.9).add(hand(t)), V3(0, 1.12, 0), 36, blit); const s = Math.max(0, 120 - Math.floor(lt * 9)); pill(`${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`, 540, 230, eob(seg(lt, 0.05, 0.3)), '#FFD43B', PB, 110); }); for (let k = 0; st + 0.3 + k * 0.5 < ed; k++) cue(st + 0.3 + k * 0.5, 'tock');
+    add('E2', ed, 'his view: swaying, doubling, closing to a tunnel', (lt, d, t, blit) => { reset(); couch.visible = false; M.update(t, 1.3); const k = eio(seg(lt, 0.2, d - 0.15)); cam.up.set(0.12 * Math.sin(lt * 1.6), 1, 0); shoot(M.scene, V3(0.15 + 0.06 * Math.sin(lt * 2.1), 1.62 + 0.03 * Math.sin(lt * 3), 1.6), V3(0.2 + 0.4 * Math.sin(lt * 0.9), 0.95, -5), lerp(50, 42, k), blit); ctx.save(); ctx.globalAlpha = 0.45 * k; ctx.setTransform(1, 0, 0, 1, 30 * Math.sin(lt * 5), 14 * Math.cos(lt * 4)); ctx.drawImage(ctx.canvas, 0, 0); ctx.restore(); const R = lerp(1500, 340, k), g = ctx.createRadialGradient(540, 860, R * 0.45, 540, 860, R); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, `rgba(2,3,8,${0.4 + 0.6 * k})`); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); }); cue(ed + 0.1, 'slide', { dur: 1.6 }); for (let k = 0; k < 3; k++) cue(ed + 0.2 + k * 0.6, 'heartbeat', { gain: 0.6 }); }
+  { const st = cut(8), am = Wd('amazing', 8), ju = Wd('because', 8) - 0.05;
+    add('E3', st, 'one slow push on his face: fear drains away into a smile', (lt, d, t, blit) => { reset(); heroIn(M.scene); const k = eio(seg(lt, am - st - 1.15, am - st + 0.1)), a = F.cold(breath(t, 5), t), b = F.happy(k, t), f = {}; for (const q in a) f[q] = a[q] * (1 - k); for (const q in b) f[q] = (f[q] || 0) * (1 - k) + b[q] * (k > 0 ? 1 : 0); act(hero, [['m_idle_drunk_01', 14.5 + lt * 0.9]], { face: f, cold: 0.9 * (1 - k), t }); vapour(hero, lt, 1.4, 0.7); M.update(t, lerp(1.4, 0.7, k)); const e = eyesOf(hero); shoot(M.scene, mixV(V3(0.35, 1.62, 1.6), V3(0.16, 1.63, 0.98), eio(lt / d)).add(hand(t)), mixV(V3(0, 1.58, 0.05), e.clone().add(V3(0, -0.05, 0)), 0.75), 30, blit); }); cue(am - 0.15, 'sparkle', { dur: 0.9, gain: 0.8 });
+    add('E4', ju, 'he laughs, swaying at the edge', (lt, d, t, blit) => { reset(); heroIn(M.scene); act(hero, [['m_idle_drunk_01', 21.0 + lt, 0.5], ['m_gestic_laugh_loud', 4.4 + lt * 0.9, 0.5]], { face: F.happy(1.1, t), t }); M.update(t, 0.9); cam.up.set(0.10 * Math.sin(lt * 1.5), 1, 0); shoot(M.scene, mixV(V3(0.9, 1.45, 2.3), V3(0.65, 1.5, 1.75), lt / d).add(hand(t, 2)), V3(0, 1.36, 0), 36, blit); }); }
+  { const st = cut(9), off = Wd('out', 9) - st;
+    add('E5', st, 'knees fold, he goes down into the snow, blackout', (lt, d, t, blit) => { reset(); heroIn(M.scene); const k = eio(seg(lt, off - 1.15, off - 0.05)), f = eio(seg(lt, off - 0.45, off + 0.35)); act(hero, [['m_idle_drunk_02', 3.0 + lt, 1 - k], ['m_crouch_in', 1.1 + 1.9 * k, k]], { face: { ...two('EyeBlink', lerp(0.35, 1, seg(lt, off - 1.2, off - 0.3))), JawOpen: 0.15 * k }, t, head: [0, 0, 26 * k], spine: [0, 0, 8 * k] }); hero.group.rotation.z = -1.15 * f; hero.group.position.x = -0.12 * f; hero.group.position.y = 0; hero.group.updateMatrixWorld(true); { let lo = 9; for (const q of ['L_Toe0', 'R_Toe0', 'L_Foot', 'R_Foot', 'Pelvis', 'L_Calf', 'R_Calf', 'L_UpperArm']) { const v = V3(0, 0, 0); hero.bones[q].getWorldPosition(v); lo = Math.min(lo, v.y - (q === 'Pelvis' || q === 'L_UpperArm' ? 0.1 : q.endsWith('Calf') ? 0.05 : 0.03)); } hero.group.position.y = -lo; } M.update(t, 1); shoot(M.scene, mixV(V3(0.8, 1.2, 3.7), V3(0.6, 0.75, 3.1), eio(lt / d)).add(hand(t)), V3(0.1, lerp(1.0, 0.45, k), 0), 34, blit); blackout(seg(lt, off - 0.3, off + 0.12)); }); cue(st + off + 0.15, 'thud'); cue(st, 'wind', { dur: L(10) - st, gain: 0.8 }); }
 
-  // 6 · the brain fails first
-  { const st = Wd('first', 4) - 0.3;
-    add({ id: 'S08', at: st, note: 'glass head, brain flickers red then dims', draw(lt, d, t, blit) {
-      reset(); const p = 0.5 + 0.5 * Math.sin(lt * 16), k = seg(lt, 0.1, d); bh.pose({ head: [4 * Math.sin(lt * 2), -20 + 10 * k, 0] }); xm2.uniforms.uCol.value.copy(CY).lerp(RED, 0.35 * k); brainM.emissive.set('#F0607F').lerp(new THREE.Color('#FF1020'), p * k); brainM.emissiveIntensity = 0.35 + 1.1 * p * (0.3 + 0.7 * k);
-      cam.position.copy(lerpV(V3(0.85, 1.82, 1.0), V3(0.5, 1.8, 0.68), eio(lt / d))); cam.lookAt(0, 1.7, 0); cam.updateProjectionMatrix(); E.render(X2.scene, cam, { ...X_, focus: cam.position.distanceTo(V3(0, 1.72, 0)) }); blit();
-    } });
-    cue(st, 'whoosh'); cue(st + 0.15, 'alarm', { dur: 1.3 }); }
-
-  // 6b · two minutes: orbit, countdown
-  { const st = cut(5);
-    add({ id: 'S08b', at: st, note: 'wide orbit, timer 2:00 running', draw(lt, d, t, blit) {
-      reset(); const b = breath(lt, 6); chest(hero, b); hero.pose({ head: [6, 30 * Math.sin(lt * 1.6), 0], spine: [5, 14 * Math.sin(lt * 1.6), shiver(t, 0.6)], shL: [36, 55, 6], shR: [36, -55, 6], elL: 104, elR: 104, lid: -0.35, mouth: 0.2 + 0.3 * b }); vapour(hero, lt, 1);
-      const a = lerp(1.15, 0.45, eio(lt / d)); cam.fov = 38; cam.position.set(Math.sin(a) * 5.0, 1.9, Math.cos(a) * 5.0); cam.lookAt(0, 1.15, 0); out(t, 5.0); blit();
-      const s = Math.max(0, 120 - Math.floor(lt * 11)); pill(`${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`, 540, 370, eob(seg(lt, 0.05, 0.3)), '#FFD43B', 'rgba(12,14,20,0.82)', 104);
-    } });
-    cue(st, 'whoosh'); for (let k = 0; st + 0.3 + k * 0.45 < cut(6); k++) cue(st + 0.3 + k * 0.45, 'tock'); }
-
-  // 7 · tunnel vision (through his eyes), then strangely happy
-  const scary = Wd('scary', 6) - 0.32, happy = Wd('amazing', 6);
-  { const st = cut(6);
-    add({ id: 'S09', at: st, note: 'POV: the view narrows to a tunnel, double image', draw(lt, d, t, blit) {
-      reset(); hero.group.visible = false; const k = eio(seg(lt, 0.15, d - 0.25)); cam.fov = lerp(48, 40, k); cam.position.set(0.1 + 0.05 * Math.sin(lt * 2.1), 1.62 + 0.03 * Math.sin(lt * 3), 0.9); cam.up.set(0.1 * Math.sin(lt * 1.6), 1, 0); cam.lookAt(0.9 + 0.35 * Math.sin(lt * 0.9), 0.35, -6); out(t, 6); blit();
-      ctx.save(); ctx.globalAlpha = 0.4 * k; ctx.setTransform(1, 0, 0, 1, 26 * Math.sin(lt * 5), 12 * Math.cos(lt * 4)); ctx.drawImage(ctx.canvas, 0, 0); ctx.restore();
-      const R = lerp(1500, 330, k), g = ctx.createRadialGradient(540, 860, R * 0.45, 540, 860, R); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, `rgba(2,3,8,${0.4 + 0.6 * k})`); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
-    } });
-    cue(st, 'whoosh'); cue(st + 0.1, 'slide', { dur: 1.6 }); for (let k = 0; k < 3; k++) cue(st + 0.2 + k * 0.62, 'heartbeat', { gain: 0.6 });
-    add({ id: 'S10', at: scary, note: 'he sways, eyes half shut, a silly smile', draw(lt, d, t, blit) {
-      reset(); const k = eio(seg(lt, happy - scary - 0.55, happy - scary)); smile.visible = k > 0.02; smile.scale.set(0.4 + 0.75 * k, 0.4 + 0.75 * k, 1); hero.pose({ head: [-6 * k, 8 * Math.sin(lt * 1.3), 9 * Math.sin(lt * 1.7) + 4 * k], spine: [-2, 0, 5 * Math.sin(lt * 1.7)], shL: [6 + 30 * k, 0, 14 + 40 * k], shR: [6 + 30 * k, 0, 14 + 40 * k], elL: 24, elR: 24, lid: lerp(-0.1, 0.24, k), look: [6 * Math.sin(lt * 2), 0] });
-      cam.position.copy(lerpV(V3(-0.5, 1.56, 1.75), V3(-0.22, 1.63, 1.05), eio(lt / d))); cam.up.set(0.09 * Math.sin(lt * 1.4), 1, 0); cam.lookAt(0, 1.6, 0); out(t, cam.position.distanceTo(V3(0, 1.64, 0.1)), { aperture: 0.0025 }); blit();
-    } });
-    cue(scary, 'whoosh'); cue(happy - 0.1, 'sparkle', { dur: 0.7, gain: 0.7 }); }
-
-  // 8 · lights out
-  { const st = cut(7), off = Wd('pass', 7) - st;
-    add({ id: 'S11', at: st, note: 'knees fold, sits back into the snow, blackout', draw(lt, d, t, blit) {
-      reset(); const k = eio(seg(lt, off - 0.75, off + 0.25)); hero.hips.position.y = lerp(0.93, 0.5, k); hero.pose({ hipL: [8 * k, 0, 6], hipR: [8 * k, 0, 6], knL: 112 * k, knR: 112 * k, spine: [24 * k, 0, 6 * k + 4 * Math.sin(lt * 1.8) * (1 - k)], head: [24 * k, 0, 10 * k], shL: [16 * k, 0, 12], shR: [16 * k, 0, 12], elL: 14, elR: 14, lid: lerp(0.2, 1.05, k) }); hero.group.position.y = ground(0, 0) - 0.02 * k;
-      cam.position.copy(lerpV(V3(0.9, 1.35, 3.9), V3(0.6, 1.0, 3.2), eio(lt / d))); cam.lookAt(0, lerp(1.05, 0.8, k), 0); out(t, 3.6); blit(); blackout(seg(lt, off - 0.05, off + 0.4));
-    } });
-    cue(st, 'whoosh'); cue(st + off - 0.05, 'thud'); cue(st, 'wind', { dur: L(8) - st, gain: 0.7 }); }
-
-  // 9 · around two hundred made it: climbers on the crest
-  const line = (i, x, z) => { const c = C[i]; c.group.visible = true; c.group.rotation.set(0, 0, 0); c.hips.position.y = 0.93; c.group.position.set(x, ground(x, z), z); return c; };
-  { const st = cut(8), made = Wd('wide', 8) - st;
-    add({ id: 'S12', at: st, note: 'three climbers on the summit, arms go up', draw(lt, d, t, blit) {
-      reset(); hero.group.visible = false; const k = eob(seg(lt, made - 0.1, made + 0.35)); [[-0.66, -0.2], [0.0, 0.12], [0.66, -0.2]].forEach(([x, z], i) => { const c = line(i, x, z), u = clamp(k - i * 0.02, 0, 1.2); c.group.rotation.y = -x * 0.15; c.pose({ shL: [10 + 6 * i, 0, 10 + 142 * u], shR: [10, 0, 10 + 142 * u], elL: 22, elR: 22, head: [-8 * u, 5 * Math.sin(lt * 1.4 + i * 2), 0], spine: [-3 * u, 0, 1.5 * Math.sin(lt * 2 + i)], lid: -0.05 }); });
-      const a = lerp(-0.5, 0.05, eio(lt / d)); cam.position.set(Math.sin(a) * 6.4, lerp(0.8, 1.2, lt / d), Math.cos(a) * 6.4); cam.lookAt(0, 1.25, 0); out(t, 6.3); blit();
-      pill('ABOUT 200 PEOPLE', 540, 370, eob(seg(lt, Wd('two', 8) - st, Wd('two', 8) - st + 0.3)), '#FFD43B', 'rgba(12,14,20,0.82)', 72);
-    } });
-    const mid = Wd('right', 8) - 0.06, aw = Wd('wide', 8) - 0.1;
-    add({ id: 'S12b', at: mid, note: 'slow pass along the climbers\' faces, no masks', draw(lt, d, t, blit) {
-      reset(); hero.group.visible = false; [[-0.6, 0.0], [0.0, 0.05], [0.6, 0.0]].forEach(([x, z], i) => { const c = line(i, x, z); c.pose({ head: [-3, 10 * Math.sin(lt * 1.2 + i * 1.5) - x * 10, 0], shL: [0, 0, 14], shR: [0, 0, 14], spine: [-2, 0, Math.sin(lt * 2 + i)] }); });
-      const k = eio(lt / d), x = lerp(-0.75, 0.3, k); vapour(C[1], lt, 1.0, 0.8); cam.fov = 34; cam.position.set(x - 0.35, 1.62, 1.95); cam.lookAt(x + 0.1, 1.6, 0); out(t, 1.9); blit();
-    } });
-    add({ id: 'S12c', at: aw, note: 'arms up, wide awake', draw(lt, d, t, blit) {
-      reset(); hero.group.visible = false; const k = eob(seg(lt, 0.02, 0.42)); [[-0.66, -0.2], [0.0, 0.12], [0.66, -0.2]].forEach(([x, z], i) => { const c = line(i, x, z), u = clamp(k - i * 0.02, 0, 1.2); c.pose({ shL: [10 + 6 * i, 0, 10 + 142 * u], shR: [10, 0, 10 + 142 * u], elL: 22, elR: 22, head: [-8 * u, 5 * Math.sin(lt * 1.4 + i * 2), 0], spine: [-3 * u, 0, 1.5 * Math.sin(lt * 2 + i)], lid: -0.05 }); });
-      const a = lerp(0.5, 0.25, eio(lt / d)); cam.fov = 40; cam.position.set(Math.sin(a) * 4.6, 0.7, Math.cos(a) * 4.6); cam.lookAt(0, 1.35, 0); out(t, 4.5); blit();
-    } });
-    cue(mid, 'whoosh'); cue(st, 'whoosh'); cue(st + made, 'sparkle', { dur: 0.9 }); cue(st, 'wind', { dur: cut(9) - st, gain: 0.7 }); }
-
-  // 10 · the secret: slow climb, then extra red cells
-  const built = Wd('built', 9) - 0.35;
-  { const st = cut(9);
-    add({ id: 'S13', at: st, note: 'climbers trudge up the ridge, WEEK counter', draw(lt, d, t, blit) {
-      reset(); hero.group.visible = false; for (let i = 0; i < 3; i++) { const x = 1.0 + i * 0.95 - lt * 0.3, z = 0.9 + i * 0.62 - lt * 0.19, c = line(i, x, z); c.group.rotation.y = -Math.PI / 2 - 0.55; c.walk(lt * 4.2 + i * 1.4, 0.85); c.spine.rotation.x += 0.22; c.group.updateMatrixWorld(true); }
-      cam.position.copy(lerpV(V3(-1.6, 1.7, 7.6), V3(-2.1, 1.45, 6.6), eio(lt / d))); cam.lookAt(1.3, 0.75, 0.9); out(t, 6.6); blit();
-      const wk = Wd('weeks', 9) - st, n = 1 + Math.min(5, Math.floor(Math.max(0, lt - 0.7) / Math.max(0.2, (wk + 0.4 - 0.7) / 5))); pill(`WEEK ${n}`, 540, 370, eob(seg(lt, 0.6, 0.85)), '#FFD43B', 'rgba(12,14,20,0.82)', 88);
-    } });
-    cue(st, 'whoosh'); for (let k = 0; st + 0.2 + k * 0.75 < built; k++) cue(st + 0.2 + k * 0.75, 'thud', { gain: 0.3 });
-    add({ id: 'S14', at: built, note: 'vessel packed with bright new red cells', draw(lt, d, t, blit) {
-      reset(); VS.update(t * 1.25, -lt * 1.9, 0, 0, Math.round(lerp(60, 210, eio(seg(lt, 0.1, d * 0.75))))); cam.position.set(0, 0.05, -lt * 1.9); cam.lookAt(-0.1, 0, -lt * 1.9 - 5); cam.updateProjectionMatrix(); E.render(VS.scene, cam, { ...VL, exposure: 1.15 }); blit(); const w = Wd('red', 9) - built; pill('+ RED BLOOD CELLS', 540, 350, eob(seg(lt, w, w + 0.28)), '#FF8A96', 'rgba(12,14,20,0.82)', 70);
-    } });
-    cue(built, 'whoosh'); cue(Wd('red', 9), 'pop'); }
-
-  // 11 · the mountain never changed (wide, high), they did (low hero shot); then the camera tips up to the sky the film starts in
-  { const st = cut(10), they = Wd('they', 10) - 0.08;
-    add({ id: 'S15', at: st, note: 'high wide: the climbers small on the summit, peaks all around', draw(lt, d, t, blit) {
-      reset(); hero.group.visible = false; [[-0.6, -0.1], [0.05, 0.15], [0.7, -0.1]].forEach(([x, z], i) => line(i, x, z).pose({ head: [0, 10 * Math.sin(lt + i), 0], shL: [0, 0, 14], shR: [0, 0, 14] }));
-      const a = lerp(-0.75, -0.3, eio(lt / d)), R = lerp(17, 13, eio(lt / d)); cam.fov = 44; cam.position.set(Math.sin(a) * R, lerp(5.2, 3.6, eio(lt / d)), Math.cos(a) * R); cam.lookAt(0, 1.1, 0); out(t, R); blit();
-    } });
-    cue(st, 'whoosh'); cue(st, 'wind', { dur: T.dur - st, gain: 0.7 });
-    add({ id: 'S16', at: they, note: 'low hero shot of the climbers; tilt up to the sky = loop', draw(lt, d, t, blit) {
-      reset(); hero.group.visible = false; [[-0.55, -0.35], [0.0, 0.1], [0.6, -0.35]].forEach(([x, z], i) => { const c = line(i, x, z); c.group.rotation.y = -x * 0.25; c.pose({ shL: [2, 40, 15], shR: [2, -40, 15], elL: 22, elR: 22, head: [-6, x * 8, 0], spine: [-4, 0, 1.2 * Math.sin(lt * 1.6 + i)] }); }); vapour(C[1], lt, 1.1, 0.8);
-      const u = eio(seg(lt, d - 0.55, d)); cam.fov = 38; cam.position.copy(lerpV(V3(-0.5, 0.75, 3.3), V3(-0.25, 0.8, 2.9), eio(clamp(lt / d)))); cam.lookAt(0, 1.3 + u * 5, 0); out(t, 3.0); blit();
-    } });
-    cue(they, 'slam', { gain: 0.6 }); }
+  // ══ 6 · the people who did it ══
+  const XS = [[-0.78, -0.15], [0, 0.1], [0.78, -0.15]], IDLE = ['m_idle_neutral_01', 'f_idle_neutral_01', 'm_idle_neutral_03'], smile = { MouthSmileLeft: 0.5, MouthSmileRight: 0.5 };
+  const team = (t, o = {}) => C.forEach((c, i) => { const [x, z] = o.pos?.[i] || XS[i]; at(c, x, z, (o.ry ?? -x * 0.25)); act(c, [[IDLE[i], 1 + i * 2 + t * 0.8]], { face: smile, t, br: 0.6 * breath(t + i, 2.2), head: [0, 6 * Math.sin(t * 0.8 + i * 2), 0] }); });
+  { const st = cut(10), mid = Wd('right', 10) - 0.08, aw = Wd('wide', 10) - 0.08;
+    add('F1', st, 'three climbers on the summit', (lt, d, t, blit) => { reset(); team(t); M.update(t, 1.3); const a = lerp(-0.55, -0.12, eio(lt / d)); shoot(M.scene, V3(Math.sin(a) * 5.4, lerp(0.7, 1.15, lt / d), Math.cos(a) * 5.4), V3(0, 1.12, 0), 34, blit); pill('AROUND 200 PEOPLE', 540, 250, eob(seg(lt, Wd('two', 10) - st, Wd('two', 10) - st + 0.3)), '#FFD43B', PB, 72); }); cue(st, 'wind', { dur: cut(11) - st, gain: 0.7 });
+    add('F2', mid, 'slow pass along their faces: goggles, frost, no masks', (lt, d, t, blit) => { reset(); team(t, { ry: 0 }); vapour(C[1], lt + 0.4, 1.2, 0.8); M.update(t, 1.3); const k = eio(lt / d), x = lerp(-0.62, 0.4, k); shoot(M.scene, V3(x - 0.3, 1.62, 1.85).add(hand(t)), V3(x + 0.08, 1.56, 0), 34, blit); });
+    add('F3', aw, 'they celebrate', (lt, d, t, blit) => { reset(); C.forEach((c, i) => { at(c, XS[i][0], XS[i][1], -XS[i][0] * 0.2); act(c, [[['m_cheer_01', 'f_cheer_01', 'm_cheer_03'][i], [12.0, 1.6, 1.0][i] + lt * 0.9]], { face: { ...smile, JawOpen: 0.3 }, t }); }); M.update(t, 1.2); shoot(M.scene, mixV(V3(0.9, 0.65, 4.0), V3(0.6, 0.7, 3.6), lt / d), V3(0, 1.2, 0), 36, blit); }); cue(aw + 0.1, 'sparkle', { dur: 0.9 }); }
+  { const st = cut(11), sp = Wd('climbing', 11) - 0.15, un = Wd('until', 11) - 0.05, ex = Wd('made', 11) - 0.05;
+    add('G1', st, 'they trudge up the ridge', (lt, d, t, blit) => { reset(); C.forEach((c, i) => { const s = 1.0 + i * 1.15 - lt * 0.42; at(c, s, 0.6 + s * 0.42, -Math.PI / 2 - 0.4); act(c, [['m_walk_slow_01', walk.t0 + ((lt * 0.95 + i * 0.37) % walk.len)]], { t, spine: [0, 0, 10] }); inPlace(c, s, 0.6 + s * 0.42); }); M.update(t, 1.5); shoot(M.scene, mixV(V3(-1.5, 1.5, 5.4), V3(-1.9, 1.3, 4.7), eio(lt / d)).add(hand(t)), V3(0.95, 0.8, 0.8), 36, blit); }); for (let k = 0; st + 0.2 + k * 0.6 < sp; k++) cue(st + 0.2 + k * 0.6, 'thud', { gain: 0.3 });
+    const N = [[0, 0], [1, 9.5], [2, 5.2], [3, 14], [4, 8], [5, 20.1]], hAt = (k) => { const u = clamp(k) * 5, i = Math.min(4, Math.floor(u)); return lerp(N[i][1], N[i + 1][1], eio(u - i)); };
+    add('G2', sp, 'their route on the mountain: up, back down, higher, down, then the top', (lt, d, t, blit) => { reset(); const k = seg(lt, 0.1, d - 0.25); AM.update(t, 0.45); shoot(AM.scene, V3(lerp(7, 3, k), 15, 40), V3(0, 9.6, 0), 40, blit, { ...OUT, vignette: 0.15 }); const pt = (q) => { const y = hAt(q), z = zAt(y); return screen(V3(1.1 * Math.sin(y * 0.55), y + 0.25, z), cam); }; ctx.save(); ctx.lineCap = ctx.lineJoin = 'round'; for (const [w, c] of [[24, 'rgba(12,14,20,0.75)'], [13, '#FFD43B']]) { ctx.strokeStyle = c; ctx.lineWidth = w; ctx.beginPath(); for (let i = 0; i <= 120; i++) { const q = k * i / 120, [x, y] = pt(q), off = (q * 5 - 2.5) * 58; i ? ctx.lineTo(x + off, y) : ctx.moveTo(x + off, y); } ctx.stroke(); } const [hx, hy] = pt(k), o2 = (k * 5 - 2.5) * 58; ctx.beginPath(); ctx.arc(hx + o2, hy, 30, 0, 7); ctx.fillStyle = '#E8402E'; ctx.fill(); ctx.lineWidth = 9; ctx.strokeStyle = '#fff'; ctx.stroke(); ctx.restore(); pill(`WEEK ${1 + Math.min(5, Math.floor(k * 6))}`, 540, 210, eob(seg(lt, 0, 0.25)), '#FFD43B', PB, 92); }); for (let i = 1; i < 6; i++) cue(sp + 0.1 + (un - sp - 0.35) * i / 5, 'tock');
+    add('G3', un, 'glass climber: deep, slow, full breaths', (lt, d, t, blit) => { reset(); const b = breath(lt + 0.2, 3.1); lungs(b * 2.1); gm.uniforms.uCol.value.set('#5BE0B0'); act(xp, [['m_idle_breathe_01', 1 + lt]], { br: 1.8 * b, t }); xp.group.rotation.y = lerp(0.5, 0.2, lt / d); shoot(X.scene, mixV(V3(0.2, 1.45, 1.9), V3(0.1, 1.42, 1.5), eio(lt / d)), V3(0, 1.36, 0), 32, blit, X_); pill('DEEPER BREATHS', 540, 250, eob(seg(lt, 0.35, 0.6)), '#7BF0C4', PB, 70); }); cue(un + 0.1, 'inhale', { dur: 1.6 });
+    add('G4', ex, 'bloodstream fills with new red cells', (lt, d, t, blit) => { VS.update(t * 1.2, -lt * 1.9, 0, 0, Math.round(lerp(60, 210, eio(seg(lt, 0.2, d * 0.7))))); cam.up.set(0, 1, 0); shoot(VS.scene, V3(0, 0.05, -lt * 1.9), V3(-0.1, 0, -lt * 1.9 - 5), 36, blit, { ...VL, exposure: 1.1 }); const w = Wd('red', 11) - ex; pill('+ RED BLOOD CELLS', 540, 250, eob(seg(lt, w, w + 0.28)), '#FF9AA4', PB, 72); }); cue(Wd('red', 11), 'pop'); }
+  { const st = cut(12), th = Wd('they', 12) - 0.1;
+    add('H1', st, 'high and wide: tiny people, huge mountain', (lt, d, t, blit) => { reset(); team(t); M.update(t, 1.2); const a = lerp(-0.85, -0.3, eio(lt / d)), R = lerp(19, 14, eio(lt / d)); shoot(M.scene, V3(Math.sin(a) * R, lerp(5.6, 3.8, eio(lt / d)), Math.cos(a) * R), V3(0, 1.1, 0), 44, blit); }); cue(st, 'wind', { dur: T.dur - st, gain: 0.7 });
+    add('H2', th, 'low hero shot, then the camera lifts into the sky', (lt, d, t, blit) => { reset(); team(t, { pos: [[-0.62, -0.4], [0, 0.12], [0.62, -0.4]] }); vapour(C[1], lt, 1.3, 0.8); M.update(t, 1.2); const u = eio(seg(lt, d - 0.5, d)); shoot(M.scene, mixV(V3(-0.55, 0.85, 3.1), V3(-0.3, 0.9, 2.6), eio(clamp(lt / d))), V3(0, 1.3 + u * 5, 0), 36, blit); }); cue(th, 'slam', { gain: 0.6 }); }
   return { shots: S, cues: CUES };
+
+  function lungs(k) { I.lungs.forEach((l) => l.scale.set(1 + 0.14 * k, 1 + 0.11 * k, 1 + 0.14 * k)); }
+  function stir(lt) { globes.forEach(({ ms, k }) => ms.forEach((q, i) => { const z = 1 - 2 * (i + 0.5) / ms.length, a = i * 2.39996 + 0.5 * lt * (i % 2 ? 1 : -1), r = 0.46 * Math.cbrt(0.12 + 0.88 * rnd(i * 3 + k)), w = Math.sqrt(1 - z * z); q.position.set(Math.cos(a) * w * r + 0.03 * Math.sin(lt * 3 + i), z * r + 0.03 * Math.cos(lt * 2.6 + i * 2), Math.sin(a) * w * r); q.rotation.set(lt * 1.2 + i, lt + i * 2, i); })); }
+  /** keep a walking person at (x, z) whatever the clip's own travel */
+  function inPlace(p, x, z) { const v = V3(0, 0, 0); p.group.updateMatrixWorld(true); p.bones.Pelvis.getWorldPosition(v); p.group.position.x += x - v.x; p.group.position.z += z - v.z; }
+  /** front face of the mountain at height y */
+  function zAt(y) { for (let z = 24; z > 0; z -= 0.1) if (AM.H(1.1 * Math.sin(y * 0.55), z) >= y) return z; return 0; }
 }
+const walk = { t0: 1.0, len: 60 };

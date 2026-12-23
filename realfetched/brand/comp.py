@@ -20,7 +20,7 @@ def text(im,x,y,size,gap=1.0):
     e=run('fetched',run('Real',x,Y),W); f2=ImageFont.truetype(F8,int(size*.292)); d.text((x+size*.04,y+size*.47),'Sounds far-fetched. It’s real.',font=f2,fill=W,anchor='ls')
     return lay,e
 def comp(bg,x,y,size,out,q=95):
-    im=bg.convert('RGBA'); lay,e=text(im,x,y,size); sh=Image.new('RGBA',im.size,(8,24,54,0)); sh.putalpha(lay.split()[3].filter(ImageFilter.GaussianBlur(size*.11)).point(lambda v:int(v*.55))); im=Image.alpha_composite(Image.alpha_composite(im,sh),lay); im.convert('RGB').save(out,quality=q); print(out,im.size,e)
-b=Image.open('/home/claude/sv1/review/banner/t0.00.jpg')
-comp(b,525,735,196,'Realfetched banner.png')
-c=b.resize((1640,int(1440*1640/2560)),Image.LANCZOS).crop((0,190,1640,814)); comp(c,215,290,138,'Realfetched Facebook cover.png')
+    im=bg.convert('RGBA'); lay,e=text(im,x,y,size); sh=Image.new('RGBA',im.size,(8,24,54,0)); sh.putalpha(lay.split()[3].filter(ImageFilter.GaussianBlur(size*.11)).point(lambda v:int(min(255,v*.95)))); im=Image.alpha_composite(Image.alpha_composite(im,sh),lay); im.convert('RGB').save(out,quality=q); print(out,im.size,e)
+b=Image.open('/home/claude/ev2/review/banner/t0.00.jpg')
+comp(b,540,742,150,'Realfetched banner.png')
+c=b.crop((330,250,2330,1011)).resize((1640,624),Image.LANCZOS); comp(c,150,390,122,'Realfetched Facebook cover.png')

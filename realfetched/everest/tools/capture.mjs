@@ -90,6 +90,9 @@ else {
       fs.mkdirSync(path.join(ROOT, 'data'), { recursive: true });
       fs.writeFileSync(path.join(ROOT, 'data/cues.json'), JSON.stringify({ duration: dur, cues }, null, 1));
       console.log(`data/cues.json: ${cues.length} cues, ${dur.toFixed(2)} s`);
+    } else if (mode === 'eval') { console.log(JSON.stringify(await P.ev(rest[0]), null, 0)); if (P.logs.length) console.log(P.logs.join('\n'));
+    } else if (mode === 'views') { // views dir '[{"name":..,"t":..,"set":{..}}]'
+      const dir = path.resolve(ROOT, rest[0]); fs.mkdirSync(dir, { recursive: true }); for (const v of JSON.parse(rest[1])) { await P.ev(`Object.assign(VIEW, ${JSON.stringify(v.set || {})}), 1`); fs.writeFileSync(path.join(dir, v.name + '.jpg'), jpg(await P.ev(`OP.frame(${v.t || 0})`))); } if (P.logs.length) console.log(P.logs.join('\n'));
     } else if (mode === 'frames') {
       const dir = path.resolve(ROOT, rest[0] || 'review/frames'); fs.mkdirSync(dir, { recursive: true });
       for (const t of (rest[1] || '0').split(',').map(Number)) { fs.writeFileSync(path.join(dir, `t${t.toFixed(2)}.jpg`), jpg(await P.ev(FRAME(t, 0.92)))); }

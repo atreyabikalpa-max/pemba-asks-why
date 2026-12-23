@@ -25,6 +25,8 @@ function draw(t) {
 
 (async () => {
   try {
+    if (new URLSearchParams(location.search).get('clips')) { await (await import('./clips.js')).lab(GL, OP); return; }
+    if (new URLSearchParams(location.search).get('lab')) { await (await import('./lab.js')).lab(GL, OP); return; }
     const bn = new URLSearchParams(location.search).get('banner'); if (bn) { const [w, h] = bn.split('x').map(Number); await (await import('./banner.js')).banner(GL, w, h, OP); return; }
     await document.fonts.load('900 100px Inter'); await document.fonts.load('800 100px Inter');
     const script = await (await fetch('script.json', { cache: 'no-store' })).json();
@@ -32,7 +34,7 @@ function draw(t) {
     buildCaptions(script);
     GL.width = Math.round(1080 * RES); GL.height = Math.round(1920 * RES);
     const E = makeEngine(GL, { w: GL.width, h: GL.height, samples: AA });
-    const { shots, cues } = buildShots(E); await Promise.all(WAIT);
+    const { shots, cues } = await buildShots(E); await Promise.all(WAIT);
     shots.sort((a, b) => a.at - b.at);
     OP._shots = shots; OP.script = script;
     OP.duration = () => T.dur;

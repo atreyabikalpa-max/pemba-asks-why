@@ -1,11 +1,13 @@
 import * as THREE from 'three';
 import { makeEngine, camera } from './core/engine.js';
-import { Human } from './core/human.js';
+import { Person, loadClips } from './core/person.js';
 import { everest, WAIT } from './core/everest.js';
+import { sofa } from './core/places.js';
 export async function banner(GL, w, h, OP) {
-  GL.width = w; GL.height = h; const E = makeEngine(GL, { w, h, samples: 0 }), M = everest(E); await Promise.all(WAIT);
-  const m = new Human({ shirt: '#F0B429', stripe: '#FFFFFF', pants: '#2F4468', shoes: '#C73A32' }); M.scene.add(m.group); m.group.scale.setScalar(0.72); m.group.position.set(2.12, 1.66, 0); m.group.rotation.set(0.1, -0.35, -0.22);
-  m.pose({ hipL: [48, 0, 10], hipR: [-14, 0, 10], knL: 55, knR: 62, spine: [-8, 0, 0], head: [8, -8, 6], shL: [40, 0, 118], shR: [30, 0, 112], elL: 22, elR: 30, lid: -0.4, look: [-6, -6], mouth: 1 });
-  const cam = camera(40); cam.aspect = w / h; cam.far = 900; cam.position.set(0.6, 1.0, 6.4); cam.lookAt(0.6, 2.25, 0); cam.updateProjectionMatrix(); M.update(1.3); E.render(M.scene, cam, { aperture: 0, bloom: 0.14, bloomThreshold: 0.95, vignette: 0.15, exposure: 0.95, warm: 0, grain: 0 });
+  GL.width = w; GL.height = h; const E = makeEngine(GL, { w, h, samples: 0 }), M = everest(E); await loadClips(['m_sit_stand_up_chair_01']); const p = await Person.load('Male_Adult_01', 'm002'); await Promise.all(WAIT); M.scene.add(p.group);
+  const c = sofa(), X = 0; M.flags.visible = false; c.scale.setScalar(1); c.position.set(X, 0.0, -0.55); c.rotation.y = -0.25; M.scene.add(c); p.group.position.set(X - 0.03, 0.0, -0.42); p.group.rotation.y = -0.25; const G = new THREE.Group(); 
+  p.play([['m_sit_stand_up_chair_01', 0.3]]); p.turn('Head', 0, 0, -10); p.face({ JawOpen: 0.5, EyeWideLeft: 1.3, EyeWideRight: 1.3, BrowInnerUp: 1.3, BrowOuterUpLeft: 0.8, BrowOuterUpRight: 0.8 });
+  
+  const cam = camera(25); cam.aspect = w / h; cam.far = 1500; cam.position.set(-1.75, 1.15, 11.6); cam.lookAt(-1.75, 0.80, 0); cam.updateProjectionMatrix(); M.update(1.3); E.render(M.scene, cam, { aperture: 0, bloom: 0.14, bloomThreshold: 0.95, vignette: 0.15, exposure: 0.97, warm: 0, grain: 0 });
   OP.frame = () => GL.toDataURL('image/jpeg', 0.95); OP.duration = () => 1; OP.ready = true;
 }
