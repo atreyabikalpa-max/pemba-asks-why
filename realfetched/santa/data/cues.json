@@ -2,32 +2,27 @@
  "duration": 42.111,
  "cues": [
   {
-   "t": 0,
-   "type": "bells",
-   "gain": 0.5
-  },
-  {
-   "t": 1.1,
+   "t": 1.46,
    "type": "whoosh",
    "gain": 0.5
   },
   {
-   "t": 2.26,
+   "t": 2.4,
    "type": "whoosh",
    "gain": 0.5
   },
   {
-   "t": 3.46,
+   "t": 3.42,
    "type": "zip",
    "gain": 0.5
   },
   {
-   "t": 4.02,
+   "t": 4,
    "type": "slam",
    "gain": 0.9
   },
   {
-   "t": 4.02,
+   "t": 4,
    "type": "sizzle",
    "dur": 1,
    "gain": 0.8
