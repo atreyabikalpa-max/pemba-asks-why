@@ -1,0 +1,94 @@
+{
+ "title": "She Jumped Into a Black Hole. He'll Never See Her Fall In",
+ "lead": 0.08,
+ "outro": 0.3,
+ "gap": 0.28,
+ "gaps": [
+  0.16,
+  0.2,
+  0.18,
+  0.2,
+  0.32
+ ],
+ "rate": 3.45,
+ "maxpause": 0.36,
+ "music": "space",
+ "sources": [
+  "NASA Goddard (Schnittman, 2024): 4.3 million Sun black hole; destruction 12.8 s after the horizon; to a distant observer the camera never quite gets there",
+  "Univ. of Maryland ASTR350 (Miller): falling person appears to slow, redden and fade; no fuss crossing a supermassive horizon",
+  "Astronomy magazine, Ask Astro (2022): observer never sees an object cross"
+ ],
+ "lines": [
+  {
+   "p": 0,
+   "text": "She just jumped into a black hole! And he will never see her fall in.",
+   "caps": "She just | *jumped | into a | *black hole! | And he will | *never | see her | *fall in"
+  },
+  {
+   "p": 0,
+   "text": "Not today. Not in a thousand years!",
+   "caps": "Not *today | Not in a | *thousand years!"
+  },
+  {
+   "p": 1,
+   "text": "At first, it all looks normal. She falls. She waves.",
+   "caps": "At first, | it all looks | *normal | She *falls | She *waves"
+  },
+  {
+   "p": 1,
+   "text": "But the closer she gets, the slower she looks. Because gravity this strong slows down time!",
+   "caps": "But the *closer | she gets, | the *slower | she looks | Because | *gravity | this strong | *slows | down *time!"
+  },
+  {
+   "p": 1,
+   "text": "So one wave takes a minute. Then an hour. And then? She stops.",
+   "caps": "So *one wave | takes a | *minute | Then an | *hour | And then? | She *stops"
+  },
+  {
+   "p": 2,
+   "text": "She just hangs there, turning red, and fading out like a ghost.",
+   "caps": "She just | *hangs there, | turning *red, | and *fading out | like a *ghost"
+  },
+  {
+   "p": 2,
+   "text": "So, is she stuck? Nope! For her, nothing ever slowed down.",
+   "caps": "So, is she | *stuck? | *Nope! | For *her, | nothing ever | *slowed down"
+  },
+  {
+   "p": 3,
+   "text": "She flies right past the edge, and she doesn't feel a thing. This black hole is just that big.",
+   "caps": "She flies | right past | the *edge, | and she | doesn't feel | a *thing | This | *black hole | is just | that *big"
+  },
+  {
+   "p": 3,
+   "text": "But now there's no way out. Not even light can escape!",
+   "caps": "But now | there's *no | *way out | Not even | *light | can *escape!"
+  },
+  {
+   "p": 4,
+   "text": "And gravity is pulling her feet way harder than her head. So she stretches. Like spaghetti!",
+   "caps": "And *gravity | is pulling | her *feet | way *harder | than her | *head | So she | *stretches | Like | *spaghetti!"
+  },
+  {
+   "p": 4,
+   "text": "Thirteen seconds after the edge, it's over.",
+   "caps": "*Thirteen | *seconds | after the | *edge, | it's *over"
+  },
+  {
+   "p": 5,
+   "text": "But out here? He's still looking at that last wave.",
+   "caps": "But *out here? | He's *still | looking at | that | *last wave"
+  },
+  {
+   "p": 5,
+   "text": "Still waiting for her to fall in.",
+   "caps": "*Still waiting | for her to | *fall in"
+  }
+ ],
+ "hush": [
+  [
+   40.66,
+   41.21
+  ]
+ ]
+}
