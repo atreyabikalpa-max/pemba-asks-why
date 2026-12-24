@@ -1,0 +1,78 @@
+{
+ "duration": 42.111,
+ "voice": "chatterbox-turbo",
+ "lines": [
+  {
+   "i": 0,
+   "text": "Santa has one night. And before he reaches the second house, he should be on fire!",
+   "start": 0.06,
+   "end": 4.32
+  },
+  {
+   "i": 1,
+   "text": "Here's the maths. Seven hundred million kids. And thirty-one hours, if he chases the night around the world.",
+   "start": 4.647,
+   "end": 9.354
+  },
+  {
+   "i": 2,
+   "text": "That's six thousand kids every single second!",
+   "start": 9.647,
+   "end": 11.802
+  },
+  {
+   "i": 3,
+   "text": "So a physicist worked out his speed. Ten million kilometres an hour!",
+   "start": 12.162,
+   "end": 15.645
+  },
+  {
+   "i": 4,
+   "text": "That's fourteen times faster than the fastest thing humans have ever built.",
+   "start": 15.921,
+   "end": 19.024
+  },
+  {
+   "i": 5,
+   "text": "And at that speed, air can't get out of the way. It gets crushed so hard, it glows hotter than the surface of the Sun!",
+   "start": 19.344,
+   "end": 25.324
+  },
+  {
+   "i": 6,
+   "text": "Forget Rudolph's nose. The whole sleigh lights up!",
+   "start": 25.664,
+   "end": 28.584
+  },
+  {
+   "i": 7,
+   "text": "Okay, so say the magic handles that. Now try to spot him.",
+   "start": 28.903,
+   "end": 31.802
+  },
+  {
+   "i": 8,
+   "text": "Blink. He's already eight hundred kilometres away.",
+   "start": 32.111,
+   "end": 34.285
+  },
+  {
+   "i": 9,
+   "text": "No eye on Earth is fast enough to see him.",
+   "start": 34.61,
+   "end": 36.69
+  },
+  {
+   "i": 10,
+   "text": "So, you've never seen Santa? That proves nothing!",
+   "start": 37.03,
+   "end": 39.25
+  },
+  {
+   "i": 11,
+   "text": "Merry Christmas! So, do you still believe?",
+   "start": 39.721,
+   "end": 41.481
+  }
+ ]
+}
