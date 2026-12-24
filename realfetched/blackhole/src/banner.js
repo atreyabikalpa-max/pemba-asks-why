@@ -1,13 +1,15 @@
 import * as THREE from 'three';
 import { makeEngine, camera } from './core/engine.js';
 import { Person, loadClips } from './core/person.js';
-import { everest, WAIT } from './core/everest.js';
-import { sofa } from './core/places.js';
+import * as SP from './core/space.js';
 export async function banner(GL, w, h, OP) {
-  GL.width = w; GL.height = h; const E = makeEngine(GL, { w, h, samples: 0 }), M = everest(E); await loadClips(['m_sit_stand_up_chair_01']); const p = await Person.load('Male_Adult_01', 'm002'); await Promise.all(WAIT); M.scene.add(p.group);
-  const c = sofa(), X = 0; M.flags.visible = false; c.scale.setScalar(1); c.position.set(X, 0.0, -0.55); c.rotation.y = -0.25; M.scene.add(c); p.group.position.set(X - 0.03, 0.0, -0.42); p.group.rotation.y = -0.25; const G = new THREE.Group(); 
-  p.play([['m_sit_stand_up_chair_01', 0.3]]); p.turn('Head', 0, 0, -10); p.face({ JawOpen: 0.5, EyeWideLeft: 1.3, EyeWideRight: 1.3, BrowInnerUp: 1.3, BrowOuterUpLeft: 0.8, BrowOuterUpRight: 0.8 });
-  
-  const cam = camera(25); cam.aspect = w / h; cam.far = 1500; cam.position.set(-1.75, 1.15, 11.6); cam.lookAt(-1.75, 0.80, 0); cam.updateProjectionMatrix(); M.update(1.3); E.render(M.scene, cam, { aperture: 0, bloom: 0.14, bloomThreshold: 0.95, vignette: 0.15, exposure: 0.97, warm: 0, grain: 0 });
+  GL.width = w; GL.height = h; const E = makeEngine(GL, { w, h, samples: 0 }), V3 = (x, y, z) => new THREE.Vector3(x, y, z);
+  await loadClips(['m_wave_01', 'm_idle_neutral_01']); const he = await Person.load('Male_Adult_13', 'm010', { opacity: false }); he.mats.head.sheen = 0.05; SP.spaceSuit(he, { cap: true });
+  const BH = SP.blackHole(E, 1), S = SP.spaceScene(SP.spaceEnv(E)), RIG = new THREE.Group(); S.scene.add(BH.back, RIG); RIG.add(he.group); he.group.position.set(0, -0.98, 0);
+  he.play([['m_idle_neutral_01', 1]]); he.face({ JawOpen: 0.42, EyeWideLeft: 2, EyeWideRight: 2, BrowInnerUp: 1.4, BrowOuterUpLeft: 1.2, BrowOuterUpRight: 1.2 });
+  RIG.position.set(1.0, -0.17, 0); RIG.scale.setScalar(0.85); RIG.rotation.set(-0.12, -0.38, -0.2, 'YXZ'); RIG.updateMatrixWorld(true);
+  SP.leg(he, 'L', [0.25, -1, 0.4], [0.12, -1, -0.5]); SP.leg(he, 'R', [-0.25, -1, 0.05], [-0.12, -1, -0.8]); SP.arm(he, 'L', [1, 0.35, 0.25], [0.7, 0.7, 0.45]); SP.arm(he, 'R', [-1, 0.2, 0.25], [-0.8, 0.5, 0.45]);
+  S.rim.intensity = 2.6; S.front.intensity = 1.5; const cam = camera(30); cam.aspect = w / h; cam.far = 200; cam.position.set(0, 0.1, 6.6); cam.lookAt(0, 0.0, 0); cam.updateProjectionMatrix();
+  const R = V3(-4.2, 2.1, 20); he.gl.uniforms.uB.value.copy(R).negate().normalize(); he.gl.uniforms.uK.value = 0.3; BH.paint(cam, R, 6, {}); E.render(S.scene, cam, { aperture: 0, bloom: 0.2, bloomThreshold: 0.92, vignette: 0.2, warm: 0, exposure: 1.02 });
   OP.frame = () => GL.toDataURL('image/jpeg', 0.95); OP.duration = () => 1; OP.ready = true;
 }
