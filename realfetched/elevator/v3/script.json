@@ -1,0 +1,73 @@
+{
+ "title": "Never Press the Last Button in This Elevator",
+ "lead": 0.1,
+ "outro": 0.7,
+ "gap": 0.2,
+ "gaps": [
+  0.3,
+  0.26,
+  0.32,
+  0.3,
+  0.32,
+  0.38,
+  0.42
+ ],
+ "rate": 3.05,
+ "maxpause": 0.42,
+ "music": "deep",
+ "sources": [
+  "Guinness: Mponeng ~4 km, 60 C walls",
+  "Kola SG-3 12,262 m",
+  "Scientific American / Smithsonian: mantle mostly solid, green olivine",
+  "NatGeo/EBSCO: outer core liquid from 2,890 km",
+  "NatGeo/LiveScience/Space.com: inner core about as hot as the Sun's surface",
+  "radius 6,371 km; net gravity zero at centre"
+ ],
+ "lines": [
+  {
+   "p": 0,
+   "text": "Never press the last button in this elevator!",
+   "caps": "*Never press | the *last | *button | in this | *elevator!"
+  },
+  {
+   "p": 0,
+   "text": "It goes all the way down, to the centre of the Earth.",
+   "caps": "It goes | all the way | *down, | to the *centre | of the *Earth"
+  },
+  {
+   "p": 1,
+   "text": "Four kilometres down, you pass the deepest mine on Earth. And the walls? Sixty degrees!",
+   "caps": "*Four kilometres | down, | you pass the | *deepest mine | on Earth | And the *walls? | *Sixty degrees!"
+  },
+  {
+   "p": 2,
+   "text": "At twelve, the deepest hole humans ever drilled. Below this, nobody has ever reached.",
+   "caps": "At *twelve, | the *deepest | hole humans | ever *drilled | Below this, | *nobody has | ever *reached"
+  },
+  {
+   "p": 3,
+   "text": "Now, you'd expect lava, right? Nope. It's solid rock. And it's green!",
+   "caps": "Now, you'd | expect *lava, | right? | *Nope | It's *solid rock | And it's | *green!"
+  },
+  {
+   "p": 4,
+   "text": "Keep falling. Almost three thousand kilometres down, splash! An ocean of liquid metal.",
+   "caps": "Keep *falling | Almost | *three thousand | kilometres | down, | *splash! | An *ocean | of *liquid metal"
+  },
+  {
+   "p": 5,
+   "text": "And hiding inside it, a giant metal ball, as hot as the surface of the Sun.",
+   "caps": "And *hiding | inside it, | a *giant | *metal ball, | as *hot as | the surface | of the *Sun"
+  },
+  {
+   "p": 6,
+   "text": "But here's the strangest part. Right at the centre, you weigh nothing. You just float.",
+   "caps": "But here's the | *strangest part | Right at the | *centre, | you *weigh | *nothing | You just | *float"
+  },
+  {
+   "p": 7,
+   "text": "So, would you press it?",
+   "caps": "So, | would *you | *press it?"
+  }
+ ]
+}
