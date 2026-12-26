@@ -1,90 +1,102 @@
 {
- "duration": 46.788,
+ "duration": 50.92,
  "voice": "chatterbox-turbo",
  "lines": [
   {
    "i": 0,
-   "text": "He's on the phone. He's at the door. And one of them is lying.",
-   "start": 0.15,
-   "end": 4.508
+   "text": "The call was coming from his own bedroom.",
+   "start": 0.12,
+   "end": 1.888
   },
   {
    "i": 1,
-   "text": "The voice says, keep it shut. The man outside is begging, let me in.",
-   "start": 5.132,
-   "end": 9.806
+   "text": "His own voice on the phone. His own face at the door.",
+   "start": 2.408,
+   "end": 5.544
   },
   {
    "i": 2,
-   "text": "So who do you trust?",
-   "start": 10.417,
-   "end": 11.301
+   "text": "And one of them was not human.",
+   "start": 6.176,
+   "end": 7.629
   },
   {
    "i": 3,
-   "text": "He lowered the phone, and ended the call.",
-   "start": 12.1,
-   "end": 14.479
+   "text": "He hung up. But the voice kept talking.",
+   "start": 8.25,
+   "end": 10.671
   },
   {
    "i": 4,
-   "text": "But he could still hear the voice.",
-   "start": 14.9,
-   "end": 16.437
+   "text": "Don't open the door.",
+   "start": 11.179,
+   "end": 12.273
   },
   {
    "i": 5,
-   "text": "It was never calling from tomorrow.",
-   "start": 17.197,
-   "end": 18.692
+   "text": "Then it stepped out of the dark, wearing his face.",
+   "start": 12.93,
+   "end": 15.709
   },
   {
    "i": 6,
-   "text": "It was calling from his bedroom.",
-   "start": 19.493,
-   "end": 20.966
+   "text": "It never wanted to save him. It wanted to keep him inside.",
+   "start": 16.45,
+   "end": 19.377
   },
   {
    "i": 7,
-   "text": "He ran. He slipped. The broken glass cut his hand.",
-   "start": 21.911,
-   "end": 25.405
+   "text": "He ran. The broken glass cut his hand. He got out.",
+   "start": 20.078,
+   "end": 23.552
   },
   {
    "i": 8,
-   "text": "He got out, and the door locked behind him.",
-   "start": 26.037,
-   "end": 28.268
+   "text": "But the hallway was empty.",
+   "start": 24.183,
+   "end": 25.236
   },
   {
    "i": 9,
-   "text": "Then he saw the clock in the hall.",
-   "start": 28.851,
-   "end": 30.956
+   "text": "And the clock had gone back, to three oh six.",
+   "start": 25.822,
+   "end": 28.138
   },
   {
    "i": 10,
-   "text": "Three oh six. One minute before the call.",
-   "start": 31.529,
-   "end": 33.769
+   "text": "One minute before the call.",
+   "start": 28.906,
+   "end": 30.211
   },
   {
    "i": 11,
-   "text": "Same face. Same shirt. Bleeding hand. He was the man at the door.",
-   "start": 34.397,
-   "end": 38.646
+   "text": "Now he understood. The man at the door was him, trying to warn himself.",
+   "start": 30.754,
+   "end": 34.943
   },
   {
    "i": 12,
-   "text": "And inside, his phone began to ring.",
-   "start": 39.37,
-   "end": 41.476
+   "text": "And the door was covered in bloody handprints. All of them were his.",
+   "start": 35.779,
+   "end": 39.189
   },
   {
    "i": 13,
-   "text": "Would you have opened it? Tell us.",
-   "start": 42.549,
-   "end": 44.549
+   "text": "Every night, he knocks. And every night, he is too scared to open.",
+   "start": 40.019,
+   "end": 43.977
+  },
+  {
+   "i": 14,
+   "text": "Then it smiles, and calls him again.",
+   "start": 44.631,
+   "end": 46.757
+  },
+  {
+   "i": 15,
+   "text": "Would you open the door?",
+   "start": 47.599,
+   "end": 48.378
   }
  ]
 }

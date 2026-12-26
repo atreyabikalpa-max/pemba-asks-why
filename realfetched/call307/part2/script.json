@@ -1,19 +1,23 @@
 {
  "title": "The 3:07 Call: Part 2",
  "part": 2,
- "lead": 0.15,
- "outro": 2.1,
+ "lead": 0.12,
+ "outro": 2.4,
  "gap": 0.3,
  "gaps": [
+  0.35,
+  0.45,
+  0.45,
+  0.55,
+  0.5,
+  0.45,
+  0.45,
+  0.4,
   0.4,
   0.5,
   0.55,
-  0.6,
-  0.7,
-  0.55,
   0.5,
-  0.6,
-  1.0
+  0.7
  ],
  "rate": 2.9,
  "maxpause": 0.6,
@@ -26,73 +30,84 @@
  "lines": [
   {
    "p": 0,
-   "text": "He's on the phone. He's at the door. And one of them is lying.",
-   "caps": "He's on the *phone. | He's at the *door. | And one of them | is *lying"
+   "text": "The call was coming from his own bedroom.",
+   "caps": "The *call | was coming from | his own *bedroom"
   },
   {
    "p": 1,
-   "text": "The voice says, keep it shut. The man outside is begging, let me in.",
-   "caps": "The voice says, | *keep it shut. | The man outside | is *begging, | *let me in"
+   "text": "His own voice on the phone. His own face at the door.",
+   "caps": "His own *voice | on the phone. | His own *face | at the door"
   },
   {
    "p": 1,
-   "text": "So who do you trust?",
-   "caps": "So who do | you *trust?"
+   "text": "And one of them was not human.",
+   "caps": "And one of them | was *not human"
   },
   {
    "p": 2,
-   "text": "He lowered the phone, and ended the call.",
-   "caps": "He *lowered | the phone, | and *ended | the call"
-  },
-  {
-   "p": 2,
-   "text": "But he could still hear the voice.",
-   "caps": "But he could | *still hear | the *voice"
+   "text": "He hung up. But the voice kept talking.",
+   "caps": "He *hung up. | But the voice | *kept talking"
   },
   {
    "p": 3,
-   "text": "It was never calling from tomorrow.",
-   "caps": "It was *never | calling from | *tomorrow"
+   "text": "Don't open the door.",
+   "caps": "*Don't open | the *door",
+   "fx": "door"
   },
   {
    "p": 4,
-   "text": "It was calling from his bedroom.",
-   "caps": "It was calling | from his | *bedroom"
+   "text": "Then it stepped out of the dark, wearing his face.",
+   "caps": "Then *it | stepped out | of the *dark, | wearing | *his face"
   },
   {
    "p": 5,
-   "text": "He ran. He slipped. The broken glass cut his hand.",
-   "caps": "He *ran. | He *slipped. | The broken *glass | cut his *hand"
-  },
-  {
-   "p": 5,
-   "text": "He got out, and the door locked behind him.",
-   "caps": "He got *out, | and the door | *locked | behind him"
+   "text": "It never wanted to save him. It wanted to keep him inside.",
+   "caps": "It *never wanted | to save him. | It wanted to | *keep him inside"
   },
   {
    "p": 6,
-   "text": "Then he saw the clock in the hall.",
-   "caps": "Then he saw | the *clock | in the hall"
+   "text": "He ran. The broken glass cut his hand. He got out.",
+   "caps": "He *ran. | The broken *glass | cut his hand. | He got *out"
+  },
+  {
+   "p": 6,
+   "text": "But the hallway was empty.",
+   "caps": "But the hallway | was *empty"
   },
   {
    "p": 7,
-   "text": "Three oh six. One minute before the call.",
-   "caps": "*3:06. | One minute | *before the call"
-  },
-  {
-   "p": 7,
-   "text": "Same face. Same shirt. Bleeding hand. He was the man at the door.",
-   "caps": "Same *face. | Same *shirt. | *Bleeding hand. | *He was the man | at the *door"
+   "text": "And the clock had gone back, to three oh six.",
+   "caps": "And the *clock | had gone *back, | to *3:06"
   },
   {
    "p": 8,
-   "text": "And inside, his phone began to ring.",
-   "caps": "And *inside, | his phone | began to *ring"
+   "text": "One minute before the call.",
+   "caps": "One minute | *before the call"
   },
   {
    "p": 9,
-   "text": "Would you have opened it? Tell us.",
-   "caps": "Would *you | have *opened it? | *Tell us"
+   "text": "Now he understood. The man at the door was him, trying to warn himself.",
+   "caps": "Now he | *understood. | The man | at the door | was *him, | trying to *warn | himself"
+  },
+  {
+   "p": 10,
+   "text": "And the door was covered in bloody handprints. All of them were his.",
+   "caps": "And the *door | was covered in | bloody *handprints. | All of them | were *his"
+  },
+  {
+   "p": 11,
+   "text": "Every night, he knocks. And every night, he is too scared to open.",
+   "caps": "*Every night, | he *knocks. | And every night, | he is *too scared | to open"
+  },
+  {
+   "p": 12,
+   "text": "Then it smiles, and calls him again.",
+   "caps": "Then it *smiles, | and *calls him | again"
+  },
+  {
+   "p": 13,
+   "text": "Would you open the door?",
+   "caps": "Would *you | open the *door?"
   }
  ]
 }
