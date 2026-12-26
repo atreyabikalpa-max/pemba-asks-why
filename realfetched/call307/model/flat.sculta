@@ -1,0 +1,90 @@
+# The 3:07 Call: flat 307 and its hallway, modelled in Sculta (metres, Z-up, front = -y)
+bare = 0
+# ---------- sofa ----------
+sofa_base = box(1.95,0.88,0.20) | bevel(all,0.03,segs=3) | move(0,0,0.24) | group("sofa") | mat("fabric",color=(0.13,0.20,0.22),roughness=0.95)
+sofa_back = box(1.95,0.22,0.62) | bevel(all,0.07,segs=4) | rot(-8,0,0) | move(0,0.38,0.60) | group("sofa") | mat("fabric",color=(0.13,0.20,0.22),roughness=0.95)
+sofa_armL = box(0.20,0.90,0.46) | bevel(all,0.07,segs=4) | move(-0.98,0,0.42) | group("sofa") | mat("fabric",color=(0.13,0.20,0.22),roughness=0.95)
+sofa_armR = box(0.20,0.90,0.46) | bevel(all,0.07,segs=4) | move(0.98,0,0.42) | group("sofa") | mat("fabric",color=(0.13,0.20,0.22),roughness=0.95)
+sofa_seatL = box(0.86,0.70,0.17) | bevel(all,0.06,segs=4) | move(-0.435,-0.08,0.42) | group("sofa") | mat("fabric",color=(0.13,0.20,0.22),roughness=0.95)
+sofa_seatR = box(0.86,0.70,0.17) | bevel(all,0.06,segs=4) | move(0.435,-0.08,0.42) | group("sofa") | mat("fabric",color=(0.13,0.20,0.22),roughness=0.95)
+sofa_pilA = box(0.44,0.15,0.44) | bevel(all,0.07,segs=4) | rot(-20,0,14) | move(-0.66,0.18,0.68) | group("sofa") | mat("pillowA",color=(0.55,0.16,0.10),roughness=0.95)
+sofa_pilB = box(0.40,0.14,0.40) | bevel(all,0.065,segs=4) | rot(-24,0,-18) | move(0.70,0.17,0.66) | group("sofa") | mat("pillowB",color=(0.70,0.62,0.45),roughness=0.95)
+_leg = cone(0.018,0.03,0.15,segs=16)
+sofa_legs = add([_leg | move(-0.86,-0.34,0.075), _leg | move(0.86,-0.34,0.075), _leg | move(-0.86,0.34,0.075), _leg | move(0.86,0.34,0.075)]) | group("sofa") | mat("wood",color=(0.25,0.14,0.07),roughness=0.5)
+# ---------- coffee table ----------
+ct_top = box(1.05,0.56,0.035) | bevel(all,0.010,segs=3) | move(0,0,0.42) | group("ctable") | mat("wood",color=(0.35,0.20,0.10),roughness=0.4)
+ct_low = box(0.92,0.44,0.02) | bevel(all,0.006,segs=2) | move(0,0,0.16) | group("ctable") | mat("wood",color=(0.35,0.20,0.10),roughness=0.5)
+_ctl = box(0.045,0.045,0.41) | bevel(vertical,0.012,segs=3)
+ct_legs = add([_ctl | move(-0.45,-0.21,0.205), _ctl | move(0.45,-0.21,0.205), _ctl | move(-0.45,0.21,0.205), _ctl | move(0.45,0.21,0.205)]) | group("ctable") | mat("wood",color=(0.30,0.17,0.08),roughness=0.5)
+ct_mags = add([box(0.21,0.28,0.012) | rot(0,0,12) | move(-0.30,0.02,0.178), box(0.21,0.28,0.010) | rot(0,0,-6) | move(-0.29,0.01,0.190), box(0.15,0.21,0.028) | rot(0,0,25) | move(-0.28,0.02,0.210)]) | group("ctable") | mat("paper",color=(0.62,0.52,0.40),roughness=0.7)
+# ---------- side table + drawer ----------
+st_body = box(0.44,0.38,0.24) | bevel(all,0.008,segs=2) | move(0,0,0.44) | group("stable") | mat("wood",color=(0.30,0.17,0.09),roughness=0.45)
+st_top = box(0.50,0.44,0.028) | bevel(all,0.009,segs=3) | move(0,0,0.575) | group("stable") | mat("wood",color=(0.34,0.20,0.10),roughness=0.4)
+st_drawer = box(0.36,0.02,0.16) | bevel(all,0.006,segs=2) | move(0,-0.195,0.44) | group("stable") | mat("wood",color=(0.38,0.22,0.12),roughness=0.4)
+st_knob = sphere(0.014,segs=20) | move(0,-0.222,0.44) | group("stable") | mat("brass",color=(0.85,0.62,0.28),metallic=1,roughness=0.3)
+_stl = cone(0.013,0.021,0.33,segs=14)
+st_legs = add([_stl | move(-0.18,-0.15,0.165), _stl | move(0.18,-0.15,0.165), _stl | move(-0.18,0.15,0.165), _stl | move(0.18,0.15,0.165)]) | group("stable") | mat("wood",color=(0.26,0.14,0.07),roughness=0.5)
+# ---------- table lamp ----------
+lamp_base = revolve([(0,0),(0.085,0),(0.088,0.012),(0.045,0.026),(0.030,0.045),(0.060,0.085),(0.074,0.13),(0.060,0.18),(0.026,0.215),(0.014,0.235),(0.012,0.31),(0,0.31)],segs=48) | group("lamp") | mat("ceramic",color=(0.10,0.24,0.25),roughness=0.18)
+lamp_shade = revolve([(0.165,0.28),(0.168,0.28),(0.118,0.49),(0.115,0.49),(0.165,0.28)],segs=56) | group("lamp") | mat("shade",color=(0.95,0.78,0.52),roughness=0.9)
+lamp_rims = add([torus(0.1665,0.003,segs=56) | move(0,0,0.28), torus(0.1165,0.003,segs=56) | move(0,0,0.49)]) | group("lamp") | mat("brass",color=(0.8,0.6,0.3),metallic=1,roughness=0.35)
+lamp_bulb = sphere(0.028,segs=20) | move(0,0,0.36) | group("lamp") | mat("bulb",color=(1,0.9,0.7),roughness=0.4)
+# ---------- front door ----------
+_slab = box(0.90,0.045,2.04) | bevel(all,0.004,segs=2)
+_p1 = box(0.30,0.018,0.62) | bevel(all,0.006,segs=2)
+_p2 = box(0.30,0.018,0.86) | bevel(all,0.006,segs=2)
+_ps = [(-0.19,0.42),(0.19,0.42),(-0.19,1.36),(0.19,1.36)]
+door_slab = _slab | move(0,0,1.02) | cut(add([box(0.27,0.024,0.59) | move(x,y,0.46) for (x,y) in [(-0.20,-0.0225),(0.20,-0.0225),(-0.20,0.0225),(0.20,0.0225)]])) | cut(add([box(0.27,0.024,0.83) | move(x,y,1.36) for (x,y) in [(-0.20,-0.0225),(0.20,-0.0225),(-0.20,0.0225),(0.20,0.0225)]])) | cut(cyl(0.011,0.2,segs=24,axis=y) | move(0,0,1.55)) | group("door") | mat("doorpaint",color=(0.16,0.07,0.06),roughness=0.42)
+_mo = box(0.325,0.022,0.645) | cut(box(0.262,0.05,0.582)) | bevel(all,0.007,segs=3)
+_mu = box(0.325,0.022,0.885) | cut(box(0.262,0.05,0.822)) | bevel(all,0.007,segs=3)
+door_mold = add([_mo | move(-0.20,-0.026,0.46), _mo | move(0.20,-0.026,0.46), _mu | move(-0.20,-0.026,1.36), _mu | move(0.20,-0.026,1.36), _mo | move(-0.20,0.026,0.46), _mo | move(0.20,0.026,0.46), _mu | move(-0.20,0.026,1.36), _mu | move(0.20,0.026,1.36)]) | group("door") | mat("doorpaint",color=(0.19,0.085,0.07),roughness=0.40)
+_rose = cyl(0.027,0.010,segs=32,axis=y)
+_lever = tube(bezier([(0,0,0),(0,-0.05,0),(0.03,-0.055,0),(0.12,-0.052,0)],segs=16),r=0.0085)
+door_handle = add([_rose | move(-0.385,-0.028,1.00), _lever | move(-0.385,-0.025,1.00), _rose | move(-0.385,0.028,1.00), _lever | rot(0,0,180) | mirror(x) | move(-0.385,0.025,1.00)]) | group("door") | mat("brass",color=(0.82,0.62,0.30),metallic=1,roughness=0.28)
+door_bolt = add([cyl(0.030,0.016,segs=32,axis=y) | move(-0.385,-0.030,1.16), box(0.012,0.022,0.042) | bevel(all,0.004,segs=2) | move(-0.385,-0.046,1.16), cyl(0.026,0.012,segs=32,axis=y) | move(-0.385,0.028,1.16)]) | group("door") | mat("brass",color=(0.82,0.62,0.30),metallic=1,roughness=0.3)
+door_peep = add([torus(0.0145,0.0042,segs=36) | rot(90,0,0) | move(0,-0.025,1.55), torus(0.0145,0.0042,segs=36) | rot(90,0,0) | move(0,0.025,1.55)]) | group("door") | mat("brass",color=(0.86,0.66,0.32),metallic=1,roughness=0.22)
+door_lens = sphere(0.0125,segs=28) | scale(1,0.45,1) | move(0,-0.022,1.55) | group("door") | mat("lens",color=(0.02,0.03,0.05),roughness=0.03)
+door_num = text3d("307",height=0.085,depth=0.008) | rot(90,0,180) | align(x,center,0) | align(z,center,1.70) | align(y,min,0.022) | group("door") | mat("brass",color=(0.86,0.66,0.32),metallic=1,roughness=0.25)
+door_letter = add([box(0.25,0.010,0.065) | bevel(all,0.003,segs=2) | move(0,0.026,0.88), box(0.21,0.014,0.040) | bevel(all,0.003,segs=2) | move(0,0.028,0.88)]) | group("door") | mat("brass",color=(0.75,0.56,0.27),metallic=1,roughness=0.35)
+door_hinges = add([cyl(0.009,0.10,segs=16) | move(0.452,-0.024,0.25), cyl(0.009,0.10,segs=16) | move(0.452,-0.024,1.05), cyl(0.009,0.10,segs=16) | move(0.452,-0.024,1.82)]) | group("door") | mat("brass",color=(0.7,0.55,0.3),metallic=1,roughness=0.4)
+# door frame (own group)
+frame_wood = box(1.12,0.17,2.16) | move(0,0,1.08) | cut(box(0.92,0.4,2.06) | move(0,0,1.02)) | bevel(outer_rim,0.012,segs=3) | group("frame") | mat("trim",color=(0.50,0.44,0.36),roughness=0.5)
+# chain lock
+chain_track = add([box(0.105,0.010,0.022) | bevel(all,0.003,segs=2), box(0.09,0.012,0.006) | move(0,-0.004,0)]) | group("chaintrack") | mat("brass",color=(0.8,0.6,0.3),metallic=1,roughness=0.3)
+chain_link = torus(0.0085,0.0022,segs=20) | scale(1.45,1,1) | group("chainlink") | mat("brass",color=(0.85,0.66,0.36),metallic=1,roughness=0.25)
+# ---------- window ----------
+win_frame = box(1.50,0.12,1.40) | cut(add([box(0.66,0.4,0.60) | move(-0.36,0,0.33), box(0.66,0.4,0.60) | move(0.36,0,0.33), box(0.66,0.4,0.60) | move(-0.36,0,-0.33), box(0.66,0.4,0.60) | move(0.36,0,-0.33)])) | bevel(outer_rim,0.010,segs=2) | move(0,0,1.55) | group("window") | mat("trim",color=(0.55,0.50,0.42),roughness=0.5)
+win_sill = box(1.66,0.24,0.04) | bevel(all,0.012,segs=3) | move(0,-0.08,0.835) | group("window") | mat("trim",color=(0.55,0.50,0.42),roughness=0.45)
+win_catch = add([cyl(0.012,0.02,segs=20,axis=y) | move(0,-0.068,1.50), box(0.016,0.014,0.09) | bevel(all,0.005,segs=2) | move(0,-0.080,1.53)]) | group("window") | mat("brass",color=(0.8,0.6,0.3),metallic=1,roughness=0.35)
+# ---------- radiator ----------
+_fin = box(0.055,0.10,0.56) | bevel(all,0.024,segs=4)
+rad_fins = add([_fin | move(-0.385+i*0.07,0,0.40) for i in range(12)]) | group("radiator") | mat("enamel",color=(0.60,0.57,0.50),roughness=0.38)
+rad_pipe = add([cyl(0.014,0.94,segs=18,axis=x) | move(0,0,0.18), cyl(0.012,0.16,segs=16) | move(-0.47,0,0.10), cyl(0.024,0.05,segs=20) | move(-0.47,0,0.20)]) | group("radiator") | mat("steel",color=(0.6,0.6,0.6),metallic=1,roughness=0.4)
+# ---------- bookcase ----------
+_shell = box(0.92,0.30,2.02) | cut(add([box(0.86,0.30,0.355) | move(0,-0.03,-0.795+k*0.3975) for k in range(5)])) | bevel(outer_rim,0.006,segs=2)
+book_case = _shell | move(0,0,1.01) | group("bookcase") | mat("wood",color=(0.24,0.13,0.07),roughness=0.5)
+# ---------- wall clock ----------
+clk_body = revolve([(0,0),(0.150,0),(0.160,0.008),(0.162,0.030),(0.150,0.042),(0.140,0.036),(0.136,0.018),(0,0.018)],segs=72) | rot(90,0,0) | group("clock") | mat("darkmetal",color=(0.05,0.05,0.055),metallic=0.7,roughness=0.35)
+clk_hour = extrude2d([(-0.007,-0.02),(0.007,-0.02),(0.004,0.075),(0,0.085),(-0.004,0.075)],0,0.003) | rot(90,0,0) | group("clkhour") | mat("ink",color=(0.03,0.03,0.03),roughness=0.4)
+clk_min = extrude2d([(-0.005,-0.025),(0.005,-0.025),(0.003,0.112),(0,0.12),(-0.003,0.112)],0,0.003) | rot(90,0,0) | group("clkmin") | mat("ink",color=(0.03,0.03,0.03),roughness=0.4)
+# ---------- glass tumbler ----------
+tumbler = revolve([(0,0),(0.030,0),(0.033,0.004),(0.0385,0.110),(0.0365,0.110),(0.0312,0.014),(0,0.012)],segs=56) | group("glass") | mat("glass",color=(0.9,0.96,1),roughness=0.03)
+shardA = extrude2d([(0,0),(0.040,0.006),(0.030,0.030),(0.008,0.024)],0,0.0022) | bevel(top_rim,0.0005) | group("shardA") | mat("glass",color=(0.9,0.96,1),roughness=0.03)
+shardB = extrude2d([(0,0),(0.022,-0.004),(0.050,0.012),(0.014,0.018)],0,0.0022) | bevel(top_rim,0.0005) | group("shardB") | mat("glass",color=(0.9,0.96,1),roughness=0.03)
+shardC = extrude2d([(0,0),(0.016,0.002),(0.010,0.026)],0,0.0020) | group("shardC") | mat("glass",color=(0.9,0.96,1),roughness=0.03)
+shard_base = cyl(0.031,0.009,segs=40) | move(0,0,0.0045) | group("shardD") | mat("glass",color=(0.9,0.96,1),roughness=0.03)
+# ---------- phone ----------
+ph_body = box(0.0735,0.0080,0.1520) | bevel(all,0.0030,segs=4) | group("phone") | mat("phonemetal",color=(0.06,0.065,0.075),metallic=0.85,roughness=0.28)
+ph_cam = add([box(0.030,0.0028,0.034) | bevel(all,0.0012,segs=2) | move(0.0165,0.0048,0.053), cyl(0.0058,0.0032,segs=28,axis=y) | move(0.0100,0.0062,0.060), cyl(0.0058,0.0032,segs=28,axis=y) | move(0.0232,0.0062,0.047)]) | group("phone") | mat("phonemetal2",color=(0.03,0.03,0.035),metallic=0.6,roughness=0.15)
+ph_btn = add([box(0.0012,0.0030,0.022) | move(0.0370,0,0.028), box(0.0012,0.0030,0.012) | move(-0.0370,0,0.038)]) | group("phone") | mat("phonemetal",color=(0.1,0.1,0.11),metallic=0.9,roughness=0.3)
+# ---------- picture frames, plant pot, mug ----------
+pic_frame = box(0.46,0.028,0.60) | cut(box(0.40,0.1,0.54)) | bevel(outer_rim,0.006,segs=2) | group("picture") | mat("darkwood",color=(0.08,0.05,0.03),roughness=0.4)
+pot = revolve([(0,0),(0.10,0),(0.105,0.01),(0.145,0.24),(0.155,0.245),(0.155,0.275),(0.138,0.275),(0.128,0.22),(0,0.22)],segs=48) | group("pot") | mat("terracotta",color=(0.42,0.20,0.12),roughness=0.8)
+mug = revolve([(0,0),(0.036,0),(0.040,0.005),(0.041,0.092),(0.037,0.092),(0.036,0.010),(0,0.009)],segs=44) | add(tube(bezier([(0.038,0,0.075),(0.075,0,0.080),(0.075,0,0.020),(0.038,0,0.022)],segs=20),r=0.0055)) | group("mug") | mat("ceramic2",color=(0.72,0.68,0.60),roughness=0.25)
+# ---------- shoes + coat rack + umbrella ----------
+rack = add([box(0.80,0.022,0.09) | bevel(all,0.006,segs=2)] + [tube(bezier([(-0.30+i*0.2,-0.01,0),(-0.30+i*0.2,-0.07,-0.02),(-0.30+i*0.2,-0.09,0.01),(-0.30+i*0.2,-0.085,0.035)],segs=14),r=0.0065) for i in range(4)]) | group("rack") | mat("wood",color=(0.28,0.16,0.08),roughness=0.45)
+# ---------- hallway ----------
+sconce_arm = add([cyl(0.045,0.016,segs=36,axis=y) | move(0,-0.008,0), tube(bezier([(0,-0.01,0),(0,-0.09,-0.02),(0,-0.12,0.0),(0,-0.115,0.05)],segs=18),r=0.008), cone(0.018,0.034,0.03,segs=28) | move(0,-0.115,0.062)]) | group("sconce") | mat("brass",color=(0.8,0.6,0.3),metallic=1,roughness=0.35)
+sconce_shade = revolve([(0.036,0.0),(0.040,0.0),(0.066,0.13),(0.062,0.13),(0.036,0.0)],segs=44) | move(0,-0.115,0.075) | group("sconce") | mat("shade2",color=(1,0.85,0.6),roughness=0.7)
+ext_body = revolve([(0,0),(0.072,0),(0.078,0.010),(0.078,0.36),(0.060,0.42),(0.026,0.44),(0.022,0.47),(0,0.47)],segs=48) | group("extinguisher") | mat("redpaint",color=(0.55,0.03,0.02),roughness=0.25)
+ext_top = add([box(0.022,0.13,0.018) | bevel(all,0.004,segs=2) | rot(12,0,0) | move(0,-0.05,0.50), box(0.022,0.12,0.012) | bevel(all,0.003,segs=2) | move(0,-0.045,0.475), tube(bezier([(0.02,0,0.465),(0.12,0,0.46),(0.115,0,0.30),(0.095,0,0.14)],segs=24),r=0.009)]) | group("extinguisher") | mat("blackrubber",color=(0.03,0.03,0.03),roughness=0.6)

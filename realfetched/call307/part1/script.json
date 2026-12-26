@@ -1,0 +1,102 @@
+{
+ "title": "The 3:07 Call: Part 1",
+ "part": 1,
+ "lead": 0.15,
+ "outro": 1.9,
+ "gap": 0.3,
+ "gaps": [
+  0.5,
+  0.45,
+  0.5,
+  0.45,
+  0.75,
+  1.25,
+  1.5,
+  0.45,
+  0.4,
+  0.6
+ ],
+ "rate": 2.9,
+ "maxpause": 0.6,
+ "music": "dread",
+ "fiction": true,
+ "structure": "hook, lead, body1, loop, body2, loop, body3, cta",
+ "sources": [
+  "Original fictional story"
+ ],
+ "lines": [
+  {
+   "p": 0,
+   "text": "At three oh seven in the morning, his phone rang.",
+   "caps": "At *3:07 | in the morning, | his *phone rang"
+  },
+  {
+   "p": 0,
+   "text": "The caller was himself.",
+   "caps": "The caller | was *himself"
+  },
+  {
+   "p": 1,
+   "text": "Same number. Same voice.",
+   "caps": "Same *number. | Same *voice"
+  },
+  {
+   "p": 2,
+   "text": "In one minute, someone will knock. Don't open the door.",
+   "caps": "In *one minute, | someone will *knock. | *Don't open | the *door",
+   "fx": "phone"
+  },
+  {
+   "p": 3,
+   "text": "He almost laughed. Prove it, he said.",
+   "caps": "He almost *laughed. | *Prove it, | he said"
+  },
+  {
+   "p": 4,
+   "text": "The glass.",
+   "caps": "The *glass",
+   "fx": "phone"
+  },
+  {
+   "p": 5,
+   "text": "And behind him, the glass fell.",
+   "caps": "And *behind him, | the glass *fell"
+  },
+  {
+   "p": 6,
+   "text": "Then, three knocks.",
+   "caps": "Then, | *three knocks"
+  },
+  {
+   "p": 7,
+   "text": "He looked through the peephole. It was him.",
+   "caps": "He looked through | the *peephole. | It was *him"
+  },
+  {
+   "p": 7,
+   "text": "Same face. Same shirt. But his hand was bleeding.",
+   "caps": "Same *face. | Same *shirt. | But his hand | was *bleeding"
+  },
+  {
+   "p": 8,
+   "text": "And he was whispering something.",
+   "caps": "And he was | *whispering | something"
+  },
+  {
+   "p": 9,
+   "text": "That voice on the phone? It isn't you.",
+   "caps": "That voice | on the *phone? | It *isn't you",
+   "fx": "door"
+  },
+  {
+   "p": 10,
+   "text": "So, who do you trust?",
+   "caps": "So, who do | you *trust?"
+  },
+  {
+   "p": 10,
+   "text": "Follow for part two.",
+   "caps": "*Follow for | *part two"
+  }
+ ]
+}

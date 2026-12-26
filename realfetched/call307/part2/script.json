@@ -1,0 +1,98 @@
+{
+ "title": "The 3:07 Call: Part 2",
+ "part": 2,
+ "lead": 0.15,
+ "outro": 2.1,
+ "gap": 0.3,
+ "gaps": [
+  0.4,
+  0.5,
+  0.55,
+  0.6,
+  0.7,
+  0.55,
+  0.5,
+  0.6,
+  1.0
+ ],
+ "rate": 2.9,
+ "maxpause": 0.6,
+ "music": "dread",
+ "fiction": true,
+ "structure": "hook, lead, body1, loop, body2, loop, body3, cta",
+ "sources": [
+  "Original fictional story"
+ ],
+ "lines": [
+  {
+   "p": 0,
+   "text": "He's on the phone. He's at the door. And one of them is lying.",
+   "caps": "He's on the *phone. | He's at the *door. | And one of them | is *lying"
+  },
+  {
+   "p": 1,
+   "text": "The voice says, keep it shut. The man outside is begging, let me in.",
+   "caps": "The voice says, | *keep it shut. | The man outside | is *begging, | *let me in"
+  },
+  {
+   "p": 1,
+   "text": "So who do you trust?",
+   "caps": "So who do | you *trust?"
+  },
+  {
+   "p": 2,
+   "text": "He lowered the phone, and ended the call.",
+   "caps": "He *lowered | the phone, | and *ended | the call"
+  },
+  {
+   "p": 2,
+   "text": "But he could still hear the voice.",
+   "caps": "But he could | *still hear | the *voice"
+  },
+  {
+   "p": 3,
+   "text": "It was never calling from tomorrow.",
+   "caps": "It was *never | calling from | *tomorrow"
+  },
+  {
+   "p": 4,
+   "text": "It was calling from his bedroom.",
+   "caps": "It was calling | from his | *bedroom"
+  },
+  {
+   "p": 5,
+   "text": "He ran. He slipped. The broken glass cut his hand.",
+   "caps": "He *ran. | He *slipped. | The broken *glass | cut his *hand"
+  },
+  {
+   "p": 5,
+   "text": "He got out, and the door locked behind him.",
+   "caps": "He got *out, | and the door | *locked | behind him"
+  },
+  {
+   "p": 6,
+   "text": "Then he saw the clock in the hall.",
+   "caps": "Then he saw | the *clock | in the hall"
+  },
+  {
+   "p": 7,
+   "text": "Three oh six. One minute before the call.",
+   "caps": "*3:06. | One minute | *before the call"
+  },
+  {
+   "p": 7,
+   "text": "Same face. Same shirt. Bleeding hand. He was the man at the door.",
+   "caps": "Same *face. | Same *shirt. | *Bleeding hand. | *He was the man | at the *door"
+  },
+  {
+   "p": 8,
+   "text": "And inside, his phone began to ring.",
+   "caps": "And *inside, | his phone | began to *ring"
+  },
+  {
+   "p": 9,
+   "text": "Would you have opened it? Tell us.",
+   "caps": "Would *you | have *opened it? | *Tell us"
+  }
+ ]
+}
