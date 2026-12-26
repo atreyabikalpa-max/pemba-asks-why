@@ -1,0 +1,77 @@
+{
+ "title": "If You Fall Into Jupiter, You Never Hit the Ground",
+ "lead": 0.1,
+ "outro": 0.7,
+ "gap": 0.2,
+ "gaps": [
+  0.3,
+  0.3,
+  0.3,
+  0.34,
+  0.32,
+  0.32,
+  0.34,
+  0.42
+ ],
+ "rate": 3.2,
+ "maxpause": 0.42,
+ "music": "deep",
+ "sources": [
+  "NASA: no solid surface; largest ocean in the solar system is Jupiter's liquid hydrogen; deeper it becomes metallic",
+  "NASA/JPL Galileo probe 7 Dec 1995: ~170,700 km/h entry (47 km/s, ~50x a 950 m/s rifle bullet), 58 min of data, ~22 bar, 153 C",
+  "NASA: top clouds ammonia ice; Great Red Spot bigger than Earth",
+  "Astronomy magazine, xkcd What If 138, Business Insider: you'd float where the fluid is as dense as you (metallic hydrogen)"
+ ],
+ "lines": [
+  {
+   "p": 0,
+   "text": "If you fall into Jupiter, you will never hit the ground.",
+   "caps": "If you | *fall into | *Jupiter, | you will | *never hit | the *ground"
+  },
+  {
+   "p": 0,
+   "text": "Because there isn't one!",
+   "caps": "Because there | *isn't one!"
+  },
+  {
+   "p": 1,
+   "text": "You hit the sky fifty times faster than a bullet. So yeah, you're on fire.",
+   "caps": "You hit | the *sky | *fifty times | *faster | than a *bullet | So yeah, | you're on *fire"
+  },
+  {
+   "p": 2,
+   "text": "Then, clouds. Pretty, right? That's frozen ammonia. Basically, toilet cleaner.",
+   "caps": "Then, *clouds | *Pretty, right? | That's *frozen | *ammonia | Basically, | *toilet cleaner"
+  },
+  {
+   "p": 3,
+   "text": "And see that storm? It's wider than the whole Earth.",
+   "caps": "And see | that *storm? | It's *wider | than the whole | *Earth"
+  },
+  {
+   "p": 4,
+   "text": "Keep falling, and it goes pitch black. A NASA probe made it this far, and died in an hour.",
+   "caps": "Keep *falling, | and it goes | pitch *black | A *NASA probe | made it | *this far, | and *died | in an *hour"
+  },
+  {
+   "p": 5,
+   "text": "And the gas gets so thick, it slowly becomes an ocean.",
+   "caps": "And the gas | gets so *thick, | it slowly | becomes an | *ocean"
+  },
+  {
+   "p": 6,
+   "text": "Then, the ocean turns into liquid metal! And that's where you finally stop.",
+   "caps": "Then, the ocean | turns into | *liquid metal! | And that's where | you *finally | *stop"
+  },
+  {
+   "p": 7,
+   "text": "You just hang there, in the middle of a planet. Stuck, forever.",
+   "caps": "You just | *hang there, | in the *middle | of a *planet | *Stuck, | *forever"
+  },
+  {
+   "p": 8,
+   "text": "So, Jupiter, or a black hole? Pick one!",
+   "caps": "So, *Jupiter, | or a *black hole? | *Pick one!"
+  }
+ ]
+}
