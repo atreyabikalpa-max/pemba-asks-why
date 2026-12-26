@@ -1,0 +1,113 @@
+{
+ "title": "Jump Into Jupiter and You'll Never Hit the Ground",
+ "lead": 0.1,
+ "outro": 0.7,
+ "gap": 0.2,
+ "gaps": [
+  0.26,
+  0.3,
+  0.32,
+  0.3,
+  0.34,
+  0.34,
+  0.4
+ ],
+ "rate": 3.25,
+ "maxpause": 0.42,
+ "music": "deep",
+ "structure": "hook, lead, body1, loop, body2, loop, body3, cta",
+ "sources": [
+  "NASA NSSDC fact sheet: -108 C at 1 bar, gravity 2.4-2.6x Earth",
+  "NASA Jupiter Facts: gas giant, no true surface, ammonia ice top clouds",
+  "NASA Galileo probe FAQ/timeline: room temperature 30 min after entry; probe vaporised by 3 am next day",
+  "NASA Galileo probe page: data for 58 minutes, ~22-23 atm",
+  "NASA/JPL Galileo tour guide: 2.5 m Dacron/Kevlar main chute, aeroshell jettisoned"
+ ],
+ "lines": [
+  {
+   "p": 0,
+   "text": "Jump into Jupiter, and you will never hit the ground.",
+   "caps": "*Jump into | *Jupiter, | and you will | *never hit | the *ground"
+  },
+  {
+   "p": 1,
+   "text": "There isn't any. Jupiter is a giant ball of gas.",
+   "caps": "There *isn't any | Jupiter is | a *giant | ball of *gas"
+  },
+  {
+   "p": 1,
+   "text": "So where do you stop?",
+   "caps": "So *where | do you *stop?"
+  },
+  {
+   "p": 1,
+   "text": "Let's give you a suit with air, and drop you in at the cloud tops.",
+   "caps": "Let's give you | a *suit | with *air, | and *drop you in | at the | *cloud tops"
+  },
+  {
+   "p": 2,
+   "text": "It's more than a hundred degrees below zero.",
+   "caps": "It's more than | a *hundred | degrees | *below zero"
+  },
+  {
+   "p": 2,
+   "text": "Gravity pulls you over twice as hard as on Earth, so you drop fast, through clouds of frozen ammonia.",
+   "caps": "*Gravity | pulls you | over *twice | as hard | as on *Earth, | so you | drop *fast, | through clouds | of *frozen | *ammonia"
+  },
+  {
+   "p": 3,
+   "text": "The cold feels like the problem. It's about to become the thing you miss.",
+   "caps": "The *cold | feels like | the *problem | It's about | to become | the thing | you *miss"
+  },
+  {
+   "p": 4,
+   "text": "Because the deeper you go, the hotter it gets.",
+   "caps": "Because | the *deeper | you go, | the *hotter | it gets"
+  },
+  {
+   "p": 4,
+   "text": "For a moment, it's room temperature. Then it keeps climbing.",
+   "caps": "For a moment, | it's *room | *temperature | Then it | keeps *climbing"
+  },
+  {
+   "p": 4,
+   "text": "And the air is now crushing you.",
+   "caps": "And the *air | is now | *crushing you"
+  },
+  {
+   "p": 5,
+   "text": "We know, because we really dropped something in. And it didn't come back.",
+   "caps": "*We know, | because we | *really dropped | *something in | And it | *didn't | come *back"
+  },
+  {
+   "p": 6,
+   "text": "In nineteen ninety-five, NASA's Galileo probe fell in on a parachute.",
+   "caps": "In nineteen | *ninety-five, | *NASA's | Galileo *probe | fell in on | a *parachute"
+  },
+  {
+   "p": 6,
+   "text": "Its signal lasted fifty-eight minutes.",
+   "caps": "Its *signal | lasted | *fifty-eight | *minutes"
+  },
+  {
+   "p": 6,
+   "text": "You'd go the same way: crushed, cooked, then broken apart.",
+   "caps": "You'd go | the *same way: | *crushed, | *cooked, | then *broken | *apart"
+  },
+  {
+   "p": 6,
+   "text": "So where do you stop? You don't. You become part of Jupiter.",
+   "caps": "So *where | do you *stop? | You *don't | You become | *part of | *Jupiter"
+  },
+  {
+   "p": 7,
+   "text": "Sounds far-fetched. It's real.",
+   "caps": "Sounds | *far-fetched | It's *real"
+  },
+  {
+   "p": 7,
+   "text": "Follow, and tell us where to fall next.",
+   "caps": "*Follow, | and tell us | where to | *fall next"
+  }
+ ]
+}
