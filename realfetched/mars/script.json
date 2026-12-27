@@ -1,0 +1,121 @@
+{
+ "title": "Jump Out Over Mars and Your Parachute Won't Save You",
+ "lead": 0.1,
+ "outro": 0.7,
+ "gap": 0.2,
+ "gaps": [
+  0.28,
+  0.32,
+  0.34,
+  0.34,
+  0.36,
+  0.6,
+  0.4
+ ],
+ "rate": 3.25,
+ "maxpause": 0.42,
+ "music": "deep",
+ "structure": "hook, lead, body1, loop, body2, loop, body3, cta",
+ "sources": [
+  "NASA NSSDC Mars fact sheet: gravity 0.38 g, 6.36 mbar, density ~0.016 kg/m3",
+  "Own drag calculation: 480-660 mph free fall, 67-92 mph under a 41 m2 (CdA) round canopy; skullsinthestars.com independently gets 585 mph",
+  "NASA/JPL: Perseverance parachute 70.5 ft, still ~200 mph, then powered descent",
+  "Armstrong limit 63 mbar, water boils at body temperature; about 10-15 s of consciousness (Space.com, Live Science/NASA HRP)",
+  "NASA/JPL PIA19401: blue sunset, Gale Crater, 15 April 2015"
+ ],
+ "lines": [
+  {
+   "p": 0,
+   "text": "Jump out over Mars, and your parachute won't save you.",
+   "caps": "*Jump out | over *Mars, | and your | *parachute | *won't save | you"
+  },
+  {
+   "p": 1,
+   "text": "You asked for Mars. Gravity there is weak, so this should be an easy fall.",
+   "caps": "*You asked | for *Mars | *Gravity there | is weak, | so this | should be an | *easy fall"
+  },
+  {
+   "p": 1,
+   "text": "So, can you land alive?",
+   "caps": "So, can you | land *alive?"
+  },
+  {
+   "p": 2,
+   "text": "But the air is a hundred times thinner than ours. Almost nothing slows you down.",
+   "caps": "But the *air | is a *hundred | times *thinner | than ours | Almost *nothing | *slows you | down"
+  },
+  {
+   "p": 2,
+   "text": "On Earth, a skydiver falls at a hundred and twenty miles an hour. On Mars, you pass five hundred.",
+   "caps": "On *Earth, | a skydiver | falls at | a hundred | and *twenty | *miles an hour | On *Mars, | you pass | *five hundred"
+  },
+  {
+   "p": 3,
+   "text": "So you pull the cord. And you find out why NASA never trusts just a parachute.",
+   "caps": "So you *pull | the *cord | And you | *find out | why *NASA | never trusts | *just a | parachute"
+  },
+  {
+   "p": 4,
+   "text": "It opens. And you're still falling at eighty.",
+   "caps": "It *opens | And you're | *still falling | at *eighty"
+  },
+  {
+   "p": 4,
+   "text": "When the Perseverance rover landed, its parachute was seventy feet wide. It still needed rockets.",
+   "caps": "When the | *Perseverance | rover landed, | its parachute | was *seventy | *feet wide | It still | needed *rockets"
+  },
+  {
+   "p": 5,
+   "text": "So we give you rockets too. You touch down. You're alive. And then, you hear a crack.",
+   "caps": "So we give you | *rockets too | You *touch | down | You're *alive | And then, | you hear | a *crack"
+  },
+  {
+   "p": 6,
+   "text": "The air pressure is so low, that the spit on your tongue starts to boil.",
+   "caps": "The air | *pressure | is *so low, | that the *spit | on your tongue | starts to *boil"
+  },
+  {
+   "p": 6,
+   "text": "Your body swells. You have about fifteen seconds before you black out.",
+   "caps": "Your body | *swells | You have about | *fifteen | *seconds | before you | *black out"
+  },
+  {
+   "p": 6,
+   "text": "So, can you land alive? Yes. You just can't stay alive.",
+   "caps": "So, can you | land *alive? | *Yes | You just | *can't stay | alive"
+  },
+  {
+   "p": 6,
+   "text": "And the last thing you'd see, is a blue sunset.",
+   "caps": "And the | *last thing | you'd see, | is a *blue | *sunset"
+  },
+  {
+   "p": 7,
+   "text": "Sounds far-fetched. It's real.",
+   "caps": "Sounds | *far-fetched | It's *real"
+  },
+  {
+   "p": 7,
+   "text": "Follow, and tell us where to fall next.",
+   "caps": "*Follow, | and tell us | where to | *fall next"
+  }
+ ],
+ "marks": {
+  "calm": [
+   8,
+   "you're"
+  ],
+  "calm_end": [
+   8,
+   "crack"
+  ],
+  "quiet": [
+   12,
+   "and"
+  ],
+  "quiet_end": [
+   13,
+   "sounds"
+  ]
+ }
+}
