@@ -234,7 +234,7 @@ def music_deep():
     fo = int(0.3 * SR); x[-fo:] *= np.linspace(1, 0.4, fo); return x / (np.abs(x).max() + 1e-9)
 
 
-FX.update(waves=waves, solar=solar, snuff=snuff); LEVEL.update(waves=-24, solar=-15, snuff=-9)
+# ---------- people and street ----------
 
 
 # ---------- suspense kit ----------
@@ -302,6 +302,25 @@ def load_audio(f):
     out = subprocess.run(['ffmpeg', '-v', 'error', '-i', str(f), '-f', 'f32le', '-ac', '2', '-ar', str(SR), '-'], capture_output=True, check=True).stdout
     a = np.frombuffer(out, dtype=np.float32).reshape(-1, 2).astype(np.float64); return a
 
+
+def _smp(f, d):
+    a = load_audio(P / 'sfx' / f).mean(1)[:int(d * SR)]; k = min(len(a), int(0.12 * SR)); a = a.copy(); a[-k:] *= np.linspace(1, 0, k); return a
+def crowd(d=3.0, **_): return _smp('crowd.wav', d)
+def party(d=1.5, **_):
+    x = _smp('party.wav', d); t = tt(len(x) / SR)[:len(x)]; b = 60 / 124; y = np.zeros(len(x))
+    for k in range(int(d / (b / 2)) + 1):
+        i = int(k * b / 2 * SR); g = sweep(150, 48, 0.2) * env(int(0.2 * SR), 0.002, 7) if k % 2 == 0 else 0.35 * (lambda n: n - lp(n, 5000))(noise(0.06)) * env(int(0.06 * SR), 0.001, 40); e = min(len(g), len(x) - i)
+        if e > 0: y[i:i + e] += g[:e]
+        g = 0.22 * np.sign(np.sin(2 * np.pi * [220, 262, 330, 262, 196, 262, 294, 330][k % 8] * tt(0.16))) * np.exp(-tt(0.16) * 14); e = min(len(g), len(x) - i)
+        if e > 0: y[i:i + e] += lp(g, 1800)[:e]
+    return 0.55 * x / (np.abs(x).max() + 1e-9) + 0.8 * y / (np.abs(y).max() + 1e-9)
+def honk(**_): d = 0.42; t = tt(d); y = sum(np.sign(np.sin(2 * np.pi * f * t)) for f in (392, 494)); y = bp(y, 300, 2600); e = np.minimum(1, t / 0.01) * np.minimum(1, (d - t) / 0.03) * (1 - np.clip((t - 0.13) / 0.01, 0, 1) * np.clip((0.19 - t) / 0.01, 0, 1)); return y * e
+def traffic(d=1.0, **_): t = tt(d); return (lp(noise(d), 260)[:len(t)] * 2 + 0.3 * bp(noise(d), 500, 1500)[:len(t)]) * np.minimum(1, t / 0.08) * np.minimum(1, (d - t) / 0.12)
+def smack(**_): t = tt(0.16); return bp(noise(0.16)[:len(t)], 500, 3800) * np.exp(-t * 60) + 0.9 * np.sin(2 * np.pi * (190 - 500 * t) * t) * np.exp(-t * 30)
+def bonk(**_): t = tt(0.32); return np.sin(2 * np.pi * (330 - 260 * t) * t) * np.exp(-t * 16) + 0.5 * np.sin(2 * np.pi * 690 * t) * np.exp(-t * 28) + 0.4 * lp(noise(0.32), 1200)[:len(t)] * np.exp(-t * 60)
+def shutter(**_): t = tt(0.16); n = noise(0.16)[:len(t)]; return bp(n, 1800, 6000) * (np.exp(-t * 160) + 0.8 * np.exp(-np.maximum(0, t - 0.075) * 170) * (t > 0.075))
+def screech(**_): d = 0.55; t = tt(d); return (np.sin(2 * np.pi * np.cumsum(1250 - 420 * t + 40 * np.sin(2 * np.pi * 31 * t)) / SR) * 0.5 + 0.4 * bp(noise(d), 1000, 2600)[:len(t)]) * np.minimum(1, t / 0.03) * np.minimum(1, (d - t) / 0.15)
+FX.update(waves=waves, solar=solar, snuff=snuff, crowd=crowd, party=party, honk=honk, traffic=traffic, smack=smack, bonk=bonk, shutter=shutter, screech=screech); LEVEL.update(waves=-24, solar=-15, snuff=-9, crowd=-13, party=-16, honk=-17, traffic=-20, smack=-9, bonk=-8, shutter=-13, screech=-21, whoosh=-20)
 
 mix = np.zeros((N, 2))
 # voice
