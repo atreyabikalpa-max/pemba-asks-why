@@ -1,0 +1,92 @@
+{
+ "title": "The Sun Just Vanished. You Won't Know for 8 Minutes",
+ "lead": 0.1,
+ "outro": 0.7,
+ "gap": 0.24,
+ "gaps": [
+  0.35,
+  0.38,
+  0.4,
+  0.35,
+  0.38,
+  0.42,
+  0.5
+ ],
+ "rate": 2.9,
+ "maxpause": 0.5,
+ "music": "sun",
+ "structure": "hook, lead, body1, loop, loop/body2, body3, cta",
+ "sources": [
+  "NASA/NRAO: light and gravity both travel at c; Sun-Earth ~8 min 20 s",
+  "Own calculation: 0.5*(GM/AU^2)*60^2 = 10.7 m = 35 ft; orbital speed 29.8 km/s = 66,600 mph"
+ ],
+ "lines": [
+  {
+   "p": 0,
+   "text": "The Sun just vanished. But you won't know for eight minutes.",
+   "caps": "The *Sun | just *vanished | But you | *won't know | for *eight | *minutes"
+  },
+  {
+   "p": 1,
+   "text": "It's only gone for one minute. So, would Earth survive?",
+   "caps": "It's only gone | for *one | *minute | So, would Earth | *survive?"
+  },
+  {
+   "p": 2,
+   "text": "Its last light is still on the way to you. So the sky stays blue, and the sand stays warm.",
+   "caps": "Its *last light | is still | on the way | to *you | So the *sky | stays *blue, | and the sand | stays *warm"
+  },
+  {
+   "p": 3,
+   "text": "Then that light runs out. And noon turns into midnight.",
+   "caps": "Then that *light | runs *out | And *noon | turns into | *midnight"
+  },
+  {
+   "p": 4,
+   "text": "But the dark isn't the strange part.",
+   "caps": "But the *dark | isn't the | *strange part"
+  },
+  {
+   "p": 5,
+   "text": "The Sun was also holding on to us. Think of the Earth as a ball on a string. And somebody just cut the string.",
+   "caps": "The Sun was | also *holding | on to us | Think of | the *Earth | as a ball | on a *string | And somebody | just *cut | the string"
+  },
+  {
+   "p": 6,
+   "text": "So the whole planet stops turning around the Sun, and flies off in a straight line, at sixty-seven thousand miles an hour.",
+   "caps": "So the whole | *planet | stops turning | around the Sun, | and *flies off | in a | *straight line, | at *sixty-seven | *thousand | miles an hour"
+  },
+  {
+   "p": 6,
+   "text": "Then the Sun comes back. So, how far off course are we?",
+   "caps": "Then the *Sun | comes *back | So, *how far | off course | are we?"
+  },
+  {
+   "p": 6,
+   "text": "About thirty-five feet. That's the length of a bus.",
+   "caps": "About | *thirty-five | *feet | That's the | length of | a *bus"
+  },
+  {
+   "p": 7,
+   "text": "So you'd be fine. But the sunlight on you right now left the Sun eight minutes ago. Are you sure it's still there?",
+   "caps": "So you'd be | *fine | But the | *sunlight | on you | *right now | left the Sun | *eight minutes | ago | Are you *sure | it's *still there?"
+  },
+  {
+   "p": 7,
+   "text": "Follow, and check again in eight minutes.",
+   "caps": "*Follow, | and *check | again in | *eight minutes"
+  }
+ ],
+ "stops": [
+  [
+   0,
+   "vanished",
+   0.9
+  ],
+  [
+   3,
+   "out",
+   0.8
+  ]
+ ]
+}
