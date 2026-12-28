@@ -1,0 +1,120 @@
+{
+ "title": "The Killer Never Left the House",
+ "lead": 0.08,
+ "outro": 0.7,
+ "gap": 0.24,
+ "gaps": [
+  0.4,
+  0.35,
+  0.4,
+  0.4,
+  0.45,
+  0.4,
+  0.45,
+  0.45
+ ],
+ "rate": 2.9,
+ "maxpause": 0.55,
+ "music": "dread",
+ "structure": "hook, lead, body1, loop, loop/body2, body3, cta",
+ "sources": [
+  "NASA/NRAO: light and gravity both travel at c; Sun-Earth ~8 min 20 s",
+  "Own calculation: 0.5*(GM/AU^2)*60^2 = 10.7 m = 35 ft; orbital speed 29.8 km/s = 66,600 mph"
+ ],
+ "lines": [
+  {
+   "p": 0,
+   "text": "Every door was locked. The old man inside was dead. So how did the killer get out?",
+   "caps": "Every *door | was *locked | The *old man | inside | was *dead | So how did | the *killer | get *out?"
+  },
+  {
+   "p": 1,
+   "text": "This really happened. Denver, 1941.",
+   "caps": "This *really | happened | *Denver, | *1941"
+  },
+  {
+   "p": 1,
+   "text": "A man of seventy-three is home alone. His wife is in the hospital. And one night, he misses dinner.",
+   "caps": "A man of | *seventy-three | is home *alone | His *wife | is in the | *hospital | And one *night, | he misses | *dinner"
+  },
+  {
+   "p": 2,
+   "text": "His neighbors go in, and find him. The police search every room.",
+   "caps": "His *neighbors | go in, | and *find him | The *police | search | *every room"
+  },
+  {
+   "p": 2,
+   "text": "No broken window. Nothing stolen. Just one tiny hatch, in the closet ceiling. Too small for a grown man, they say.",
+   "caps": "No *broken | window | *Nothing | stolen | Just one | *tiny hatch, | in the *closet | ceiling | Too *small | for a | *grown man, | they say"
+  },
+  {
+   "p": 3,
+   "text": "Then his wife comes home. And the house starts making noises.",
+   "caps": "Then his *wife | comes home | And the *house | starts making | *noises"
+  },
+  {
+   "p": 4,
+   "text": "Tapping. Things move. Food goes missing.",
+   "caps": "*Tapping | Things *move | *Food | goes *missing"
+  },
+  {
+   "p": 4,
+   "text": "Then the housekeeper sees a door, slowly opening. And a thin, white hand comes around it!",
+   "caps": "Then the | *housekeeper | sees a *door, | slowly | *opening | And a *thin, | *white hand | comes *around it!"
+  },
+  {
+   "p": 5,
+   "text": "She runs! Everyone says the house is haunted. Soon, nobody lives there. But at night, the lights still turn on.",
+   "caps": "She *runs! | Everyone says | the house is | *haunted | Soon, *nobody | lives there | But at *night, | the *lights | still turn *on"
+  },
+  {
+   "p": 6,
+   "text": "Nine months after the murder, two detectives walk in. And upstairs, a lock clicks.",
+   "caps": "*Nine months | after the | *murder, | two *detectives | walk in | And *upstairs, | a *lock | *clicks"
+  },
+  {
+   "p": 6,
+   "text": "They run! They open the closet. And they see two legs, disappearing into the ceiling!",
+   "caps": "They *run! | They open | the *closet | And they see | two *legs, | *disappearing | into the | *ceiling!"
+  },
+  {
+   "p": 7,
+   "text": "The killer never got out. He was living right above them, the whole time.",
+   "caps": "The *killer | *never | got out | He was *living | right *above | them, the | *whole time"
+  },
+  {
+   "p": 7,
+   "text": "And here's the worst part. He moved in five weeks before the murder.",
+   "caps": "And here's the | *worst part | He *moved in | *five weeks | *before | the *murder"
+  },
+  {
+   "p": 8,
+   "text": "So tonight, if you hear tapping above your bed, are you sure you live alone?",
+   "caps": "So *tonight, | if you hear | *tapping | above your | *bed, | are you *sure | you live | *alone?"
+  },
+  {
+   "p": 8,
+   "text": "Follow, for the next true story.",
+   "caps": "*Follow, | for the next | *true story"
+  }
+ ],
+ "stops": [],
+ "silence": [
+  [
+   34.9,
+   36.6
+  ],
+  [
+   48.95,
+   50.2
+  ],
+  [
+   55.3,
+   56.2
+  ],
+  [
+   68.0,
+   68.75
+  ]
+ ]
+}
