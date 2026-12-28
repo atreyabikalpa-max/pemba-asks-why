@@ -1,0 +1,161 @@
+{
+ "title": "The Killer Never Left the House",
+ "lead": 0.15,
+ "outro": 1.1,
+ "gap": 0.24,
+ "gaps": [
+  0.75,
+  0.6,
+  0.65,
+  0.7,
+  0.7,
+  0.7,
+  0.95,
+  0.95,
+  0
+ ],
+ "rate": 2.48,
+ "maxpause": 0.85,
+ "music": "orchestra",
+ "structure": "hook, lead, body1, loop, body2, loop, body3 twist + full answer, cta",
+ "sources": [
+  "Denver Public Library: Tale of the Denver Spider Man",
+  "9NEWS Denver",
+  "Wikipedia: Theodore Edward Coneys",
+  "Historical Crime Detective: doors and windows locked, trapdoor noted, routine checks, lock click, pulled down"
+ ],
+ "lines": [
+  {
+   "p": 0,
+   "text": "All the doors and windows were locked.",
+   "caps": "All the *doors | and *windows | were *locked"
+  },
+  {
+   "p": 0,
+   "text": "The old man inside had been killed.",
+   "caps": "The *old man | inside had | been *killed"
+  },
+  {
+   "p": 0,
+   "text": "But how did the killer escape?",
+   "caps": "But how did | the *killer | *escape?"
+  },
+  {
+   "p": 1,
+   "text": "This really happened, in Denver, 1941.",
+   "caps": "This *really happened, | in *Denver, | *1941"
+  },
+  {
+   "p": 1,
+   "text": "Philip Peters was seventy-three, and he was living alone, because his wife was in the hospital with a broken hip.",
+   "caps": "*Philip Peters | was | *seventy-three, | and he was | living *alone, | because his *wife | was in the | *hospital | with a | *broken hip"
+  },
+  {
+   "p": 1,
+   "text": "One evening, his neighbors were expecting him for dinner, but he never showed up.",
+   "caps": "One evening, | his *neighbors | were expecting | him for *dinner, | but he *never | showed up"
+  },
+  {
+   "p": 2,
+   "text": "They got worried, and that same night, he was found dead in his own home.",
+   "caps": "They got *worried, | and that | *same night, | he was found | *dead | in his own | *home"
+  },
+  {
+   "p": 2,
+   "text": "The police searched every room, but nobody was there, and nothing was broken.",
+   "caps": "The *police | searched | *every room, | but *nobody | was there, | and *nothing | was *broken"
+  },
+  {
+   "p": 2,
+   "text": "They did notice a small trapdoor in the closet ceiling, but it looked far too small for a grown man, so they moved on.",
+   "caps": "They did notice | a small *trapdoor | in the closet | *ceiling, | but it looked | far *too small | for a | *grown man, | so they | *moved on"
+  },
+  {
+   "p": 3,
+   "text": "When his wife came home with a housekeeper, the noises started.",
+   "caps": "When his *wife | came home | with a | *housekeeper, | the *noises | started"
+  },
+  {
+   "p": 4,
+   "text": "They heard strange tapping at night, and food kept disappearing from the kitchen.",
+   "caps": "They heard | strange *tapping | at *night, | and *food | kept | *disappearing | from the | *kitchen"
+  },
+  {
+   "p": 4,
+   "text": "Then one day, the housekeeper saw a door slowly opening, and a thin, white hand came around it.",
+   "caps": "Then one day, | the *housekeeper | saw a *door | slowly | *opening, | and a *thin, | *white hand | came | *around it"
+  },
+  {
+   "p": 5,
+   "text": "She was sure the house was haunted, so she quit.",
+   "caps": "She was sure | the house was | *haunted, | so she *quit"
+  },
+  {
+   "p": 5,
+   "text": "His wife moved away too, and the house was left empty.",
+   "caps": "His wife | *moved away too, | and the house | was left | *empty"
+  },
+  {
+   "p": 5,
+   "text": "But the neighbors kept seeing lights turning on inside.",
+   "caps": "But the | *neighbors | kept seeing | *lights | turning on | *inside"
+  },
+  {
+   "p": 6,
+   "text": "So the police kept watching it.",
+   "caps": "So the *police | kept | *watching it"
+  },
+  {
+   "p": 6,
+   "text": "Nine months after the murder, two detectives were standing in the house when they heard a lock click upstairs.",
+   "caps": "*Nine months | after the | *murder, | two *detectives | were standing | in the house | when they heard | a *lock | *click | *upstairs"
+  },
+  {
+   "p": 6,
+   "text": "They ran up, pulled open the closet, and saw two legs disappearing into that tiny trapdoor.",
+   "caps": "They *ran up, | pulled open | the *closet, | and saw | two *legs | *disappearing | into that | tiny *trapdoor"
+  },
+  {
+   "p": 6,
+   "text": "They grabbed him, and pulled him down.",
+   "caps": "They *grabbed him, | and pulled | him *down"
+  },
+  {
+   "p": 7,
+   "text": "His name was Theodore Coneys, a homeless man who had known Philip years before.",
+   "caps": "His name was | *Theodore Coneys, | a *homeless man | who had known | Philip | *years before"
+  },
+  {
+   "p": 7,
+   "text": "He had sneaked in to steal food, found the trapdoor, and secretly moved into the attic, five weeks before the murder.",
+   "caps": "He had | *sneaked in | to steal *food, | found the | *trapdoor, | and *secretly | moved into | the *attic, | *five weeks | *before | the *murder"
+  },
+  {
+   "p": 7,
+   "text": "Then Philip caught him at the refrigerator, and Coneys killed him.",
+   "caps": "Then Philip | *caught him | at the | *refrigerator, | and Coneys | *killed him"
+  },
+  {
+   "p": 7,
+   "text": "But he never escaped.",
+   "caps": "But he | *never escaped"
+  },
+  {
+   "p": 7,
+   "text": "He just climbed back into the attic, and lived there for nine more months, coming down at night to steal food.",
+   "caps": "He just *climbed | back into | the *attic, | and *lived there | for *nine | *more months, | coming down | at *night | to *steal food"
+  },
+  {
+   "p": 8,
+   "text": "So tonight, if you hear something moving above your bed, are you sure you live alone?",
+   "caps": "So *tonight, | if you hear | something | *moving | above your *bed, | are you *sure | you live | *alone?"
+  },
+  {
+   "p": 8,
+   "text": "Follow, for the next true story.",
+   "caps": "*Follow, | for the next | *true story"
+  }
+ ],
+ "stops": [],
+ "silence": []
+}
