@@ -1,0 +1,1 @@
+cd /home/claude/ma; export SOFTWARE_GL=1 QS='&res=0.42&aa=0&fxaa=1&nob=1&shadow=2048'; D=review/k$RANDOM; mkdir -p $D; QS="$QS$X" node tools/capture.mjs frames $D "$1" 2>&1 | grep -vE "agent|gvt1" | grep -iE "error|fail|undefined" | head; for f in $D/t?.??.jpg; do [ -f $f ] && mv $f $D/t0$(basename $f | cut -c2-); done; python3 tools/grid.py $D review/k.jpg ${2:-6} ${3:-320}

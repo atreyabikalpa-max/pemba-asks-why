@@ -1,0 +1,62 @@
+{
+ "title": "The Girl Who Was Mailed",
+ "lead": 0.1,
+ "outro": 0.9,
+ "gap": 0.24,
+ "gaps": [
+  0.28,
+  0.3,
+  0.3,
+  0.3,
+  0.35,
+  0
+ ],
+ "rate": 2.95,
+ "maxpause": 0.42,
+ "music": "orchestra",
+ "structure": "hook, reason, idea, stamps, journey, delivery, punchline",
+ "sources": [
+  "Smithsonian National Postal Museum",
+  "Wikipedia: Charlotte May Pierstorff",
+  "KTVB"
+ ],
+ "lines": [
+  {
+   "p": 0,
+   "text": "This five-year-old girl is about to be sent through the mail.",
+   "caps": "This | *five-year-old girl | is about | to be sent | through the | *mail"
+  },
+  {
+   "p": 1,
+   "text": "Back in 1914, her parents wanted her to visit her grandma, but a train ticket across the mountains was too expensive.",
+   "caps": "Back in | *1914, | her *parents | wanted her | to visit her | *grandma, | but a | *train ticket | across the | *mountains | was too | *expensive"
+  },
+  {
+   "p": 1,
+   "text": "So they checked the post office rules, and realized you could mail a package of up to fifty pounds.",
+   "caps": "So they checked | the *post office | *rules, | and realized | you could *mail | a package | of up to | *fifty pounds"
+  },
+  {
+   "p": 2,
+   "text": "And since she weighed just forty-eight and a half, they stuck stamps right onto her coat, and handed her over.",
+   "caps": "And since | she weighed | just | *forty-eight | and a *half, | they stuck | *stamps | right onto | her *coat, | and *handed her | over"
+  },
+  {
+   "p": 3,
+   "text": "She then rode through the snowy mountains in the mail car, surrounded by letters and boxes, while her mom's cousin, who was the mail clerk, kept an eye on her.",
+   "caps": "She then rode | through the | *snowy mountains | in the | *mail car, | surrounded by | *letters | and *boxes, | while her mom's | *cousin, | who was the | *mail clerk, | kept an *eye | on her"
+  },
+  {
+   "p": 4,
+   "text": "And when the train finally arrived, he took her straight to her grandma's door, and delivered her like a package.",
+   "caps": "And when | the *train | finally | *arrived, | he took her | straight to her | *grandma's door, | and *delivered her | like a | *package"
+  },
+  {
+   "p": 5,
+   "text": "But when the post office found out, they had to make a brand new rule, that you can't mail people.",
+   "caps": "But when the | *post office | *found out, | they had to make | a brand | *new rule, | that you *can't | mail | *people"
+  }
+ ],
+ "stops": [],
+ "silence": []
+}

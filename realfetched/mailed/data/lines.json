@@ -1,0 +1,48 @@
+{
+ "duration": 50.256,
+ "voice": "chatterbox-turbo",
+ "lines": [
+  {
+   "i": 0,
+   "text": "This five-year-old girl is about to be sent through the mail.",
+   "start": 0.1,
+   "end": 3.679
+  },
+  {
+   "i": 1,
+   "text": "Back in 1914, her parents wanted her to visit her grandma, but a train ticket across the mountains was too expensive.",
+   "start": 4.109,
+   "end": 11.604
+  },
+  {
+   "i": 2,
+   "text": "So they checked the post office rules, and realized you could mail a package of up to fifty pounds.",
+   "start": 12.012,
+   "end": 17.487
+  },
+  {
+   "i": 3,
+   "text": "And since she weighed just forty-eight and a half, they stuck stamps right onto her coat, and handed her over.",
+   "start": 18.158,
+   "end": 24.896
+  },
+  {
+   "i": 4,
+   "text": "She then rode through the snowy mountains in the mail car, surrounded by letters and boxes, while her mom's cousin, who was the mail clerk, kept an eye on her.",
+   "start": 25.351,
+   "end": 35.451
+  },
+  {
+   "i": 5,
+   "text": "And when the train finally arrived, he took her straight to her grandma's door, and delivered her like a package.",
+   "start": 35.779,
+   "end": 42.381
+  },
+  {
+   "i": 6,
+   "text": "But when the post office found out, they had to make a brand new rule, that you can't mail people.",
+   "start": 43.036,
+   "end": 49.208
+  }
+ ]
+}
