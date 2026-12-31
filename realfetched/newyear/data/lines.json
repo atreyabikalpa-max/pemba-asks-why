@@ -1,0 +1,60 @@
+{
+ "duration": 48.26,
+ "voice": "chatterbox-turbo",
+ "lines": [
+  {
+   "i": 0,
+   "text": "You have ten seconds to catch midnight.",
+   "start": 0.08,
+   "end": 2.182
+  },
+  {
+   "i": 1,
+   "text": "A New Year's countdown is about to start, but after three numbers, the clock goes blank.",
+   "start": 2.55,
+   "end": 7.683
+  },
+  {
+   "i": 2,
+   "text": "So keep counting in your head, and when you think it's midnight, shout, Happy New Year!",
+   "start": 8.133,
+   "end": 13.212
+  },
+  {
+   "i": 3,
+   "text": "And don't let me trick you. Ready? Go!",
+   "start": 13.687,
+   "end": 16.18
+  },
+  {
+   "i": 4,
+   "text": "Seventeen. Four. Wait, was that your phone? Nine.",
+   "start": 19.93,
+   "end": 22.957
+  },
+  {
+   "i": 5,
+   "text": "Happy New Year!",
+   "start": 26.28,
+   "end": 27.044
+  },
+  {
+   "i": 6,
+   "text": "Now, if you shouted too early, I have bad news.",
+   "start": 28.63,
+   "end": 31.719
+  },
+  {
+   "i": 7,
+   "text": "In one study, people counted two minutes in their heads. The under thirties stopped about five seconds early, but the over fifties stopped more than thirty seconds early.",
+   "start": 32.213,
+   "end": 41.387
+  },
+  {
+   "i": 8,
+   "text": "So if you were early, you count like a grandparent. Were you early, late, or perfect?",
+   "start": 41.826,
+   "end": 46.968
+  }
+ ]
+}

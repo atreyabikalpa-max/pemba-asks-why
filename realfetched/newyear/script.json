@@ -1,0 +1,73 @@
+{
+ "title": "The Midnight Test",
+ "lead": 0.08,
+ "outro": 1.1,
+ "gap": 0.24,
+ "gaps": [
+  0.22,
+  0.25,
+  0.22,
+  3.576999999999998,
+  2.956000000000003,
+  1.35,
+  0.25,
+  0.28,
+  0
+ ],
+ "rate": 3.0,
+ "maxpause": 0.5,
+ "music": "orchestra",
+ "structure": "hook, rules, demo, trick, countdown, blank, midnight, twist, question",
+ "sources": [
+  "Ferreira et al. 2016, Arquivos de Neuro-Psiquiatria 74(4): Time perception and age"
+ ],
+ "lines": [
+  {
+   "p": 0,
+   "text": "You have ten seconds to catch midnight.",
+   "caps": "You have | *ten seconds | to catch | *midnight"
+  },
+  {
+   "p": 1,
+   "text": "A New Year's countdown is about to start, but after three numbers, the clock goes blank.",
+   "caps": "A *New Year's | *countdown | is about | to start, | but after | *three numbers, | the clock | goes *blank"
+  },
+  {
+   "p": 2,
+   "text": "So keep counting in your head, and when you think it's midnight, shout, Happy New Year!",
+   "caps": "So keep | *counting | in your head, | and when | you think | it's *midnight, | *shout, | *Happy | *New Year!"
+  },
+  {
+   "p": 3,
+   "text": "And don't let me trick you. Ready? Go!",
+   "caps": "And don't let me | *trick you | *Ready? | *Go!"
+  },
+  {
+   "p": 4,
+   "text": "Seventeen. Four. Wait, was that your phone? Nine.",
+   "caps": "*Seventeen | *Four | Wait, was that | your *phone? | *Nine"
+  },
+  {
+   "p": 5,
+   "text": "Happy New Year!",
+   "caps": "*Happy | *New Year!"
+  },
+  {
+   "p": 6,
+   "text": "Now, if you shouted too early, I have bad news.",
+   "caps": "Now, if you | shouted | too *early, | I have | *bad news"
+  },
+  {
+   "p": 7,
+   "text": "In one study, people counted two minutes in their heads. The under thirties stopped about five seconds early, but the over fifties stopped more than thirty seconds early.",
+   "caps": "In one study, | people counted | *two minutes | in their heads | The under *thirties | stopped about | *five seconds | early, | but the over *fifties | stopped more than | *thirty seconds | early"
+  },
+  {
+   "p": 8,
+   "text": "So if you were early, you count like a grandparent. Were you early, late, or perfect?",
+   "caps": "So if you | were *early, | you count | like a *grandparent | Were you | *early, | *late, | or *perfect?"
+  }
+ ],
+ "stops": [],
+ "silence": []
+}
