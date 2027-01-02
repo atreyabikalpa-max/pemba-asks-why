@@ -1,0 +1,60 @@
+{
+ "duration": 51.964,
+ "voice": "chatterbox-turbo",
+ "lines": [
+  {
+   "i": 0,
+   "text": "This picture is black and white. In fifteen seconds, you'll see it in full color.",
+   "start": 0.08,
+   "end": 5.089
+  },
+  {
+   "i": 1,
+   "text": "Watch. I'm flipping the colors. Now stare at the dot, and don't move your eyes.",
+   "start": 5.492,
+   "end": 10.448
+  },
+  {
+   "i": 2,
+   "text": "Keep staring. The sky is orange, and the faces are blue. Ignore it. Just the dot.",
+   "start": 11.193,
+   "end": 17.034
+  },
+  {
+   "i": 3,
+   "text": "Three. Two. One.",
+   "start": 18.881,
+   "end": 20.687
+  },
+  {
+   "i": 4,
+   "text": "Blue sky. Green grass. A red balloon.",
+   "start": 21.257,
+   "end": 23.877
+  },
+  {
+   "i": 5,
+   "text": "Now move your eyes. It all disappears, because the color was never there.",
+   "start": 25.436,
+   "end": 29.606
+  },
+  {
+   "i": 6,
+   "text": "Here's why. Your eye has cells for red, green, and blue light. Staring at an orange sky wore out the red and green ones.",
+   "start": 30.001,
+   "end": 37.72
+  },
+  {
+   "i": 7,
+   "text": "So when the picture turned gray, only blue was still awake, and you saw a blue sky.",
+   "start": 38.251,
+   "end": 43.62
+  },
+  {
+   "i": 8,
+   "text": "Don't believe me? Play it again with one eye closed, then switch eyes at the end. The color is gone.",
+   "start": 44.198,
+   "end": 50.652
+  }
+ ]
+}

@@ -1,0 +1,1 @@
+cd /home/claude/ey; export SOFTWARE_GL=1 QS="&lab=${3:-1}&noao=1"; D=review/l$RANDOM; mkdir -p $D; node tools/capture.mjs frames $D "$1" 2>&1 | grep -vE "agent|gvt1" | grep -iE "error|fail|undefined|info|log" | head; python3 tools/grid.py $D review/lab.jpg ${2:-1} ${4:-900}

@@ -1,0 +1,74 @@
+{
+ "title": "Black and White",
+ "lead": 0.08,
+ "outro": 1.1,
+ "gap": 0.24,
+ "gaps": [
+  0.22,
+  0.5,
+  1.6,
+  0.35,
+  1.3,
+  0.3,
+  0.25,
+  0.28,
+  0
+ ],
+ "rate": 3.0,
+ "maxpause": 0.5,
+ "music": "orchestra",
+ "structure": "hook, rules, stare, reveal, twist, why, proof/replay",
+ "sources": [
+  "Zaidi et al. 2012, Current Biology 22(3): Neural locus of color afterimages",
+  "Communications Psychology 2025: The non-opponent nature of colour afterimages (cone adaptation)"
+ ],
+ "lines": [
+  {
+   "p": 0,
+   "text": "This picture is black and white. In fifteen seconds, you'll see it in full color.",
+   "caps": "This picture | is *black | and *white | In *fifteen | *seconds, | you'll see it | in full *color"
+  },
+  {
+   "p": 1,
+   "text": "Watch. I'm flipping the colors. Now stare at the dot, and don't move your eyes.",
+   "caps": "Watch | I'm *flipping | the colors | Now *stare | at the *dot, | and don't | move | your *eyes"
+  },
+  {
+   "p": 2,
+   "text": "Keep staring. The sky is orange, and the faces are blue. Ignore it. Just the dot.",
+   "caps": "Keep *staring | The sky | is *orange, | and the faces | are *blue | *Ignore it | Just the *dot"
+  },
+  {
+   "p": 3,
+   "text": "Three. Two. One.",
+   "caps": "*Three | *Two | *One"
+  },
+  {
+   "p": 4,
+   "text": "Blue sky. Green grass. A red balloon.",
+   "caps": "*Blue sky | *Green grass | A *red balloon"
+  },
+  {
+   "p": 5,
+   "text": "Now move your eyes. It all disappears, because the color was never there.",
+   "caps": "Now move | your *eyes | It all *disappears, | because the color | was *never | there"
+  },
+  {
+   "p": 6,
+   "text": "Here's why. Your eye has cells for red, green, and blue light. Staring at an orange sky wore out the red and green ones.",
+   "caps": "Here's *why | Your eye | has cells for | *red, | *green, | and *blue light | Staring at | an *orange sky | wore out | the *red | and *green | ones"
+  },
+  {
+   "p": 7,
+   "text": "So when the picture turned gray, only blue was still awake, and you saw a blue sky.",
+   "caps": "So when | the picture | turned *gray, | only *blue | was still | *awake, | and you saw | a *blue sky"
+  },
+  {
+   "p": 8,
+   "text": "Don't believe me? Play it again with one eye closed, then switch eyes at the end. The color is gone.",
+   "caps": "Don't *believe me? | Play it again | with *one eye | closed, | then *switch eyes | at the end | The color | is *gone"
+  }
+ ],
+ "stops": [],
+ "silence": []
+}
